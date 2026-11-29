@@ -298,7 +298,7 @@ a.yt{display:block;text-decoration:none;color:inherit;margin-top:10px;text-align
 
 /* v1.2 b: logo, transiciones laterales, recetas con foto */
 html,body{overflow-x:hidden}
-.sp-logo{width:190px;height:190px}
+.sp-logo{width:215px;height:215px}
 .sp-glow{opacity:.07;transform-box:fill-box;transform-origin:center;animation:spglow 2.6s ease-in-out infinite}
 @keyframes spglow{50%{transform:scale(1.07);opacity:.12}}
 .sp-ring{stroke-dasharray:327;stroke-dashoffset:327;animation:spring2 1.25s .15s cubic-bezier(.3,.8,.3,1) forwards}
@@ -446,11 +446,23 @@ details.tip2 p{font-size:13.5px;margin:6px 0}
 .srch{display:flex;align-items:center;gap:8px;margin:12px 0 2px;padding:4px 8px 4px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 12px rgba(138,106,86,.08)}
 .srch input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;padding:10px 0;font:inherit;color:var(--text);outline:none}
 .srch .x{flex:none;width:28px;height:28px;border-radius:50%;padding:0;background:var(--be3)}
+/* v1.4 general: ingredientes editables dentro de recetas y platos del menú */
+.ied{list-style:none;padding-left:0;margin:4px 0 8px}
+.ied li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.ied li:first-child{border-top:0}
+.ied .in{flex:1;min-width:0;font-size:14px}
+.ied .ig{width:78px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--be);color:var(--text);font:inherit;font-size:14px;text-align:right}
+.ied .u{font-size:12px;color:var(--mute)}
+.ied .x{width:28px;height:28px;padding:0;border-radius:50%;background:var(--be3)}
+/* intro: letras con un contorno fino y suave, relieve cálido y sombra difusa (el contorno del logo va dentro del SVG) */
+#splash .sp-name{font-size:58px}
+#splash .sp-name span{text-shadow:-1px 0 var(--sp-ol,#8a6a56),1px 0 var(--sp-ol,#8a6a56),0 -1px var(--sp-ol,#8a6a56),0 1px var(--sp-ol,#8a6a56),0 3px 0 var(--sp-ol,#8a6a56),0 9px 16px rgba(80,55,40,.22)}
+#splash .sp-sub{letter-spacing:.2em;font-weight:700;opacity:.9}
 </style>
 </head>
 <body>
 <div class="blobs"><i></i><i></i><i></i></div>
-<div id="splash"><div class="sp-in"><svg class="sp-logo" viewBox="0 0 140 140"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2a1b6"/><stop offset="1" stop-color="#b39bdf"/></linearGradient><linearGradient id="sph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8b4a6"/><stop offset="1" stop-color="#e5789c"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fdcaa"/><stop offset="1" stop-color="#5db57a"/></linearGradient></defs><circle class="sp-glow" cx="70" cy="70" r="56" fill="url(#spg)"/><circle cx="70" cy="70" r="52" fill="none" stroke="#efdfd0" stroke-width="11" opacity=".8"/><circle class="sp-ring" cx="70" cy="70" r="52" fill="none" stroke="url(#spg)" stroke-width="11" stroke-linecap="round" transform="rotate(-90 70 70)"/><circle class="sp-dot" cx="18.9" cy="60.3" r="8" fill="#7ccb95" stroke="#fffaf3" stroke-width="3"/><g transform="translate(70 80) scale(.62) translate(-60 -62)"><g class="sp-heart"><path d="M60 98 C20 70 18 36 40 28 C52 24 60 32 60 40 C60 32 68 24 80 28 C102 36 100 70 60 98Z" fill="url(#sph)"/><ellipse cx="42" cy="44" rx="9" ry="4.6" transform="rotate(-35 42 44)" fill="#fff" opacity=".42"/></g><path class="sp-leaf" d="M60 42 C57 22 74 8 98 10 C100 34 82 48 60 42Z" fill="url(#spf)"/><path class="sp-vein" d="M63 40 C73 30 84 21 94 14" stroke="#fffaf3" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".8"/></g><path class="sp-spark" style="animation-delay:1.9s" d="M118 30l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z" fill="#b39bdf"/><path class="sp-spark" style="animation-delay:2.2s" d="M24 112l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#f2a1b6"/></svg><div class="sp-name"><span style="animation-delay:1.00s">L</span><span style="animation-delay:1.08s">u</span><span class="d" style="animation-delay:1.16s">D</span><span class="i" style="animation-delay:1.24s">i</span></div><div class="sp-sub">tu dieta, a tu ritmo</div></div></div>
+<div id="splash" style="--sp-ol:#8a6a56"><div class="sp-in"><svg class="sp-logo" viewBox="0 0 140 140"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2a1b6"/><stop offset="1" stop-color="#b39bdf"/></linearGradient><linearGradient id="sph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8b4a6"/><stop offset="1" stop-color="#e5789c"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fdcaa"/><stop offset="1" stop-color="#5db57a"/></linearGradient></defs><circle class="sp-glow" cx="70" cy="70" r="56" fill="url(#spg)"/><circle cx="70" cy="70" r="52" fill="none" stroke="#8a6a56" stroke-width="12.8" opacity=".55"/><circle cx="70" cy="70" r="52" fill="none" stroke="#efdfd0" stroke-width="11"/><circle class="sp-ring" cx="70" cy="70" r="52" fill="none" stroke="#8a6a56" stroke-width="12.9" stroke-linecap="round" transform="rotate(-90 70 70)"/><circle class="sp-ring" cx="70" cy="70" r="52" fill="none" stroke="url(#spg)" stroke-width="11" stroke-linecap="round" transform="rotate(-90 70 70)"/><circle class="sp-dot" cx="18.9" cy="60.3" r="9.6" fill="#8a6a56"/><circle class="sp-dot" cx="18.9" cy="60.3" r="8" fill="#7ccb95" stroke="#fffaf3" stroke-width="3"/><g transform="translate(70 80) scale(.62) translate(-60 -62)"><g class="sp-heart"><path d="M60 98 C20 70 18 36 40 28 C52 24 60 32 60 40 C60 32 68 24 80 28 C102 36 100 70 60 98Z" fill="url(#sph)" stroke="#8a6a56" stroke-width="2" stroke-linejoin="round"/><ellipse cx="42" cy="44" rx="9" ry="4.6" transform="rotate(-35 42 44)" fill="#fff" opacity=".42"/></g><path class="sp-leaf" d="M60 42 C57 22 74 8 98 10 C100 34 82 48 60 42Z" fill="url(#spf)" stroke="#8a6a56" stroke-width="1.8" stroke-linejoin="round"/><path class="sp-vein" d="M63 40 C73 30 84 21 94 14" stroke="#fffaf3" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".8"/></g><path class="sp-spark" style="animation-delay:1.9s" d="M118 30l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z" fill="#b39bdf"/><path class="sp-spark" style="animation-delay:2.2s" d="M24 112l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#f2a1b6"/></svg><div class="sp-name"><span style="animation-delay:1.00s">L</span><span style="animation-delay:1.08s">u</span><span class="d" style="animation-delay:1.16s">D</span><span class="i" style="animation-delay:1.24s">i</span></div><div class="sp-sub">tu dieta, a tu ritmo</div></div></div>
 <div id="app"></div>
 <div class="tb"><nav id="tb"></nav></div>
 <div id="sheet" class="sheet"></div>
@@ -601,26 +613,665 @@ MERIENDAS.push(
 POSTRES.push(
   ["Natillas",[["Natillas",125]]],["Chocolate negro con almendras",[["Chocolate negro 70%",15],["Almendras",15]]],["Helado pequeño",[["Helado",90]]]
 );
-
-const mkRec=a=>({id:a[0],n:a[1],slot:a[2],min:a[3],tags:a[4],ings:a[5],st:a[6]});
-RECETAS.push(...[
- ["bowl-pollo-aguacate","Bowl de pollo, arroz y aguacate","comida",20,["pollo","arroz","aguacate","bowl","rápido"],[["Arroz cocido",150],["Pechuga de pollo (cocinada)",120],["Aguacate",50],["Maíz en lata",30],["Tomate",60]],["Calienta el arroz cocido y el pollo en tiras.","Corta el aguacate y el tomate en dados.","Monta el bol: arroz, pollo, aguacate, tomate y maíz.","Aliña con unas gotas de limón y sal."]],
- ["pasta-atun","Pasta integral con atún y tomate","comida",15,["pasta","pescado","tomate","rápido"],[["Pasta integral cocida",200],["Atún al natural",55],["Tomate frito",60],["Aceitunas",15]],["Cuece la pasta integral y escúrrela.","Calienta el tomate frito en una sartén.","Añade el atún escurrido y las aceitunas en rodajas.","Mezcla con la pasta y sirve."]],
- ["wrap-pollo-aguacate","Wrap de pollo y aguacate","cena",10,["pollo","aguacate","tortilla","rápido"],[["Tortilla de trigo",120],["Pechuga de pollo (cocinada)",100],["Aguacate",50],["Lechuga",30],["Yogur griego natural",30]],["Calienta las tortillas 20 segundos.","Unta el yogur griego a modo de salsa.","Reparte el pollo en tiras, el aguacate y la lechuga.","Enrolla bien apretado y corta por la mitad."]],
- ["boniato-relleno","Boniato relleno de pollo y queso fresco","cena",35,["boniato","pollo","queso","horno"],[["Boniato",250],["Pechuga de pollo (cocinada)",100],["Queso fresco batido 0%",60],["Cebolla",30]],["Pincha el boniato y hornéalo a 200 °C unos 30 minutos (o 8 minutos en el microondas).","Mezcla el pollo desmenuzado con el queso fresco y la cebolla picada.","Abre el boniato por la mitad.","Rellénalo con la mezcla y sirve caliente."]],
- ["pizza-tortilla","Pizza rápida en tortilla de trigo","cena",10,["pizza","tortilla","queso","rápido"],[["Tortilla de trigo",60],["Tomate frito",40],["Mozzarella",50],["Pechuga de pavo (fiambre)",30],["Champiñones",50]],["Unta la tortilla con el tomate frito.","Reparte la mozzarella, el pavo y los champiñones laminados.","Hornea 8 minutos a 220 °C (o airfryer 5 minutos).","Corta en porciones."]],
- ["salmon-boniato","Salmón al horno con boniato y brócoli","cena",30,["pescado","boniato","horno"],[["Salmón",130],["Boniato",200],["Brócoli",100],["Aceite de oliva",5]],["Corta el boniato en dados y hornéalo 10 minutos a 200 °C.","Añade el brócoli y el salmón con un hilo de aceite y sal.","Hornea 12 minutos más.","Sirve con unas gotas de limón."]],
- ["overnight-oats","Avena nocturna con frambuesas","desayuno",5,["avena","yogur","dulce","rápido"],[["Copos de avena",40],["Yogur natural",125],["Bebida de avena",100],["Semillas de chía",10],["Frambuesas",60]],["Mezcla la avena, el yogur, la bebida de avena y la chía en un bote.","Déjalo en la nevera toda la noche.","Por la mañana añade las frambuesas por encima.","Se toma frío, sin cocinar nada."]],
- ["hamb-pollo-aguacate","Hamburguesa de pollo con aguacate","cena",15,["hamburguesa","pollo","aguacate"],[["Hamburguesa de pollo o pavo",120],["Pan de hamburguesa",60],["Aguacate",40],["Tomate",40],["Lechuga",20]],["Haz la hamburguesa a la plancha 4 minutos por lado.","Tuesta el pan.","Monta con lechuga, tomate, la hamburguesa y el aguacate machacado.","Cierra y sirve."]],
- ["pesto-pollo","Pasta integral con pesto y pollo","comida",15,["pasta","pollo","rápido"],[["Pasta integral cocida",200],["Pesto",20],["Pechuga de pollo (cocinada)",100],["Tomate",60]],["Cuece la pasta integral y escúrrela.","Dora el pollo en tiras 3 minutos.","Mezcla la pasta con el pesto y el pollo.","Añade el tomate en dados y sirve."]],
- ["garbanzos-huevo","Garbanzos con espinacas y huevo","cena",15,["legumbre","huevo","rápido"],[["Garbanzos cocidos",200],["Espinacas",100],["Huevo",50],["Aceite de oliva",5]],["Saltea las espinacas 2 minutos con el aceite.","Añade los garbanzos escurridos y caliéntalos 4 minutos.","Haz un hueco y cuaja el huevo revuelto o un huevo cocido en trozos.","Sazona con pimentón y sal."]],
- ["ensalada-pasta-atun","Ensalada de pasta y atún","comida",15,["pasta","pescado","ensalada","tupper"],[["Pasta cocida",150],["Atún al natural",55],["Tomate",80],["Maíz en lata",30],["Pepino",50],["Aceite de oliva",5]],["Cuece la pasta y enfríala bajo el grifo.","Corta el tomate y el pepino en dados.","Mezcla todo con el atún y el maíz.","Aliña con aceite, sal y vinagre. Aguanta bien en tupper."]],
- ["crepes-avena","Crepes de avena con fresas","desayuno",12,["avena","dulce","huevo"],[["Copos de avena",40],["Huevo",50],["Bebida de avena",100],["Fresas",80]],["Tritura la avena con el huevo y la bebida hasta tener una masa líquida.","Cuaja una capa fina en una sartén antiadherente, 1 minuto por lado.","Repite con el resto de la masa.","Rellena con las fresas troceadas."]],
- ["tortilla-atun","Tortilla de atún y tomate","cena",10,["tortilla","huevo","pescado","rápido"],[["Huevo",100],["Atún al natural",55],["Tomate",60],["Aceite de oliva",5]],["Bate los huevos con sal.","Mezcla el atún escurrido y el tomate en dados.","Cuaja en una sartén con el aceite, 2 minutos por lado.","Dóblala por la mitad y sirve."]],
- ["lentejas-arroz","Lentejas con arroz y verduras","comida",25,["legumbre","arroz","tupper"],[["Lentejas cocidas",200],["Arroz cocido",100],["Zanahoria",50],["Cebolla",40],["Aceite de oliva",5]],["Pocha la cebolla y la zanahoria picadas 5 minutos.","Añade las lentejas escurridas y 100 ml de agua.","Cuece 8 minutos a fuego medio.","Mézclalas con el arroz cocido y sirve."]]
-].map(mkRec));
-// Fotos de las recetas nuevas (Wikimedia Commons; autor y licencia se muestran bajo la foto). Imágenes en assets/img/<id>.jpg
-Object.assign(FOTOS,{"boniato-relleno":["Alabama Extension","CC0"],"bowl-pollo-aguacate":["Roy Zuo","CC BY-SA 4.0"],"ensalada-pasta-atun":["Brynn","CC BY-SA 3.0"],"garbanzos-huevo":["Toniher","CC BY-SA 4.0"],"hamb-pollo-aguacate":["Chikex","CC BY-SA 4.0"],"lentejas-arroz":["J Doll","CC BY 3.0"],"pasta-atun":["Luca Nebuloni from Milan, Italy","CC BY 2.0"],"pesto-pollo":["Prayitno","CC BY 2.0"],"pizza-tortilla":["jeffreyw","CC BY 2.0"],"salmon-boniato":["Famartin","CC BY-SA 4.0"],"tortilla-atun":["Tamorlan","CC BY-SA 3.0"],"wrap-pollo-aguacate":["Andy Li","CC0"]});
+// GENERADO por tools/gen_alimentos.py (no editar a mano). Alimentos generales: marcas, panes, filetes, platos y platos concretos. Valores por 100 g aproximados.
+const FOODS_BIG=[
+["Barra de pan (blanco)",265.0,8.5,55.0,1.2,2.5,"rebanada",30],
+["Pan de pueblo",250.0,8.0,52.0,1.0,2.5,"rebanada",35],
+["Pan de hogaza",250.0,8.0,51.0,1.5,3.0,"rebanada",40],
+["Chapata",260.0,8.5,53.0,2.0,2.4,"trozo",50],
+["Ciabatta",270.0,8.5,54.0,3.0,2.4,"ciabatta",90],
+["Mollete",250.0,8.0,50.0,2.0,2.5,"mollete",70],
+["Pan de molde sin corteza",262.0,8.0,49.0,3.5,2.6,"rebanada",22],
+["Pan de molde de semillas",280.0,10.0,40.0,8.0,8.0,"rebanada",30],
+["Pan de molde integral con semillas",265.0,11.0,38.0,7.0,9.0,"rebanada",35],
+["Pan de centeno",250.0,7.0,48.0,1.5,7.0,"rebanada",35],
+["Pan de espelta",250.0,9.0,45.0,2.0,6.0,"rebanada",35],
+["Pan de cereales",245.0,9.0,43.0,3.0,6.0,"rebanada",35],
+["Pan de pasas",290.0,8.0,55.0,4.0,4.0,"rebanada",35],
+["Pan sin gluten",240.0,3.0,48.0,4.0,3.0,"rebanada",30],
+["Pan tostado (tostadas)",390.0,12.0,72.0,5.0,5.0,"tostada",8],
+["Bagel",270.0,10.0,53.0,1.5,2.5,"bagel",90],
+["Panecillo de bocadillo",270.0,8.5,54.0,2.0,2.3,"panecillo",60],
+["Pan de perrito caliente",275.0,9.0,50.0,4.0,2.5,"pan",50],
+["Pan de hamburguesa integral",250.0,10.0,42.0,4.0,7.0,"pan",60],
+["Panini",270.0,9.0,50.0,4.0,2.5,"panini",100],
+["Picos de pan",410.0,10.0,75.0,8.0,3.0,"pico",5],
+["Colines",400.0,11.0,70.0,8.0,3.0,"colín",6],
+["Regañás",450.0,9.0,68.0,15.0,3.0,"regañá",8],
+["Torta de aceite",440.0,8.0,60.0,18.0,2.0,"torta",30],
+["Wrap integral",290.0,9.0,48.0,6.0,6.0,"tortilla",60],
+["Tortilla de maíz",220.0,6.0,44.0,3.0,5.0,"tortilla",30],
+["Biscotes",400.0,10.0,74.0,6.0,3.0,"biscote",8],
+["Pan de leche",300.0,8.0,52.0,6.0,2.0,"pan",40],
+["Pan brioche",350.0,9.0,50.0,12.0,2.0,"rebanada",35],
+["Pan de Viena",290.0,8.5,53.0,4.0,2.3,"pan",40],
+["Galletas María Fontaneda",435.0,7.0,76.0,11.0,2.5,"galleta",6],
+["Galletas María Dorada (Cuétara)",430.0,7.0,73.0,12.0,2.4,"galleta",6],
+["Galletas María Gullón",430.0,7.0,74.0,11.0,2.5,"galleta",6],
+["Galletas Príncipe (chocolate)",480.0,6.5,70.0,19.0,2.5,"galleta",11],
+["Galletas Príncipe Mini",480.0,6.5,70.0,19.0,2.5,"galleta",3],
+["Galletas Oreo",480.0,4.7,69.0,20.0,2.5,"galleta",11],
+["Galletas Oreo Thins",490.0,4.5,68.0,21.0,2.5,"galleta",7],
+["Galletas Chips Ahoy",500.0,5.0,66.0,23.0,2.0,"galleta",11],
+["Galletas Digestive",470.0,6.5,63.0,21.0,3.5,"galleta",15],
+["Galletas Digestive de chocolate",490.0,6.5,62.0,23.0,3.5,"galleta",17],
+["Galletas Digestive sin azúcar",450.0,7.0,65.0,18.0,4.0,"galleta",15],
+["Galletas Tosta Rica",440.0,7.0,72.0,13.0,3.0,"galleta",8],
+["Galletas Marbú",440.0,7.0,72.0,13.0,2.5,"galleta",5],
+["Galletas Dinosaurus (Artiach)",430.0,7.0,71.0,13.0,2.5,"galleta",6],
+["Galletas Filipinos (chocolate)",510.0,6.0,56.0,29.0,2.5,"galleta",10],
+["Galletas Chiquilín (Artiach)",480.0,6.0,66.0,21.0,2.5,"galleta",13],
+["Galletas Lotus Biscoff",484.0,5.0,72.0,19.0,1.0,"galleta",8],
+["Galletas de avena (Gullón Vitalday)",450.0,8.0,65.0,16.0,6.0,"galleta",14],
+["Galletas integrales",440.0,8.0,67.0,15.0,6.0,"galleta",10],
+["Galletas de mantequilla",470.0,6.0,68.0,19.0,2.0,"galleta",8],
+["Galletas con pepitas de chocolate",500.0,5.5,64.0,24.0,2.5,"galleta",15],
+["Galletas de coco",480.0,6.0,66.0,21.0,4.0,"galleta",10],
+["Galletas de jengibre",430.0,5.0,74.0,13.0,2.0,"galleta",10],
+["Galletas saladas (tipo Ritz)",480.0,9.0,64.0,20.0,2.5,"galleta",3.5],
+["Crackers integrales",420.0,10.0,62.0,14.0,7.0,"cracker",5],
+["Barquillos",400.0,7.0,80.0,5.0,2.0,"barquillo",8],
+["Galletas rellenas de crema",490.0,5.0,68.0,22.0,2.0,"galleta",14],
+["Galletas sin azúcar (diabéticos)",440.0,7.0,66.0,16.0,7.0,"galleta",8],
+["Mini cookies (bolsita)",490.0,5.0,65.0,23.0,2.0,"puñado",25],
+["Galletas Pepitos (Cuétara)",500.0,6.0,62.0,25.0,2.5,"galleta",15],
+["Galletas Mikado",500.0,7.0,60.0,26.0,2.5,"palito",4],
+["Nutella",539.0,6.3,57.5,30.9,3.4,"cucharada",15],
+["Nocilla",540.0,6.0,58.0,31.0,3.0,"cucharada",15],
+["Crema de avellanas y cacao (marca blanca)",545.0,6.0,57.0,32.0,3.0,"cucharada",15],
+["Kinder Bueno",570.0,8.6,41.0,40.0,1.5,"barrita (2 unidades)",43],
+["Kinder Chocolate",560.0,8.7,53.0,34.0,1.0,"barrita",12.5],
+["Kinder Delice",420.0,6.0,50.0,22.0,1.5,"unidad",42],
+["Kit Kat",520.0,6.0,62.0,26.0,1.5,"barrita (4 dedos)",41.5],
+["Snickers",490.0,9.0,57.0,24.0,2.0,"barrita",50],
+["Twix",490.0,5.0,65.0,24.0,1.5,"barrita (2 unidades)",50],
+["Mars",450.0,4.0,68.0,17.0,1.0,"barrita",51],
+["Bounty",480.0,4.0,58.0,25.0,3.0,"barrita (2 unidades)",57],
+["Milka (chocolate con leche)",535.0,6.5,58.0,30.0,2.0,"onza",10],
+["Milka Oreo",525.0,5.0,60.0,28.0,2.0,"onza",10],
+["Chocolate blanco",550.0,6.0,58.0,32.0,0.0,"onza",10],
+["Chocolate negro 85%",600.0,11.0,20.0,50.0,14.0,"onza",10],
+["Chocolate con almendras",560.0,10.0,40.0,38.0,5.0,"onza",10],
+["Lacasitos",480.0,4.0,75.0,18.0,1.0,"puñado",25],
+["M&M's cacahuete",500.0,10.0,57.0,26.0,3.0,"puñado",25],
+["Ferrero Rocher",580.0,8.0,44.0,40.0,3.0,"bombón",12.5],
+["Conguitos",520.0,11.0,45.0,33.0,4.0,"puñado",25],
+["Chocolate Nestlé Postres (tableta)",520.0,5.0,62.0,28.0,2.0,"onza",10],
+["Bollycao",410.0,7.0,56.0,17.0,2.0,"unidad",55],
+["Phoskitos",380.0,6.0,55.0,15.0,2.0,"unidad",35],
+["Donuts glaseado",420.0,5.0,50.0,22.0,1.5,"unidad",55],
+["Donut de chocolate",440.0,5.5,50.0,25.0,2.0,"unidad",60],
+["Ensaimada",400.0,8.0,50.0,19.0,1.5,"ensaimada",60],
+["Sobao pasiego",450.0,6.0,52.0,24.0,1.0,"sobao",60],
+["Mantecado",470.0,6.0,58.0,24.0,1.5,"mantecado",35],
+["Polvorón",520.0,7.0,55.0,30.0,2.0,"polvorón",30],
+["Turrón de Alicante",520.0,12.0,50.0,30.0,5.0,"onza",20],
+["Turrón de Jijona",490.0,11.0,50.0,28.0,4.0,"onza",20],
+["Roscón de Reyes",370.0,8.0,55.0,13.0,2.0,"trozo",100],
+["Torrija",250.0,7.0,30.0,11.0,1.0,"torrija",90],
+["Brownie",400.0,5.0,50.0,21.0,2.0,"brownie",60],
+["Cookie grande de chocolate",480.0,5.0,62.0,24.0,2.0,"cookie",80],
+["Palmera de chocolate",480.0,6.0,50.0,28.0,1.5,"palmera",60],
+["Cruasán relleno de chocolate",430.0,7.0,47.0,24.0,2.0,"cruasán",70],
+["Cruasán de mantequilla",410.0,8.0,44.0,22.0,2.0,"cruasán",60],
+["Napolitana de crema",390.0,7.0,48.0,19.0,1.5,"napolitana",75],
+["Caracola de crema",400.0,7.0,50.0,19.0,1.5,"caracola",80],
+["Tarta de manzana",260.0,3.0,38.0,11.0,1.5,"trozo",120],
+["Tarta de chocolate",380.0,5.0,45.0,21.0,2.0,"trozo",110],
+["Tiramisú",290.0,5.0,30.0,17.0,0.5,"ración",120],
+["Helado Magnum (almendras)",290.0,3.5,27.0,18.0,1.0,"unidad",80],
+["Helado Cornetto",270.0,3.5,34.0,13.0,1.0,"unidad",75],
+["Helado de vainilla",200.0,3.5,24.0,10.0,0.0,"bola",60],
+["Helado de chocolate",215.0,4.0,26.0,11.0,1.0,"bola",60],
+["Polo de hielo",60.0,0.0,15.0,0.0,0.0,"unidad",60],
+["Arroz con leche",130.0,3.2,22.0,3.2,0.2,"vasito",125],
+["Cuajada",95.0,5.5,5.0,5.0,0.0,"cuajada",125],
+["Gelatina de sabores",60.0,1.5,14.0,0.0,0.0,"vasito",125],
+["Compota de manzana",60.0,0.3,14.0,0.2,1.5,"bote",100],
+["Natillas de chocolate",120.0,3.0,19.0,3.5,0.5,"vasito",125],
+["Flan de huevo",130.0,4.0,20.0,3.5,0.0,"flan",110],
+["Flan de queso",160.0,5.0,20.0,7.0,0.0,"flan",110],
+["Leche condensada",330.0,8.0,55.0,9.0,0.0,"cucharada",20],
+["Nata montada",340.0,2.0,10.0,32.0,0.0,"cucharada",15],
+["Sirope de arce",260.0,0.0,67.0,0.0,0.0,"cucharada",15],
+["Azúcar moreno",380.0,0.0,98.0,0.0,0.0,"cucharadita",5],
+["Edulcorante",0.0,0.0,0.0,0.0,0.0,"sobre",1],
+["Crema de pistacho",560.0,7.0,50.0,36.0,3.0,"cucharada",15],
+["Crema de cacahuete (sin azúcar)",600.0,26.0,14.0,50.0,7.0,"cucharada",16],
+["Patatas Lay's clásicas",540.0,6.0,50.0,34.0,4.0,"bolsa pequeña",30],
+["Patatas Ruffles",530.0,6.0,51.0,33.0,4.0,"bolsa pequeña",30],
+["Patatas Pringles original",530.0,4.5,50.0,34.0,3.0,"puñado",25],
+["Doritos",490.0,7.0,60.0,24.0,4.0,"puñado",25],
+["Cheetos",530.0,6.0,53.0,32.0,2.0,"puñado",25],
+["Kikos",560.0,10.0,40.0,40.0,5.0,"puñado",25],
+["Fritos",520.0,6.0,55.0,30.0,3.0,"puñado",25],
+["Gusanitos",520.0,6.0,60.0,28.0,2.0,"puñado",25],
+["Palomitas de maíz (microondas)",470.0,9.0,50.0,27.0,9.0,"bolsa",90],
+["Cacahuetes fritos con sal",600.0,25.0,15.0,52.0,8.0,"puñado",25],
+["Pipas de girasol con sal",580.0,20.0,18.0,50.0,8.0,"puñado",25],
+["Maíz frito (cancha)",450.0,8.0,65.0,18.0,8.0,"puñado",25],
+["Aceitunas rellenas",145.0,1.0,4.0,14.0,3.0,"puñado",30],
+["Pepinillos en vinagre",20.0,1.0,3.0,0.2,1.0,"unidad",20],
+["Tortitas de maíz",380.0,7.0,80.0,3.0,4.0,"tortita",9],
+["Chips de verduras",480.0,4.0,55.0,27.0,6.0,"puñado",25],
+["Barrita de cereales con chocolate",400.0,6.0,65.0,13.0,5.0,"barrita",25],
+["Barrita Fulfil (proteína)",380.0,35.0,30.0,14.0,8.0,"barrita",55],
+["Barrita de frutos secos",470.0,12.0,45.0,27.0,7.0,"barrita",35],
+["Barrita energética",370.0,5.0,70.0,8.0,4.0,"barrita",40],
+["Cereales Special K",375.0,12.0,75.0,2.0,2.5,"cuenco",30],
+["Cereales Chocapic",385.0,8.0,74.0,5.0,6.0,"cuenco",30],
+["Cereales Estrellitas",380.0,8.0,78.0,3.0,4.0,"cuenco",30],
+["Cereales Cheerios",375.0,10.0,70.0,5.0,8.0,"cuenco",30],
+["Cereales Fruit Loops",385.0,6.0,82.0,3.0,3.0,"cuenco",30],
+["Cereales Frosties",375.0,4.0,88.0,0.5,2.0,"cuenco",30],
+["Cereales Krispies (arroz inflado)",385.0,7.0,85.0,1.0,1.0,"cuenco",30],
+["Cereales Weetabix",360.0,12.0,69.0,2.0,10.0,"biscuit",19],
+["Cereales Nesquik",380.0,7.0,77.0,4.0,6.0,"cuenco",30],
+["Cereales Corn Flakes Kellogg's",375.0,7.0,84.0,1.0,3.0,"cuenco",30],
+["Muesli con chocolate",420.0,9.0,62.0,15.0,7.0,"cucharada",15],
+["Gachas de avena (cocinadas con leche)",90.0,3.5,13.0,2.5,1.5,"bol",250],
+["Cereales de espelta inflada",370.0,13.0,70.0,2.0,8.0,"cuenco",30],
+["Actimel",80.0,2.8,12.0,2.3,0.0,"botellín",100],
+["Yogur Danone natural",61.0,3.5,4.7,3.3,0.0,"yogur",125],
+["Yogur griego Danone",110.0,5.0,5.0,7.5,0.0,"yogur",125],
+["Yogur de frutas (Danone)",95.0,3.2,15.0,2.5,0.0,"yogur",125],
+["Yogur 0% desnatado con sabor",45.0,4.0,6.0,0.2,0.0,"yogur",125],
+["Yogur líquido",70.0,2.8,11.0,1.5,0.0,"botella",200],
+["Yogur proteico (tipo High Protein)",65.0,10.0,4.0,0.5,0.0,"yogur",200],
+["Petit Suisse",130.0,7.0,10.0,7.0,0.0,"unidad",55],
+["Queso Philadelphia",250.0,5.5,4.0,24.0,0.0,"cucharada",20],
+["Queso en porciones (La Vaca que Ríe)",250.0,10.0,6.0,20.0,0.0,"porción",17],
+["Queso Babybel",300.0,22.0,0.0,23.0,0.0,"unidad",22],
+["Queso de Burgos",190.0,12.0,4.0,14.0,0.0,"trozo",50],
+["Queso manchego curado",400.0,26.0,0.5,33.0,0.0,"cuña",30],
+["Queso brie",340.0,20.0,0.5,29.0,0.0,"cuña",30],
+["Queso azul",350.0,21.0,2.0,29.0,0.0,"cuña",30],
+["Queso parmesano rallado",400.0,36.0,0.0,28.0,0.0,"cucharada",8],
+["Queso emmental",380.0,28.0,0.0,30.0,0.0,"loncha",20],
+["Queso de cabra",300.0,20.0,1.0,24.0,0.0,"cuña",30],
+["Queso cheddar en lonchas",330.0,21.0,3.0,26.0,0.0,"loncha",20],
+["Queso light en lonchas",190.0,25.0,3.0,9.0,0.0,"loncha",20],
+["Leche Pascual semidesnatada",46.0,3.3,4.7,1.6,0.0,"vaso",200],
+["Leche de coco",20.0,0.2,3.0,0.7,0.0,"vaso",200],
+["Leche de almendras",24.0,0.6,3.0,1.1,0.3,"vaso",200],
+["Leche sin lactosa",46.0,3.3,4.7,1.6,0.0,"vaso",200],
+["Batido Cacaolat",72.0,3.3,10.0,2.0,0.5,"botellín",200],
+["Batido Nesquik de chocolate",75.0,3.0,11.0,2.0,0.5,"botellín",200],
+["Batido de fresa",75.0,3.0,12.0,1.8,0.0,"botellín",200],
+["Batido de vainilla",72.0,3.0,11.0,1.8,0.0,"botellín",200],
+["Horchata",60.0,0.5,13.0,1.0,0.0,"vaso",200],
+["Coca-Cola",42.0,0.0,10.6,0.0,0.0,"lata",330],
+["Coca-Cola Zero",0.5,0.0,0.0,0.0,0.0,"lata",330],
+["Pepsi",42.0,0.0,10.5,0.0,0.0,"lata",330],
+["Fanta de naranja",40.0,0.0,9.6,0.0,0.0,"lata",330],
+["Fanta de limón",38.0,0.0,9.0,0.0,0.0,"lata",330],
+["Sprite",38.0,0.0,9.0,0.0,0.0,"lata",330],
+["7Up",38.0,0.0,9.2,0.0,0.0,"lata",330],
+["Aquarius de limón",22.0,0.0,5.3,0.0,0.0,"botella",500],
+["Aquarius de naranja",22.0,0.0,5.3,0.0,0.0,"botella",500],
+["Nestea de limón",28.0,0.0,6.8,0.0,0.0,"botella",500],
+["Tónica",35.0,0.0,8.7,0.0,0.0,"lata",330],
+["Agua con gas",0.0,0.0,0.0,0.0,0.0,"vaso",250],
+["Red Bull",45.0,0.0,11.0,0.0,0.0,"lata",250],
+["Monster Energy",47.0,0.0,11.5,0.0,0.0,"lata",500],
+["Burn",48.0,0.0,12.0,0.0,0.0,"lata",250],
+["Zumo de piña",50.0,0.4,12.0,0.1,0.2,"vaso",200],
+["Zumo multifrutas",50.0,0.5,12.0,0.1,0.2,"vaso",200],
+["Zumo de melocotón",48.0,0.5,11.5,0.1,0.2,"vaso",200],
+["Zumo de manzana",46.0,0.1,11.0,0.1,0.2,"vaso",200],
+["Zumo de tomate",18.0,0.8,3.5,0.1,0.5,"vaso",200],
+["Zumo de uva",65.0,0.3,16.0,0.1,0.0,"vaso",200],
+["Limonada",40.0,0.0,10.0,0.0,0.0,"vaso",250],
+["Kombucha",20.0,0.0,4.0,0.0,0.0,"botella",330],
+["Smoothie de frutas",55.0,0.6,13.0,0.2,1.0,"vaso",250],
+["Café con hielo",2.0,0.1,0.0,0.0,0.0,"vaso",200],
+["Café bombón",130.0,3.0,20.0,4.0,0.0,"taza",60],
+["Chocolate a la taza",120.0,3.0,17.0,4.5,1.0,"taza",200],
+["Cola Cao con leche semidesnatada",75.0,3.5,10.0,2.0,0.8,"taza",215],
+["Té chai latte",60.0,1.5,10.0,1.5,0.0,"taza",250],
+["Mosto",70.0,0.3,17.0,0.0,0.0,"vaso",200],
+["Cerveza Mahou",42.0,0.4,3.5,0.0,0.0,"caña",200],
+["Cerveza Estrella Galicia",43.0,0.4,3.6,0.0,0.0,"caña",200],
+["Cerveza Cruzcampo",42.0,0.4,3.4,0.0,0.0,"caña",200],
+["Cerveza con limón (clara)",35.0,0.3,7.0,0.0,0.0,"caña",200],
+["Cerveza 0,0",18.0,0.3,4.0,0.0,0.0,"botellín",200],
+["Sangría",70.0,0.0,10.0,0.0,0.0,"vaso",200],
+["Vermut",150.0,0.0,15.0,0.0,0.0,"copa",70],
+["Sidra",45.0,0.0,3.0,0.0,0.0,"vaso",200],
+["Whisky",250.0,0.0,0.0,0.0,0.0,"chupito",40],
+["Ron",230.0,0.0,0.0,0.0,0.0,"chupito",40],
+["Vodka",230.0,0.0,0.0,0.0,0.0,"chupito",40],
+["Ginebra",240.0,0.0,0.0,0.0,0.0,"chupito",40],
+["Licor de hierbas",300.0,0.0,30.0,0.0,0.0,"chupito",40],
+["Cuba libre",85.0,0.0,10.0,0.0,0.0,"combinado",250],
+["Mojito",90.0,0.0,11.0,0.0,0.0,"combinado",250],
+["Piña colada",180.0,1.0,25.0,5.0,0.0,"combinado",250],
+["Rebujito",55.0,0.0,8.0,0.0,0.0,"vaso",250],
+["Vino rosado",80.0,0.1,2.5,0.0,0.0,"copa",150],
+["Vino dulce (moscatel)",150.0,0.0,16.0,0.0,0.0,"copita",70],
+["Jerez fino",120.0,0.0,1.0,0.0,0.0,"copita",70],
+["Filete de cerdo a la plancha",190.0,28.0,0.0,8.0,0.0,"filete",120],
+["Filete de cerdo empanado",260.0,19.0,14.0,14.0,0.7,"filete",130],
+["Filete de cerdo adobado",180.0,24.0,2.0,8.0,0.0,"filete",120],
+["Filete de cerdo (crudo)",140.0,21.0,0.0,6.0,0.0,"filete",150],
+["Filete de lomo a la plancha",175.0,27.0,0.0,7.0,0.0,"filete",120],
+["Filete de magro de cerdo",160.0,25.0,0.0,6.0,0.0,"filete",120],
+["Filete de jamón de cerdo (crudo)",130.0,22.0,0.0,4.5,0.0,"filete",150],
+["Filete de pollo a la plancha",160.0,30.0,0.0,4.0,0.0,"filete",120],
+["Filete de pollo (crudo)",110.0,23.0,0.0,1.5,0.0,"filete",150],
+["Filete de pollo empanado",250.0,18.0,15.0,13.0,0.8,"filete",120],
+["Filete de pollo en salsa",130.0,18.0,4.0,5.0,0.4,"filete",150],
+["Filete de contramuslo deshuesado",185.0,24.0,0.0,10.0,0.0,"filete",110],
+["Filete de pavo a la plancha",150.0,29.0,0.0,3.5,0.0,"filete",120],
+["Filete de pavo (crudo)",105.0,23.0,0.0,1.0,0.0,"filete",120],
+["Filete de pavo empanado",235.0,18.0,16.0,10.0,0.8,"filete",110],
+["Filete de ternera a la plancha",190.0,28.0,0.0,8.0,0.0,"filete",150],
+["Filete de ternera (crudo)",135.0,21.0,0.0,5.5,0.0,"filete",150],
+["Filete de ternera empanado",265.0,19.0,15.0,15.0,0.8,"filete",130],
+["Filete de ternera con pimientos",150.0,18.0,4.0,7.0,1.0,"ración",200],
+["Filete ruso",230.0,15.0,10.0,14.0,0.8,"filete",100],
+["Filete de cordero",230.0,25.0,0.0,14.0,0.0,"filete",120],
+["San Jacobo (jamón y queso)",270.0,13.0,17.0,16.0,1.0,"unidad",100],
+["Cachopo de ternera",290.0,20.0,14.0,17.0,1.0,"cachopo",250],
+["Escalope de pollo",250.0,18.0,15.0,13.0,0.8,"escalope",130],
+["Escalope milanesa de ternera",265.0,19.0,15.0,15.0,0.8,"escalope",130],
+["Medallón de pollo",220.0,17.0,12.0,11.0,0.7,"medallón",90],
+["Medallón de ternera",200.0,20.0,8.0,10.0,0.5,"medallón",100],
+["Lomo de cerdo en adobo",190.0,23.0,2.0,10.0,0.0,"ración",120],
+["Solomillo de ternera",150.0,22.0,0.0,6.5,0.0,"solomillo",150],
+["Entrecot de ternera",230.0,26.0,0.0,14.0,0.0,"entrecot",220],
+["Chuletón de ternera",250.0,25.0,0.0,16.0,0.0,"chuletón",400],
+["Churrasco de cerdo",280.0,23.0,0.0,21.0,0.0,"ración",180],
+["Presa ibérica a la plancha",260.0,26.0,0.0,17.0,0.0,"ración",150],
+["Secreto ibérico a la plancha",300.0,23.0,0.0,23.0,0.0,"ración",150],
+["Pluma ibérica a la plancha",280.0,25.0,0.0,20.0,0.0,"ración",150],
+["Costillas de cerdo en salsa",260.0,18.0,6.0,18.0,0.5,"ración",200],
+["Carrillada de cerdo estofada",230.0,24.0,3.0,14.0,0.5,"ración",180],
+["Albóndigas en salsa de tomate",170.0,11.0,8.0,10.0,1.0,"ración",200],
+["Hamburguesa de ternera",220.0,18.0,2.0,15.0,0.0,"hamburguesa",120],
+["Hamburguesa de pollo",175.0,18.0,3.0,9.0,0.2,"hamburguesa",100],
+["Hamburguesa de pavo",160.0,19.0,2.0,8.0,0.2,"hamburguesa",100],
+["Hamburguesa de cerdo",260.0,16.0,3.0,21.0,0.0,"hamburguesa",100],
+["Hamburguesa vegetal",200.0,14.0,10.0,11.0,4.0,"hamburguesa",100],
+["Burger (carne picada mixta)",250.0,17.0,3.0,19.0,0.0,"hamburguesa",100],
+["Salchichas Frankfurt",270.0,11.0,3.0,24.0,0.0,"salchicha",40],
+["Salchichas de pollo",200.0,14.0,4.0,14.0,0.0,"salchicha",50],
+["Salchichas de ternera",240.0,13.0,3.0,20.0,0.0,"salchicha",50],
+["Chistorra",440.0,20.0,2.0,40.0,0.0,"unidad",40],
+["Morcilla",380.0,14.0,8.0,33.0,1.0,"ración",100],
+["Butifarra",330.0,15.0,1.0,30.0,0.0,"ración",100],
+["Longaniza",370.0,19.0,1.0,32.0,0.0,"ración",60],
+["Pechuga de pollo a la plancha con limón",165.0,31.0,0.0,3.6,0.0,"filete",120],
+["Pollo al ajillo",190.0,22.0,2.0,10.0,0.3,"ración",200],
+["Pollo al horno con patatas",150.0,14.0,10.0,6.0,1.0,"ración",300],
+["Pollo asado (sin piel)",165.0,29.0,0.0,5.0,0.0,"ración",150],
+["Pollo frito",260.0,20.0,12.0,15.0,0.5,"pieza",120],
+["Pollo teriyaki",150.0,17.0,10.0,4.0,0.3,"ración",250],
+["Pavo asado",150.0,27.0,1.0,4.0,0.0,"ración",150],
+["Conejo guisado",170.0,22.0,3.0,8.0,0.5,"ración",200],
+["Cordero asado",250.0,23.0,0.0,17.0,0.0,"ración",150],
+["Cerdo a la plancha con pimientos",170.0,20.0,3.0,8.0,1.0,"ración",200],
+["Salchichón",450.0,25.0,1.0,38.0,0.0,"loncha",10],
+["Fuet",480.0,28.0,3.0,40.0,0.0,"fuet",50],
+["Salami",430.0,22.0,1.0,38.0,0.0,"loncha",10],
+["Mortadela",300.0,14.0,3.0,26.0,0.0,"loncha",15],
+["Sobrasada",480.0,15.0,1.0,45.0,0.0,"cucharada",20],
+["Chopped de cerdo",250.0,13.0,3.0,21.0,0.0,"loncha",20],
+["Pollo en lonchas",100.0,19.0,1.0,2.0,0.0,"loncha",15],
+["Pavo en lonchas (extra)",105.0,18.0,1.5,2.5,0.0,"loncha",15],
+["Jamón cocido extra",110.0,18.0,1.0,4.0,0.0,"loncha",15],
+["Jamón ibérico",290.0,30.0,0.0,19.0,0.0,"loncha",10],
+["Lomo embuchado",380.0,50.0,1.0,20.0,0.0,"loncha",10],
+["Lacón",120.0,21.0,0.0,4.0,0.0,"loncha",20],
+["Panceta curada",530.0,9.0,0.0,53.0,0.0,"loncha",10],
+["Bacon ahumado",420.0,14.0,1.0,40.0,0.0,"loncha",12],
+["Tacos de jamón serrano",240.0,30.0,0.0,13.0,0.0,"puñado",30],
+["Queso de cerdo",250.0,15.0,2.0,20.0,0.0,"loncha",20],
+["Paté de hígado de cerdo",280.0,10.0,3.0,25.0,0.0,"cucharada",15],
+["Foie gras (pâté)",400.0,10.0,3.0,38.0,0.0,"cucharada",15],
+["Morcón",420.0,20.0,2.0,38.0,0.0,"loncha",10],
+["Cecina",200.0,35.0,0.0,7.0,0.0,"loncha",10],
+["Lubina a la plancha",120.0,20.0,0.0,4.0,0.0,"lubina",200],
+["Lubina al horno",130.0,20.0,0.0,5.0,0.0,"ración",180],
+["Dorada al horno",125.0,20.0,0.0,5.0,0.0,"ración",180],
+["Merluza a la plancha",100.0,20.0,0.0,2.0,0.0,"filete",150],
+["Merluza a la romana",190.0,13.0,10.0,11.0,0.5,"filete",150],
+["Merluza en salsa verde",110.0,16.0,3.0,4.0,0.3,"ración",200],
+["Lenguado a la plancha",100.0,20.0,0.0,2.0,0.0,"filete",120],
+["Rape a la plancha",85.0,18.0,0.0,1.0,0.0,"ración",150],
+["Rodaballo a la plancha",110.0,17.0,0.0,4.0,0.0,"ración",150],
+["Salmón a la plancha",210.0,25.0,0.0,12.0,0.0,"filete",130],
+["Salmón al horno",190.0,22.0,0.0,11.0,0.0,"filete",130],
+["Salmón ahumado",180.0,18.0,0.0,12.0,0.0,"loncha",15],
+["Atún a la plancha",180.0,29.0,0.0,7.0,0.0,"filete",150],
+["Atún claro en aceite",190.0,27.0,0.0,9.0,0.0,"lata",50],
+["Atún en escabeche",180.0,24.0,1.0,9.0,0.0,"lata",50],
+["Bonito del norte en aceite",200.0,25.0,0.0,11.0,0.0,"lata",60],
+["Caballa en aceite",230.0,19.0,0.0,17.0,0.0,"lata",60],
+["Sardinas en aceite",210.0,24.0,0.0,12.0,0.0,"lata",60],
+["Sardinas a la plancha",190.0,22.0,0.0,11.0,0.0,"ración",120],
+["Boquerones fritos",230.0,18.0,8.0,14.0,0.3,"ración",120],
+["Boquerones en vinagre",120.0,17.0,1.0,5.0,0.0,"ración",80],
+["Anchoas en aceite",210.0,29.0,0.0,10.0,0.0,"anchoa",4],
+["Pescadilla frita",230.0,17.0,10.0,14.0,0.4,"ración",150],
+["Pescadilla en salsa",110.0,17.0,2.0,4.0,0.2,"ración",200],
+["Bacalao rebozado",220.0,15.0,12.0,12.0,0.5,"ración",150],
+["Bacalao a la plancha",90.0,20.0,0.0,0.8,0.0,"lomo",150],
+["Bacalao al pil pil",180.0,18.0,2.0,11.0,0.0,"ración",180],
+["Pulpo a la gallega",110.0,16.0,4.0,3.0,0.5,"ración",150],
+["Calamares a la plancha",100.0,18.0,1.0,2.5,0.0,"ración",150],
+["Chipirones a la plancha",95.0,17.0,1.0,2.5,0.0,"ración",150],
+["Sepia a la plancha",90.0,17.0,1.0,1.5,0.0,"ración",150],
+["Gambas a la plancha",100.0,20.0,0.5,1.8,0.0,"ración",150],
+["Langostinos a la plancha",95.0,20.0,0.5,1.5,0.0,"ración",150],
+["Mejillones al vapor",86.0,12.0,3.7,2.2,0.0,"ración",200],
+["Almejas a la marinera",90.0,10.0,3.0,3.0,0.2,"ración",200],
+["Berberechos al natural",60.0,10.0,2.0,1.0,0.0,"ración",100],
+["Palitos de cangrejo (surimi)",95.0,8.0,13.0,0.5,0.0,"palito",15],
+["Gulas",120.0,9.0,8.0,6.0,0.0,"ración",80],
+["Pez espada a la plancha",140.0,20.0,0.0,6.0,0.0,"ración",150],
+["Trucha al horno",140.0,20.0,0.0,6.0,0.0,"trucha",200],
+["Tortilla de bacalao",180.0,12.0,8.0,11.0,0.5,"unidad",80],
+["Croquetas de pescado",210.0,7.0,20.0,11.0,1.0,"croqueta",30],
+["Rejos de calamar rebozados",230.0,12.0,18.0,12.0,0.7,"ración",150],
+["Fish and chips",230.0,11.0,20.0,12.0,1.5,"ración",300],
+["Rabanitos",16.0,0.7,3.4,0.1,1.6,"unidad",10],
+["Apio",16.0,0.7,3.0,0.2,1.6,"rama",40],
+["Col blanca",25.0,1.3,6.0,0.1,2.5,"",0],
+["Lombarda",31.0,1.4,7.0,0.2,2.1,"",0],
+["Coles de Bruselas",43.0,3.4,9.0,0.3,3.8,"",0],
+["Acelgas",19.0,1.8,3.7,0.2,1.6,"",0],
+["Setas",25.0,3.0,3.5,0.3,2.2,"",0],
+["Pimiento verde",20.0,0.9,4.6,0.2,1.7,"pimiento",120],
+["Pimiento rojo",31.0,1.0,6.0,0.3,2.1,"pimiento",150],
+["Pimientos del piquillo",30.0,1.0,6.0,0.4,2.0,"pimiento",30],
+["Ajo",150.0,6.4,33.0,0.5,2.1,"diente",4],
+["Tomate cherry",18.0,0.9,3.9,0.2,1.2,"unidad",15],
+["Tomate triturado",24.0,1.2,4.2,0.2,1.2,"cucharada",20],
+["Tomate frito casero",75.0,1.5,8.0,4.5,1.2,"cucharada",25],
+["Lechuga iceberg",14.0,0.9,3.0,0.1,1.2,"",0],
+["Canónigos",21.0,2.0,3.6,0.4,1.5,"",0],
+["Brotes de espinacas",23.0,2.9,3.6,0.4,2.2,"",0],
+["Mezcla de ensalada (bolsa)",18.0,1.4,2.8,0.2,1.6,"bolsa",100],
+["Calabacín a la plancha",35.0,1.5,3.5,1.5,1.2,"",0],
+["Berenjena a la plancha",45.0,1.0,5.0,2.5,3.0,"",0],
+["Verduras al vapor",35.0,2.0,6.0,0.3,2.8,"ración",200],
+["Verduras a la plancha",50.0,2.0,6.0,2.0,3.0,"ración",200],
+["Menestra de verduras",60.0,3.0,9.0,1.5,3.5,"ración",250],
+["Pisto con huevo",85.0,4.0,6.0,5.0,2.0,"ración",250],
+["Revuelto de setas",130.0,8.0,3.0,9.0,1.0,"ración",200],
+["Revuelto de espárragos",120.0,8.0,3.0,8.5,1.0,"ración",200],
+["Espinacas con garbanzos",110.0,6.0,11.0,4.0,4.0,"ración",250],
+["Judías verdes con jamón",60.0,4.0,6.0,2.5,2.5,"ración",250],
+["Habas con jamón",90.0,6.0,10.0,3.0,4.5,"ración",250],
+["Alcachofas a la plancha",55.0,3.0,9.0,1.5,5.0,"ración",200],
+["Espárragos trigueros a la plancha",40.0,3.0,4.0,2.0,2.0,"ración",150],
+["Ensalada de tomate y cebolla",45.0,1.0,5.0,2.5,1.5,"ración",200],
+["Ensalada César",150.0,8.0,8.0,10.0,1.5,"ración",250],
+["Ensalada mixta con atún",75.0,7.0,4.0,3.5,1.5,"ración",250],
+["Ensalada de pasta",140.0,5.0,20.0,5.0,2.0,"ración",250],
+["Ensalada campera",130.0,5.0,12.0,7.0,2.0,"ración",300],
+["Ensalada de garbanzos",120.0,6.0,15.0,4.0,4.0,"ración",250],
+["Gazpacho andaluz",40.0,0.8,4.0,2.2,0.8,"vaso",250],
+["Ajoblanco",110.0,2.5,7.0,8.0,1.0,"vaso",250],
+["Boniato asado",90.0,2.0,21.0,0.1,3.3,"boniato",200],
+["Patatas al horno con pimentón",110.0,2.5,20.0,2.5,2.0,"ración",250],
+["Patatas a lo pobre",130.0,2.5,17.0,6.0,2.0,"ración",250],
+["Patatas con costillas",140.0,8.0,13.0,7.0,1.5,"ración",300],
+["Puré de patata casero",90.0,2.0,14.0,3.0,1.5,"ración",250],
+["Puré de calabaza",45.0,1.0,8.0,1.2,1.5,"ración",250],
+["Albaricoque",48.0,1.4,11.0,0.4,2.0,"albaricoque",40],
+["Nectarina",44.0,1.1,10.5,0.3,1.7,"nectarina",150],
+["Limón",29.0,1.1,9.0,0.3,2.8,"limón",90],
+["Lima",30.0,0.7,10.5,0.2,2.8,"lima",60],
+["Papaya",43.0,0.5,11.0,0.3,1.7,"",0],
+["Coco fresco",350.0,3.3,15.0,33.0,9.0,"",0],
+["Caqui",70.0,0.6,18.0,0.2,3.6,"caqui",150],
+["Chirimoya",75.0,1.6,18.0,0.7,3.0,"chirimoya",250],
+["Moras",43.0,1.4,10.0,0.5,5.0,"",0],
+["Grosellas",56.0,1.4,14.0,0.2,4.3,"",0],
+["Lichis",66.0,0.8,17.0,0.4,1.3,"lichi",10],
+["Mandarinas en almíbar",65.0,0.5,16.0,0.0,0.5,"",0],
+["Melocotón en almíbar",65.0,0.4,16.0,0.0,0.8,"mitad",60],
+["Piña en almíbar",70.0,0.4,18.0,0.0,0.8,"rodaja",50],
+["Macedonia de frutas",55.0,0.5,13.0,0.2,1.5,"bol",200],
+["Ensalada de frutas con zumo",50.0,0.5,12.0,0.2,1.5,"bol",200],
+["Fruta variada (plato)",50.0,0.6,12.0,0.2,1.8,"plato",250],
+["Plátano canario",90.0,1.1,20.0,0.3,2.0,"plátano",90],
+["Manzana golden",52.0,0.3,14.0,0.2,2.4,"manzana",180],
+["Aguacate Hass",160.0,2.0,8.5,14.7,6.7,"aguacate",150],
+["Zumo de naranja natural",45.0,0.7,10.4,0.2,0.2,"vaso",200],
+["Uvas pasas",299.0,3.0,79.0,0.5,4.5,"puñado",25],
+["Orejones de albaricoque",240.0,3.4,55.0,0.5,7.0,"unidad",8],
+["Ciruelas pasas",240.0,2.2,64.0,0.4,7.0,"unidad",10],
+["Frutos rojos congelados",45.0,0.8,10.0,0.3,4.0,"puñado",80],
+["Arroz blanco (crudo)",350.0,7.0,78.0,0.6,1.3,"puñado",60],
+["Arroz basmati cocido",130.0,2.7,28.0,0.3,0.4,"",0],
+["Arroz salvaje cocido",100.0,4.0,21.0,0.3,1.8,"",0],
+["Arroz integral (crudo)",350.0,7.5,73.0,2.7,3.5,"puñado",60],
+["Arroz con pollo",150.0,8.0,20.0,4.0,1.0,"ración",300],
+["Arroz tres delicias (restaurante)",170.0,5.0,27.0,4.5,1.5,"plato",300],
+["Arroz negro",150.0,7.0,22.0,3.5,0.8,"ración",300],
+["Arroz con verduras",130.0,3.0,24.0,2.5,1.8,"ración",300],
+["Arroz caldoso con marisco",130.0,8.0,18.0,3.0,0.8,"ración",350],
+["Paella mixta",150.0,9.0,20.0,4.0,1.0,"ración",350],
+["Paella de verduras",130.0,4.0,22.0,3.0,2.0,"ración",350],
+["Fideuá",160.0,9.0,22.0,4.0,1.0,"ración",350],
+["Espaguetis (crudos)",350.0,12.0,72.0,1.5,3.0,"ración",80],
+["Macarrones (crudos)",350.0,12.0,72.0,1.5,3.0,"ración",80],
+["Tallarines al huevo (crudos)",360.0,13.0,70.0,3.0,3.0,"ración",80],
+["Pasta integral (cruda)",340.0,13.0,64.0,2.5,8.0,"ración",80],
+["Pasta fresca rellena (tortellini)",270.0,10.0,40.0,7.0,2.0,"ración",150],
+["Ravioli de carne",230.0,9.0,35.0,6.0,2.0,"ración",200],
+["Lasaña de carne",150.0,8.0,14.0,7.0,1.0,"ración",300],
+["Canelones de carne",170.0,9.0,14.0,9.0,1.0,"canelón",100],
+["Espaguetis a la carbonara",180.0,8.0,22.0,7.0,1.0,"ración",300],
+["Espaguetis con gambas",150.0,7.0,24.0,3.0,1.5,"ración",300],
+["Macarrones con chorizo",190.0,8.0,22.0,8.0,1.5,"ración",300],
+["Pasta con pesto",200.0,7.0,26.0,8.0,2.0,"ración",250],
+["Noodles instantáneos (cocinados)",130.0,3.0,20.0,4.0,1.0,"ración",250],
+["Cuscús con verduras",110.0,4.0,20.0,1.5,2.0,"ración",250],
+["Bulgur cocido",85.0,3.0,19.0,0.2,4.5,"",0],
+["Polenta cocida",70.0,1.5,15.0,0.4,1.0,"",0],
+["Quinoa con verduras",120.0,4.5,20.0,2.5,3.0,"ración",250],
+["Gnocchi con tomate",140.0,3.5,28.0,2.0,1.5,"ración",250],
+["Pan con tomate (tostada de barra)",180.0,5.0,30.0,4.0,2.0,"tostada",60],
+["Lentejas estofadas",120.0,7.5,15.0,3.0,5.0,"plato",300],
+["Lentejas con arroz",130.0,6.0,22.0,2.0,4.0,"plato",300],
+["Potaje de garbanzos",120.0,7.0,14.0,4.0,5.0,"plato",300],
+["Garbanzos con chorizo",150.0,8.0,14.0,7.0,5.0,"plato",300],
+["Judías blancas con chorizo",130.0,7.0,14.0,5.0,5.0,"plato",300],
+["Fabada asturiana",160.0,9.0,11.0,9.0,4.0,"plato",350],
+["Alubias con arroz",130.0,6.0,20.0,3.0,5.0,"plato",300],
+["Cocido completo",150.0,10.0,13.0,7.0,4.0,"plato",400],
+["Sopa de pollo con fideos",45.0,3.0,5.0,1.5,0.3,"plato",300],
+["Sopa castellana",70.0,4.0,6.0,3.0,0.5,"plato",300],
+["Crema de verduras",50.0,1.5,7.0,2.0,1.5,"plato",300],
+["Crema de puerros",60.0,1.5,8.0,2.5,1.5,"plato",300],
+["Salmorejo cordobés",95.0,2.5,7.0,6.5,1.0,"plato",250],
+["Tortilla de patata con cebolla",160.0,6.0,12.0,10.0,1.0,"pincho",150],
+["Tortilla de calabacín",130.0,8.0,4.0,9.0,1.0,"ración",150],
+["Tortilla de jamón",190.0,12.0,1.0,15.0,0.0,"ración",120],
+["Tortilla de champiñones",140.0,9.0,3.0,10.0,0.8,"ración",150],
+["Huevos a la plancha",190.0,13.0,1.0,15.0,0.0,"unidad",50],
+["Huevos estrellados con jamón",230.0,12.0,14.0,14.0,1.0,"ración",250],
+["Huevos rellenos",170.0,9.0,3.0,14.0,0.0,"unidad",60],
+["Huevos al plato con tomate",130.0,8.0,5.0,9.0,1.0,"ración",250],
+["Revuelto de gambas",150.0,13.0,2.0,10.0,0.0,"ración",200],
+["Revuelto de jamón",170.0,12.0,1.0,13.0,0.0,"ración",150],
+["Croquetas de jamón",230.0,7.0,22.0,12.0,1.0,"croqueta",30],
+["Croquetas de pollo",220.0,7.0,21.0,12.0,1.0,"croqueta",30],
+["Croquetas de queso",240.0,7.0,21.0,14.0,1.0,"croqueta",30],
+["Calamares a la romana",240.0,12.0,20.0,12.0,1.0,"ración",150],
+["Empanadilla de atún",300.0,8.0,28.0,17.0,1.2,"empanadilla",70],
+["Empanada gallega de atún",240.0,9.0,27.0,10.0,1.5,"porción",120],
+["Pizza margarita",240.0,10.0,30.0,9.0,2.0,"porción",120],
+["Pizza de jamón y queso",250.0,11.0,30.0,10.0,2.0,"porción",120],
+["Pizza barbacoa",260.0,11.0,30.0,11.0,2.0,"porción",120],
+["Pizza cuatro quesos",280.0,13.0,28.0,14.0,2.0,"porción",120],
+["Pizza pepperoni",270.0,11.0,29.0,13.0,2.0,"porción",120],
+["Pizza congelada de queso",250.0,10.0,30.0,10.0,2.0,"porción",125],
+["Hamburguesa completa",230.0,12.0,20.0,11.0,1.5,"hamburguesa",250],
+["Perrito caliente",260.0,10.0,22.0,15.0,1.0,"perrito",120],
+["Burrito de pollo",200.0,11.0,24.0,6.0,2.5,"burrito",250],
+["Taco de carne",220.0,10.0,18.0,12.0,2.0,"taco",60],
+["Nachos con queso",320.0,8.0,38.0,16.0,3.0,"ración",100],
+["Kebab de pollo (dürüm)",200.0,11.0,20.0,8.0,2.0,"dürüm",350],
+["Kebab de ternera (pita)",210.0,11.0,20.0,9.0,2.0,"pita",330],
+["Falafel",330.0,13.0,32.0,18.0,5.0,"unidad",18],
+["Hummus con pan de pita",200.0,8.0,24.0,8.0,5.0,"ración",150],
+["Sushi nigiri",150.0,7.0,24.0,2.0,0.5,"pieza",30],
+["Sushi maki",145.0,5.0,27.0,2.0,1.0,"pieza",25],
+["Ramen",90.0,5.0,11.0,3.0,1.0,"bol",500],
+["Pad thai",170.0,8.0,22.0,6.0,1.5,"ración",350],
+["Curry de pollo con arroz",160.0,9.0,20.0,5.0,1.5,"ración",350],
+["Estofado de ternera con patatas",130.0,11.0,9.0,6.0,1.0,"ración",300],
+["Carne guisada con patatas",120.0,10.0,9.0,5.0,1.0,"ración",300],
+["Carne con tomate",140.0,14.0,6.0,7.0,1.0,"ración",250],
+["Pollo al curry con nata",180.0,15.0,4.0,11.0,0.5,"ración",250],
+["Pollo con champiñones",150.0,18.0,3.0,7.0,0.8,"ración",250],
+["Pimientos rellenos de carne",140.0,9.0,9.0,8.0,2.0,"pimiento",200],
+["Berenjenas rellenas",130.0,7.0,8.0,8.0,3.0,"ración",250],
+["Calabacines rellenos",110.0,7.0,6.0,6.0,2.0,"ración",250],
+["Cazón en adobo",230.0,17.0,8.0,15.0,0.5,"ración",120],
+["Tortillitas de camarones",330.0,9.0,28.0,20.0,1.0,"unidad",30],
+["Ensaladilla con atún",190.0,4.0,12.0,14.0,1.7,"ración",150],
+["Patatas bravas con alioli",200.0,2.5,22.0,11.0,2.5,"ración",200],
+["Montaditos variados",230.0,9.0,26.0,10.0,1.5,"montadito",100],
+["Pinchos variados de bar",220.0,8.0,18.0,13.0,1.0,"pincho",60],
+["Aceite de girasol",884.0,0.0,0.0,100.0,0.0,"cucharada",10],
+["Aceite de oliva virgen extra",884.0,0.0,0.0,100.0,0.0,"cucharada",10],
+["Margarina",720.0,0.2,0.5,80.0,0.0,"cucharadita",5],
+["Mantequilla sin sal",717.0,0.9,0.1,81.0,0.0,"cucharadita",5],
+["Alioli",640.0,1.0,2.0,70.0,0.0,"cucharada",15],
+["Salsa César",400.0,3.0,4.0,42.0,0.0,"cucharada",15],
+["Salsa brava",120.0,1.5,12.0,7.0,1.0,"cucharada",20],
+["Salsa de yogur",110.0,2.5,5.0,9.0,0.0,"cucharada",20],
+["Tzatziki",100.0,3.0,4.0,8.0,0.5,"cucharada",20],
+["Guacamole",150.0,2.0,7.0,13.0,5.0,"cucharada",25],
+["Mostaza",66.0,4.0,6.0,3.0,3.0,"cucharadita",5],
+["Mayonesa light",290.0,1.0,8.0,28.0,0.0,"cucharada",15],
+["Kétchup sin azúcar",40.0,1.2,8.0,0.1,1.0,"cucharada",15],
+["Salsa de queso",180.0,6.0,8.0,13.0,0.0,"cucharada",20],
+["Salsa bechamel",130.0,3.0,9.0,9.0,0.3,"cucharada",20],
+["Salsa boloñesa",120.0,6.0,6.0,8.0,1.0,"cucharada",30],
+["Salsa carbonara",190.0,4.0,5.0,17.0,0.0,"cucharada",30],
+["Salsa de tomate casera",45.0,1.5,8.0,1.0,1.5,"cucharada",20],
+["Vinagre",20.0,0.0,0.5,0.0,0.0,"cucharada",15],
+["Vinagreta",300.0,0.0,4.0,32.0,0.0,"cucharada",15],
+["Alcaparras",25.0,2.0,5.0,0.5,3.0,"cucharadita",5],
+["Pimentón",290.0,14.0,54.0,13.0,35.0,"cucharadita",3],
+["Sal",0.0,0.0,0.0,0.0,0.0,"pizca",1],
+["Miel de abeja",304.0,0.3,82.0,0.0,0.0,"cucharadita",7],
+["Mermelada sin azúcar",120.0,0.4,30.0,0.1,1.0,"cucharada",15],
+["Mermelada de fresa",250.0,0.4,62.0,0.1,0.5,"cucharada",15],
+["Crema de cacahuete natural",590.0,26.0,14.0,50.0,7.0,"cucharada",16],
+["Tahini",600.0,17.0,21.0,54.0,9.0,"cucharada",15],
+["Tomate rallado",20.0,1.0,4.0,0.2,1.2,"cucharada",20],
+["Whey protein (batido con agua)",120.0,24.0,3.0,1.5,0.0,"cacito",30],
+["Proteína vegetal en polvo",380.0,70.0,8.0,7.0,4.0,"cacito",30],
+["Pan proteico",230.0,25.0,20.0,5.0,6.0,"rebanada",35],
+["Tortitas proteicas",140.0,14.0,12.0,4.0,2.0,"tortita",40],
+["Yogur skyr con fruta",75.0,9.0,8.0,0.2,0.5,"tarrina",150],
+["Queso batido 0% con fruta",60.0,8.0,7.0,0.2,0.5,"tarrina",125],
+["Pechuga de pollo en lonchas",105.0,20.0,1.0,2.0,0.0,"loncha",15],
+["Claras de huevo líquidas",50.0,11.0,0.7,0.2,0.0,"vaso",100],
+["Atún al natural en lata grande",115.0,26.0,0.0,1.0,0.0,"lata",80],
+["Avena con proteína (porridge)",130.0,9.0,15.0,3.0,2.0,"bol",250],
+["Pan con aceite",321.3,7.7,50.0,10.2,2.3,"ración",66],
+["Pan con aceite y sal",321.3,7.7,50.0,10.2,2.3,"ración",66],
+["Pan con aceite y azúcar",328.4,6.9,55.4,9.1,2.0,"ración",74],
+["Pan con mantequilla",329.6,7.4,47.2,12.6,2.1,"ración",70],
+["Pan con mantequilla y azúcar",335.5,6.7,52.6,11.3,1.9,"ración",78],
+["Pan con mantequilla y mermelada",302.7,6.0,51.6,8.2,1.8,"ración",88],
+["Pan con aguacate",212.5,5.2,31.8,8.0,4.6,"ración",120],
+["Pan con aguacate y huevo",195.6,7.5,22.7,8.8,3.2,"ración",170],
+["Pan con tomate",207.6,5.2,32.6,6.4,1.9,"ración",106],
+["Pan con jamón serrano",257.0,16.0,36.7,5.1,1.7,"ración",90],
+["Pan con jamón serrano y tomate",210.0,11.0,25.6,7.2,1.5,"ración",135],
+["Pan con jamón york",213.3,11.3,37.2,2.1,1.7,"ración",90],
+["Pan con queso",303.3,14.0,36.8,11.1,1.7,"ración",90],
+["Pan con jamón york y queso",232.7,13.3,30.8,6.3,1.4,"ración",110],
+["Pan con Nutella",333.5,8.0,55.6,8.6,2.7,"ración",80],
+["Pan con chocolate",343.5,8.4,49.7,11.7,4.6,"ración",80],
+["Pan con paté",269.4,8.9,39.7,8.2,1.8,"ración",85],
+["Pan con queso crema",260.6,7.6,40.0,7.9,1.8,"ración",85],
+["Pan con atún y mayonesa",232.6,15.6,26.5,7.0,1.2,"ración",125],
+["Pan con salchichón",319.4,13.4,39.1,12.0,1.8,"ración",85],
+["Pan con chorizo",320.9,13.1,39.4,12.0,1.8,"ración",85],
+["Pan con lomo embuchado",298.8,20.7,39.1,6.7,1.8,"ración",85],
+["Pan con tortilla de patata",193.1,6.9,28.8,5.5,1.6,"ración",160],
+["Pan con pavo",201.0,12.3,33.6,1.7,1.5,"ración",100],
+["Pan con crema de cacahuete",346.2,12.9,44.7,13.4,3.6,"ración",80],
+["Pan con huevo frito",235.1,10.7,31.5,7.2,1.4,"ración",106],
+["Pan con aceite y jamón",296.2,15.0,34.4,11.1,1.6,"ración",96],
+["Tostada integral con aceite",330.1,7.8,35.7,16.0,6.1,"ración",46],
+["Tostada integral con mantequilla",325.3,7.6,34.2,16.3,5.8,"ración",48],
+["Tostada integral con aguacate y tomate",143.1,3.8,17.1,6.8,5.1,"ración",130],
+["Tostada integral con queso fresco y mermelada",142.3,7.2,23.7,1.5,3.1,"ración",95],
+["Tostada de salmón y queso crema",225.3,11.2,19.1,10.8,3.1,"ración",90],
+["Tostada con huevo y bacon",244.2,11.8,17.2,13.3,2.9,"ración",98],
+["Tostada con jamón y queso",223.9,14.4,20.2,8.7,3.3,"ración",85],
+["Tostada con atún y tomate",125.8,13.5,13.3,1.5,2.4,"ración",135],
+["Sándwich de queso",292.2,14.5,28.7,13.1,1.4,"sándwich",90],
+["Sándwich de jamón york",198.9,12.3,28.4,3.7,1.4,"sándwich",90],
+["Sándwich de pavo y queso",219.1,14.4,23.6,7.0,1.1,"sándwich",110],
+["Sándwich de pollo con mayonesa",213.3,10.6,22.6,8.8,1.3,"sándwich",115],
+["Sándwich mixto a la plancha",260.7,13.9,22.7,12.6,1.1,"sándwich",115],
+["Sándwich vegetal con atún",162.8,9.6,13.9,7.6,1.0,"sándwich",200],
+["Sándwich de Nocilla",360.0,7.7,52.7,12.7,2.7,"sándwich",75],
+["Sándwich de bacon y queso",319.0,13.7,24.8,18.1,1.2,"sándwich",104],
+["Sándwich de salchichón",330.0,14.0,33.7,15.0,1.7,"sándwich",75],
+["Bocadillo de queso",303.3,14.0,36.8,11.1,1.7,"bocadillo",150],
+["Bocadillo de jamón york y queso",238.2,12.9,33.1,6.1,1.5,"bocadillo",170],
+["Bocadillo de salchichón",317.9,13.2,39.6,11.7,1.8,"bocadillo",140],
+["Bocadillo de chorizo",319.3,12.9,39.9,11.7,1.8,"bocadillo",140],
+["Bocadillo de bacon y queso",308.6,12.1,33.7,13.9,1.5,"bocadillo",166],
+["Bocadillo de tortilla francesa",225.0,10.5,28.0,7.6,1.2,"bocadillo",200],
+["Bocadillo de calamares",272.9,9.8,35.8,9.9,1.7,"bocadillo",210],
+["Bocadillo de lomo con pimientos",197.1,14.5,27.0,3.3,1.5,"bocadillo",210],
+["Bocadillo de pollo empanado",254.8,11.7,30.7,9.5,1.5,"bocadillo",230],
+["Bocadillo de pechuga a la plancha",196.3,15.3,22.2,5.0,1.2,"bocadillo",255],
+["Bocadillo de filete de cerdo",235.9,18.6,25.2,6.5,1.1,"bocadillo",220],
+["Bocadillo de filete de pavo",172.5,15.5,23.1,2.0,1.2,"bocadillo",245],
+["Bocadillo de filete de ternera",201.7,16.0,24.7,4.1,1.3,"bocadillo",230],
+["Bocadillo de atún con mayonesa",208.6,11.1,27.0,6.2,1.4,"bocadillo",210],
+["Bocadillo de Nocilla",328.5,7.9,55.7,8.1,2.6,"bocadillo",130],
+["Bocadillo de jamón serrano y tomate",223.6,11.5,30.6,6.2,1.6,"bocadillo",185],
+["Bocadillo de albóndigas",213.2,9.9,29.4,6.0,1.7,"bocadillo",220],
+["Bocadillo de San Jacobo",267.5,10.8,36.0,8.6,1.8,"bocadillo",200],
+["Bocadillo de pavo y queso",229.7,13.4,31.3,5.5,1.4,"bocadillo",180],
+["Hamburguesa casera completa",199.9,12.1,15.5,9.6,0.9,"hamburguesa",235],
+["Hamburguesa de pollo completa",194.7,11.2,16.1,8.8,1.0,"hamburguesa",215],
+["Perrito caliente casero",250.2,9.1,23.6,13.2,1.2,"perrito",125],
+["Cereales Chocapic con leche",102.5,4.1,16.2,2.2,1.0,"cuenco",240],
+["Cereales Special K con leche",100.8,4.7,16.4,1.7,0.4,"cuenco",240],
+["Cereales con leche y plátano",97.6,3.1,18.5,1.1,0.9,"cuenco",340],
+["Cola Cao con galletas María",112.5,3.9,16.9,2.9,1.0,"desayuno",240],
+["Café con leche y galletas",75.9,2.7,11.2,2.2,0.3,"desayuno",225],
+["Café con leche y tostada con aceite",103.0,3.6,14.7,3.4,0.6,"desayuno",266],
+["Café con leche y bollo",112.7,3.2,14.5,4.5,0.4,"desayuno",255],
+["Leche con Cola Cao y tostada con mantequilla",137.5,4.5,19.1,4.6,1.1,"desayuno",285],
+["Café con leche y croissant de mantequilla",118.5,3.5,12.5,5.9,0.5,"desayuno",260],
+["Café con leche y napolitana",128.9,3.5,15.3,6.0,0.4,"desayuno",275],
+["Plátano con Nutella",148.6,1.8,24.9,4.3,2.2,"merienda",115],
+["Manzana con crema de cacahuete",103.9,2.8,14.0,5.0,2.8,"merienda",166],
+["Yogur con cereales",113.3,4.9,16.4,3.1,0.4,"merienda",150],
+["Fruta y galletas",97.1,1.1,21.3,1.5,2.4,"merienda",170],
+["Galletas con leche",96.7,3.8,14.0,2.8,0.3,"merienda",230],
+["Galletas Oreo con leche",107.5,3.5,13.8,4.2,0.4,"merienda",233],
+["Tostada de queso fresco y mermelada",142.3,7.2,23.7,1.5,3.1,"merienda",95],
+["Yogur con galletas Digestive",140.2,4.1,16.0,6.7,0.7,"merienda",155],
+["Huevos fritos con patatas",267.9,7.3,25.7,15.0,2.4,"plato",242],
+["Huevos con jamón y patatas",264.9,9.9,22.9,14.8,2.1,"plato",272],
+["Filete de cerdo con patatas fritas",251.0,15.7,20.5,11.5,1.9,"plato",300],
+["Filete de pollo con arroz",143.6,15.1,15.3,2.0,0.2,"plato",330],
+["Filete de pavo con ensalada",113.4,17.5,1.4,4.1,0.6,"plato",255],
+["Filete de ternera con patatas",144.3,13.4,11.4,4.9,1.1,"plato",350],
+["Pollo empanado con patatas",281.0,10.7,28.0,14.0,2.3,"plato",300],
+["Pasta con tomate y queso",144.9,5.5,24.4,2.7,1.6,"plato",345],
+["Arroz con huevo frito",131.0,4.2,20.4,3.3,0.5,"plato",296]
+];
 // ===== Datos fijos =====
 const DAYS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],MONTHS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const MEALS=[["desayuno","Desayuno","🍳"],["comida","Comida","🍝"],["merienda","Merienda","🍎"],["cena","Cena","🌙"],["extras","Picoteo y extras","🍫"]];
@@ -661,11 +1312,52 @@ const FOODS_RAW=[
 ["Curry en polvo",325,14,58,14,33,"cucharadita",3],["Maíz en lata",80,2.5,15,1.2,2.5,"",0],["Pizza congelada",250,10,30,10,2,"porción",125],["Harina de trigo",350,10,73,1,3,"cucharada",10],
 ["Pan de pita",275,9,56,1.2,2.2,"pan",60],["Cuscús cocido",112,3.8,23,0.2,1.4,"",0],["Pesto",430,5,6,43,1.5,"cucharada",15],["Granola",450,9,64,16,6,"cucharada",15],["Queso crema",250,5.5,4,24,0,"cucharada",20],["Salsa teriyaki",90,5,16,0,0,"cucharada",15],["Salsa barbacoa",150,1,35,0.5,0.5,"cucharada",15],
 ["Costillas de cerdo (cocinadas)",290,24,0,21,0,"",0],["Chuleta de cerdo (cocinada)",230,26,0,14,0,"chuleta",130],["Arroz tres delicias",165,5,26,4.5,1.5,"plato",250],["Pan rallado",395,13,72,5,4,"cucharada",10],["Boniato frito (airfryer)",150,1.5,28,4,3.5,"",0],["Tortilla de espinacas",130,8,3,9,1,"porción",120]
-].concat(typeof FOODS_EXTRA!=="undefined"?FOODS_EXTRA:[]).map(a=>({n:a[0],k:a[1],p:a[2],c:a[3],f:a[4],fi:a[5],u:a[6],ug:a[7]}));
+].concat(FOODS_BIG,typeof FOODS_EXTRA!=="undefined"?FOODS_EXTRA:[]).map(a=>({n:a[0],k:a[1],p:a[2],c:a[3],f:a[4],fi:a[5],u:a[6],ug:a[7]}));
 const FOODS=[...new Map(FOODS_RAW.map(f=>[f.n,f])).values()]; // si un nombre se repite, gana el último (la variante pisa lo general)
 const FD=Object.fromEntries(FOODS.map(f=>[f.n,f]));
 const CAFES=[CAFE,["Café con leche",[["Café con leche",200]]],["Café con leche de avena",[["Café con leche de avena",200]]],["Cortado",[["Cortado",100]]],["Té negro",[["Té negro",200]]],["Té negro con leche",[["Té negro con leche",200]]],["Té a secas o infusión",[["Infusión (manzanilla, poleo…)",200]]]];
 
+// ===== Recetario común: recetas generales (de LuDi y de GonDi) que sirven a cualquiera =====
+// Cada variante las recibe todas salvo las que ponga en VAR.commonExclude (ids). Si una variante ya tiene una receta con el mismo id, gana la de la variante.
+// Las fotos de estas recetas están en core/assets/img/<id>.jpg y sus créditos en COMMON_FOTOS.
+const mkRecC=a=>({id:a[0],n:a[1],slot:a[2],min:a[3],tags:a[4],ings:a[5],st:a[6]});
+const COMMON=[
+ ["bowl-pollo-aguacate","Bowl de pollo, arroz y aguacate","comida",20,["pollo","arroz","aguacate","bowl","rápido"],[["Arroz cocido",150],["Pechuga de pollo (cocinada)",120],["Aguacate",50],["Maíz en lata",30],["Tomate",60]],["Calienta el arroz cocido y el pollo en tiras.","Corta el aguacate y el tomate en dados.","Monta el bol: arroz, pollo, aguacate, tomate y maíz.","Aliña con unas gotas de limón y sal."]],
+ ["pasta-atun","Pasta integral con atún y tomate","comida",15,["pasta","pescado","tomate","rápido"],[["Pasta integral cocida",200],["Atún al natural",55],["Tomate frito",60],["Aceitunas",15]],["Cuece la pasta integral y escúrrela.","Calienta el tomate frito en una sartén.","Añade el atún escurrido y las aceitunas en rodajas.","Mezcla con la pasta y sirve."]],
+ ["wrap-pollo-aguacate","Wrap de pollo y aguacate","cena",10,["pollo","aguacate","tortilla","rápido"],[["Tortilla de trigo",120],["Pechuga de pollo (cocinada)",100],["Aguacate",50],["Lechuga",30],["Yogur griego natural",30]],["Calienta las tortillas 20 segundos.","Unta el yogur griego a modo de salsa.","Reparte el pollo en tiras, el aguacate y la lechuga.","Enrolla bien apretado y corta por la mitad."]],
+ ["boniato-relleno","Boniato relleno de pollo y queso fresco","cena",35,["boniato","pollo","queso","horno"],[["Boniato",250],["Pechuga de pollo (cocinada)",100],["Queso fresco batido 0%",60],["Cebolla",30]],["Pincha el boniato y hornéalo a 200 °C unos 30 minutos (o 8 minutos en el microondas).","Mezcla el pollo desmenuzado con el queso fresco y la cebolla picada.","Abre el boniato por la mitad.","Rellénalo con la mezcla y sirve caliente."]],
+ ["pizza-tortilla","Pizza rápida en tortilla de trigo","cena",10,["pizza","tortilla","queso","rápido"],[["Tortilla de trigo",60],["Tomate frito",40],["Mozzarella",50],["Pechuga de pavo (fiambre)",30],["Champiñones",50]],["Unta la tortilla con el tomate frito.","Reparte la mozzarella, el pavo y los champiñones laminados.","Hornea 8 minutos a 220 °C (o airfryer 5 minutos).","Corta en porciones."]],
+ ["salmon-boniato","Salmón al horno con boniato y brócoli","cena",30,["pescado","boniato","horno"],[["Salmón",130],["Boniato",200],["Brócoli",100],["Aceite de oliva",5]],["Corta el boniato en dados y hornéalo 10 minutos a 200 °C.","Añade el brócoli y el salmón con un hilo de aceite y sal.","Hornea 12 minutos más.","Sirve con unas gotas de limón."]],
+ ["overnight-oats","Avena nocturna con frambuesas","desayuno",5,["avena","yogur","dulce","rápido"],[["Copos de avena",40],["Yogur natural",125],["Bebida de avena",100],["Semillas de chía",10],["Frambuesas",60]],["Mezcla la avena, el yogur, la bebida de avena y la chía en un bote.","Déjalo en la nevera toda la noche.","Por la mañana añade las frambuesas por encima.","Se toma frío, sin cocinar nada."]],
+ ["hamb-pollo-aguacate","Hamburguesa de pollo con aguacate","cena",15,["hamburguesa","pollo","aguacate"],[["Hamburguesa de pollo o pavo",120],["Pan de hamburguesa",60],["Aguacate",40],["Tomate",40],["Lechuga",20]],["Haz la hamburguesa a la plancha 4 minutos por lado.","Tuesta el pan.","Monta con lechuga, tomate, la hamburguesa y el aguacate machacado.","Cierra y sirve."]],
+ ["pesto-pollo","Pasta integral con pesto y pollo","comida",15,["pasta","pollo","rápido"],[["Pasta integral cocida",200],["Pesto",20],["Pechuga de pollo (cocinada)",100],["Tomate",60]],["Cuece la pasta integral y escúrrela.","Dora el pollo en tiras 3 minutos.","Mezcla la pasta con el pesto y el pollo.","Añade el tomate en dados y sirve."]],
+ ["garbanzos-huevo","Garbanzos con espinacas y huevo","cena",15,["legumbre","huevo","rápido"],[["Garbanzos cocidos",200],["Espinacas",100],["Huevo",50],["Aceite de oliva",5]],["Saltea las espinacas 2 minutos con el aceite.","Añade los garbanzos escurridos y caliéntalos 4 minutos.","Haz un hueco y cuaja el huevo revuelto o un huevo cocido en trozos.","Sazona con pimentón y sal."]],
+ ["ensalada-pasta-atun","Ensalada de pasta y atún","comida",15,["pasta","pescado","ensalada","tupper"],[["Pasta cocida",150],["Atún al natural",55],["Tomate",80],["Maíz en lata",30],["Pepino",50],["Aceite de oliva",5]],["Cuece la pasta y enfríala bajo el grifo.","Corta el tomate y el pepino en dados.","Mezcla todo con el atún y el maíz.","Aliña con aceite, sal y vinagre. Aguanta bien en tupper."]],
+ ["crepes-avena","Crepes de avena con fresas","desayuno",12,["avena","dulce","huevo"],[["Copos de avena",40],["Huevo",50],["Bebida de avena",100],["Fresas",80]],["Tritura la avena con el huevo y la bebida hasta tener una masa líquida.","Cuaja una capa fina en una sartén antiadherente, 1 minuto por lado.","Repite con el resto de la masa.","Rellena con las fresas troceadas."]],
+ ["tortilla-atun","Tortilla de atún y tomate","cena",10,["tortilla","huevo","pescado","rápido"],[["Huevo",100],["Atún al natural",55],["Tomate",60],["Aceite de oliva",5]],["Bate los huevos con sal.","Mezcla el atún escurrido y el tomate en dados.","Cuaja en una sartén con el aceite, 2 minutos por lado.","Dóblala por la mitad y sirve."]],
+ ["lentejas-arroz","Lentejas con arroz y verduras","comida",25,["legumbre","arroz","tupper"],[["Lentejas cocidas",200],["Arroz cocido",100],["Zanahoria",50],["Cebolla",40],["Aceite de oliva",5]],["Pocha la cebolla y la zanahoria picadas 5 minutos.","Añade las lentejas escurridas y 100 ml de agua.","Cuece 8 minutos a fuego medio.","Mézclalas con el arroz cocido y sirve."]],
+ ["carbonara","Espaguetis a la carbonara cremosa","comida",20,["pasta","bacon","huevo","queso","nata","nuevo"],[["Espaguetis cocidos",260],["Bacon",40],["Huevo",50],["Queso rallado",20],["Nata para cocinar",30]],["Cuece los espaguetis 10 minutos y escúrrelos guardando un vaso del agua.","Dora el bacon en tiras en una sartén, sin aceite.","Bate el huevo con el queso y la nata.","Fuera del fuego, mezcla pasta, bacon y la crema removiendo rápido; si espesa mucho, añade un chorrito del agua de la pasta."]],
+ ["pollo-empanado","Pollo empanado en la airfryer","comida",25,["pollo","airfryer","huevo","patata","nuevo"],[["Pechuga de pollo (cruda)",150],["Huevo",50],["Pan rallado",20],["Aceite de oliva",5],["Patatas en gajos (airfryer)",200]],["Corta la pechuga en filetes finos y sazónalos.","Pásalos por huevo batido y luego por pan rallado.","Rocía con unas gotas de aceite y cocínalos en la airfryer a 190 °C unos 12 minutos, dándoles la vuelta a la mitad.","Sirve con las patatas en gajos, que van en la misma airfryer 20 minutos."]],
+ ["alitas-bbq","Alitas con salsa barbacoa (airfryer)","cena",25,["pollo","airfryer","salsa","nuevo"],[["Alitas de pollo",200],["Salsa barbacoa",30],["Patatas en gajos (airfryer)",150]],["Seca las alitas con papel y sálalas.","Airfryer a 200 °C durante 20 minutos, dándoles la vuelta a la mitad.","Mézclalas en un bol con la salsa barbacoa y vuelve a meterlas 2 minutos.","Sirve con las patatas."]],
+ ["costillas-bbq","Costillas de cerdo al horno con barbacoa","comida",50,["cerdo","carne","horno","salsa","nuevo"],[["Costillas de cerdo (cocinadas)",200],["Salsa barbacoa",30],["Patata cocida o al horno",200]],["Unta las costillas con la salsa barbacoa por todos lados.","Hornéalas tapadas con papel de aluminio a 180 °C durante 35 minutos.","Destapa y gratina 10 minutos más para que se doren.","Acompaña con la patata al horno."]],
+ ["chuletas-patatas","Chuletas de cerdo con patatas","comida",30,["cerdo","carne","patata","airfryer"],[["Chuleta de cerdo (cocinada)",150],["Patatas en gajos (airfryer)",250],["Aceite de oliva",5]],["Salpimienta las chuletas y úntalas con un poco de aceite.","Airfryer a 200 °C unos 12 minutos, dándoles la vuelta a la mitad.","Haz los gajos de patata en la misma airfryer, 20 minutos.","Sirve todo junto con un poco de sal."]],
+ ["tres-delicias","Arroz tres delicias casero","cena",15,["arroz","huevo","york","soja","nuevo"],[["Arroz cocido",250],["Huevo",50],["Jamón york",40],["Guisantes",40],["Zanahoria",30],["Salsa de soja",10],["Aceite de oliva",8]],["Corta la zanahoria muy pequeña y el york en dados.","Saltea zanahoria y guisantes 4 minutos con el aceite.","Añade el arroz cocido (mejor del día anterior) y el york, y saltea 3 minutos.","Aparta el arroz a un lado, haz el huevo revuelto en el hueco, mezcla todo y termina con la salsa de soja."]],
+ ["tortilla-patatas","Tortilla de patatas de sartén","cena",30,["huevo","patata","tortilla","nuevo"],[["Patata cocida o al horno",250],["Huevo",150],["Cebolla",40],["Aceite de oliva",15]],["Corta las patatas en láminas finas y la cebolla en tiras.","Pocha todo en la sartén con el aceite a fuego medio unos 12 minutos.","Mezcla las patatas escurridas con los huevos batidos y sal.","Cuaja la tortilla 3-4 minutos por cada lado."]],
+ ["pasta-gratinada","Pasta gratinada con boloñesa","comida",25,["pasta","carne","queso","tomate","horno","tupper"],[["Pasta cocida",200],["Carne picada (cocinada)",100],["Tomate frito",80],["Queso rallado",40],["Nata para cocinar",20]],["Mezcla la carne picada con el tomate frito y caliéntalo.","Mézclalo con la pasta cocida y la nata en una fuente.","Cubre con el queso rallado.","Gratina en el horno a 200 °C 8-10 minutos, hasta que se dore."]],
+ ["fajitas-pollo","Fajitas de pollo","cena",20,["pollo","queso","tortilla","nuevo"],[["Tortilla de trigo",120],["Contramuslo de pollo (cocinado)",100],["Pimiento",60],["Cebolla",40],["Queso rallado",25]],["Corta el pollo, el pimiento y la cebolla en tiras.","Saltea el pimiento y la cebolla 5 minutos y añade el pollo 3 minutos más.","Calienta las tortillas 20 segundos en el microondas.","Rellénalas con la mezcla y el queso, y enróllalas."]],
+ ["pizza-pita","Pizza rápida en pan de pita","cena",12,["pizza","queso","york","airfryer","rápido"],[["Pan de pita",120],["Tomate frito",50],["Jamón york",40],["Queso rallado",40],["Maíz en lata",30]],["Abre el pan de pita por la mitad para tener dos bases finas.","Unta tomate frito y reparte el york y el maíz.","Cubre con el queso rallado.","Airfryer a 190 °C unos 5 minutos, hasta que el queso burbujee."]],
+ ["smash-burger","Hamburguesa smash con queso y bacon","cena",15,["hamburguesa","carne","queso","bacon","nuevo"],[["Carne picada (cocinada)",100],["Pan de hamburguesa",60],["Queso en lonchas",20],["Bacon",12],["Kétchup",15]],["Haz una bola con la carne y aplástala muy fina en una sartén bien caliente.","Cocínala 2 minutos, dale la vuelta, pon el queso encima y tápala 1 minuto.","Dora el bacon en la misma sartén.","Tuesta el pan, monta con kétchup, la carne, el queso y el bacon."]],
+ ["curry-patata","Curry de pollo y patata con nata","comida",30,["curry","pollo","patata","arroz","nata"],[["Contramuslo de pollo (cocinado)",120],["Patata cocida o al horno",150],["Cebolla",50],["Nata para cocinar",40],["Curry en polvo",6],["Arroz cocido",150]],["Pocha la cebolla picada 5 minutos y añade el curry un minuto.","Echa el pollo en trozos y la patata cocida.","Añade la nata y 50 ml de agua y cuece a fuego bajo 8 minutos.","Sirve sobre el arroz cocido."]],
+ ["cerdo-teriyaki","Cerdo teriyaki con arroz","comida",20,["teriyaki","cerdo","arroz","soja","dulce","nuevo"],[["Lomo de cerdo (cocinado)",130],["Salsa teriyaki",30],["Arroz cocido",250],["Aceite de oliva",5]],["Corta el lomo en tiras finas.","Dóralo en la sartén con el aceite 4 minutos.","Añade la salsa teriyaki y deja que se reduzca un par de minutos.","Sirve sobre el arroz cocido."]],
+ ["sandwich-club","Sándwich club de pollo, york y queso","cena",10,["pollo","york","queso","rápido"],[["Pan de molde",75],["Pechuga de pollo (cocinada)",60],["Jamón york",20],["Queso en lonchas",20],["Mayonesa",10],["Tomate",40]],["Tuesta tres rebanadas de pan de molde.","Unta mayonesa y monta por capas: pollo, tomate, york y queso.","Cierra y corta en triángulos.","Si quieres, caliéntalo un minuto en la airfryer para fundir el queso."]],
+ ["huevos-rotos","Huevos rotos con patatas y york","cena",20,["huevo","patata","york","rápido"],[["Patatas fritas caseras",200],["Huevo",100],["Jamón york",40]],["Prepara las patatas en la airfryer (20 minutos a 200 °C) o fríelas.","Haz los huevos fritos.","Pon los huevos sobre las patatas con el york en tiras.","Rompe las yemas y mezcla todo."]]
+];
+const COMMON_FOTOS={"alitas-bbq":["Willis Lam","CC BY-SA 2.0"],"boniato-relleno":["Alabama Extension","CC0"],"bowl-pollo-aguacate":["Roy Zuo","CC BY-SA 4.0"],"carbonara":["Dandy1022","CC BY-SA 3.0"],"cerdo-teriyaki":["Alpha from Melbourne, Australia","CC BY-SA 2.0"],"chuletas-patatas":["Peachyeung316","CC BY-SA 4.0"],"costillas-bbq":["Pannet","CC BY 4.0"],"ensalada-pasta-atun":["Brynn","CC BY-SA 3.0"],"fajitas-pollo":["jeffreyw","CC BY 2.0"],"garbanzos-huevo":["Toniher","CC BY-SA 4.0"],"hamb-pollo-aguacate":["Chikex","CC BY-SA 4.0"],"huevos-rotos":["Xemenendura","CC BY-SA 3.0"],"lentejas-arroz":["J Doll","CC BY 3.0"],"pasta-atun":["Luca Nebuloni from Milan, Italy","CC BY 2.0"],"pasta-gratinada":["Peachyeung316","CC BY-SA 4.0"],"pesto-pollo":["Prayitno","CC BY 2.0"],"pizza-pita":["jeffreyw","CC BY 2.0"],"pizza-tortilla":["jeffreyw","CC BY 2.0"],"pollo-empanado":["FotoosVanRobin from Netherlands","CC BY-SA 2.0"],"salmon-boniato":["Famartin","CC BY-SA 4.0"],"sandwich-club":["Memm","CC BY 3.0"],"smash-burger":["Michael Dorausch","CC BY-SA 2.0"],"tortilla-atun":["Tamorlan","CC BY-SA 3.0"],"tortilla-patatas":["Tamorlan","CC BY-SA 3.0"],"tres-delicias":["Gary Dee","CC BY-SA 4.0"],"wrap-pollo-aguacate":["Andy Li","CC0"]};
+(function(){const have=new Set(RECETAS.map(r=>r.id)),ex=new Set(VAR.commonExclude||[]);
+  COMMON.forEach(a=>{if(!have.has(a[0])&&!ex.has(a[0]))RECETAS.push(mkRecC(a))});
+  for(const k in COMMON_FOTOS)if(!ex.has(k)&&!FOTOS[k])FOTOS[k]=COMMON_FOTOS[k]})();
+// GENERADO por tools/gen_alimentos.py. Ideas para cada comida: [nombre, [[ingrediente, gramos],...], comida]
+const IDEAS=[["Filete de pollo a la plancha con arroz y ensalada",[["Filete de pollo a la plancha",150],["Arroz cocido",150],["Ensalada mixta (sin aliñar)",100],["Aceite de oliva",5]],"comida"],["Filete de cerdo con patatas al horno",[["Filete de cerdo a la plancha",150],["Patatas al horno con pimentón",200],["Ensalada mixta (sin aliñar)",80]],"comida"],["Filete de pavo con pasta y tomate",[["Filete de pavo a la plancha",150],["Pasta cocida",180],["Tomate frito casero",60]],"comida"],["Filete de ternera con verduras",[["Filete de ternera a la plancha",150],["Verduras a la plancha",200],["Aceite de oliva",5]],"comida"],["Pollo empanado con ensalada",[["Filete de pollo empanado",150],["Ensalada mixta (sin aliñar)",100],["Aceite de oliva",5]],"comida"],["Lomo con pimientos y arroz",[["Filete de lomo a la plancha",130],["Pimiento rojo",80],["Arroz cocido",150],["Aceite de oliva",5]],"comida"],["Albóndigas en salsa con arroz",[["Albóndigas en salsa de tomate",200],["Arroz cocido",150]],"comida"],["Hamburguesa con patatas al horno",[["Hamburguesa de ternera",120],["Pan de hamburguesa",60],["Patatas al horno con pimentón",200],["Lechuga",20]],"comida"],["Lentejas con arroz y huevo",[["Lentejas con arroz",300],["Huevo cocido",50]],"comida"],["Garbanzos con espinacas y huevo",[["Espinacas con garbanzos",300],["Huevo cocido",50]],"comida"],["Macarrones con carne y tomate",[["Macarrones con carne y tomate",300],["Queso rallado",10]],"comida"],["Espaguetis con atún y tomate",[["Espaguetis cocidos",250],["Atún al natural",55],["Tomate frito casero",80]],"comida"],["Arroz con pollo y verduras",[["Arroz con pollo",300],["Ensalada mixta (sin aliñar)",80]],"comida"],["Paella mixta",[["Paella mixta",350],["Ensalada mixta (sin aliñar)",80]],"comida"],["Merluza al horno con patatas",[["Merluza a la plancha",180],["Patatas al horno con pimentón",200],["Verduras al vapor",100]],"comida"],["Salmón a la plancha con arroz",[["Salmón a la plancha",130],["Arroz cocido",150],["Verduras a la plancha",150]],"comida"],["Dorada al horno con verduras",[["Dorada al horno",200],["Verduras al vapor",200],["Patata cocida o al horno",150]],"comida"],["Cocido con su pelota",[["Cocido completo",400],["Pan de pueblo",40]],"comida"],["Estofado de ternera con patatas",[["Estofado de ternera con patatas",350]],"comida"],["Pollo al horno con patatas",[["Pollo al horno con patatas",350],["Ensalada mixta (sin aliñar)",80]],"comida"],["Pollo al curry con arroz",[["Pollo al curry con nata",250],["Arroz cocido",150]],"comida"],["Pimientos rellenos de carne con arroz",[["Pimientos rellenos de carne",250],["Arroz cocido",120]],"comida"],["Fabada asturiana",[["Fabada asturiana",350],["Pan de pueblo",40]],"comida"],["Potaje de garbanzos",[["Potaje de garbanzos",350],["Pan de pueblo",40]],"comida"],["Tortilla de patata con ensalada",[["Tortilla de patata con cebolla",200],["Ensalada mixta (sin aliñar)",120],["Pan de pueblo",40]],"comida"],["Pizza casera con ensalada",[["Pizza margarita",240],["Ensalada mixta (sin aliñar)",100]],"comida"],["Bocadillo de filete de pollo y fruta",[["Bocadillo de pechuga a la plancha",255],["Manzana",150]],"comida"],["Sopa de pollo y filete de pavo",[["Sopa de pollo con fideos",300],["Filete de pavo a la plancha",130],["Pan de pueblo",40]],"comida"],["Crema de verduras con huevos a la plancha",[["Crema de verduras",300],["Huevos a la plancha",100],["Pan de pueblo",40]],"comida"],["Lasaña de carne",[["Lasaña de carne",300],["Ensalada mixta (sin aliñar)",80]],"comida"],["Curry de pollo con arroz",[["Curry de pollo con arroz",350]],"comida"],["Fideuá",[["Fideuá",350],["Ensalada mixta (sin aliñar)",80]],"comida"],["Arroz a la cubana",[["Arroz cocido",200],["Huevo frito",46],["Salchichas Frankfurt",80],["Tomate frito casero",50]],"comida"],["Costillas con patatas",[["Patatas con costillas",300],["Ensalada mixta (sin aliñar)",80]],"comida"],["Cachopo con patatas",[["Cachopo de ternera",250],["Patatas fritas caseras",150]],"comida"],["Cordero asado con patatas",[["Cordero asado",150],["Patatas a lo pobre",200]],"comida"],["Kebab casero en pita",[["Kebab de pollo (dürüm)",350]],"comida"],["Tortilla francesa con ensalada y pan",[["Tortilla francesa",120],["Ensalada mixta (sin aliñar)",120],["Pan de pueblo",40]],"cena"],["Revuelto de gambas con ensalada",[["Revuelto de gambas",200],["Ensalada mixta (sin aliñar)",100],["Pan de pueblo",30]],"cena"],["Merluza a la plancha con verduras",[["Merluza a la plancha",180],["Verduras al vapor",200],["Aceite de oliva",5]],"cena"],["Pechuga de pollo con ensalada",[["Filete de pollo a la plancha",150],["Ensalada mixta (sin aliñar)",150],["Aceite de oliva",5]],"cena"],["Crema de calabaza con huevo duro",[["Puré de calabaza",250],["Huevo cocido",100],["Pan de pueblo",30]],"cena"],["Sándwich mixto con ensalada",[["Sándwich mixto a la plancha",115],["Ensalada mixta (sin aliñar)",100]],"cena"],["Pizza de jamón y queso (2 porciones)",[["Pizza de jamón y queso",240],["Ensalada mixta (sin aliñar)",80]],"cena"],["Hamburguesa con huevo frito",[["Hamburguesa casera completa",235],["Huevo frito",46]],"cena"],["Tortilla de calabacín con jamón",[["Tortilla de calabacín",200],["Jamón serrano",30],["Pan de pueblo",40]],"cena"],["Huevos rotos con jamón",[["Huevos con jamón y patatas",272]],"cena"],["Salmón al horno con espárragos",[["Salmón al horno",150],["Espárragos trigueros a la plancha",150],["Patata cocida o al horno",100]],"cena"],["Atún a la plancha con ensalada",[["Atún a la plancha",150],["Ensalada mixta (sin aliñar)",150],["Aceite de oliva",5]],"cena"],["Sopa de picadillo con tostada",[["Sopa de pollo con fideos",300],["Huevo cocido",50],["Pan de pueblo",40]],"cena"],["Pisto con huevo frito",[["Pisto con huevo",250],["Huevo frito",46],["Pan de pueblo",30]],"cena"],["Ensalada César con pollo",[["Ensalada César",300],["Filete de pollo a la plancha",100]],"cena"],["Wrap de pollo y verduras",[["Wrap integral",60],["Filete de pollo a la plancha",100],["Lechuga",20],["Tomate",40],["Yogur griego natural",30]],"cena"],["Quesadilla de jamón y queso",[["Tortilla de trigo",120],["Jamón york",40],["Queso rallado",50]],"cena"],["Pasta con pesto y pollo",[["Espaguetis cocidos",200],["Pesto",20],["Filete de pollo a la plancha",100]],"cena"],["Judías verdes con jamón y huevo",[["Judías verdes con jamón",300],["Huevo cocido",50],["Pan de pueblo",30]],"cena"],["Berenjenas rellenas",[["Berenjenas rellenas",250],["Ensalada mixta (sin aliñar)",80]],"cena"],["Calabacines rellenos",[["Calabacines rellenos",250],["Pan de pueblo",30]],"cena"],["Gazpacho con tostada de jamón",[["Gazpacho andaluz",300],["Tostada con jamón serrano",45]],"cena"],["Croquetas con ensalada",[["Croquetas de jamón",150],["Ensalada mixta (sin aliñar)",120]],"cena"],["Pescadilla en salsa con arroz",[["Pescadilla en salsa",200],["Arroz cocido",100]],"cena"],["Filetes de pavo empanados con puré",[["Filete de pavo empanado",150],["Puré de patata casero",200]],"cena"],["Sushi y edamame (10 piezas)",[["Sushi maki",250]],"cena"],["Bocadillo de tortilla francesa",[["Bocadillo de tortilla francesa",200]],"cena"],["Tostada de aguacate y salmón",[["Pan con aguacate",120],["Salmón ahumado",40]],"cena"],["Pan con aceite y jamón y café con leche",[["Pan con aceite y jamón",96],["Café con leche",200]],"desayuno"],["Pan con tomate y café con leche",[["Pan con tomate",106],["Café con leche",200]],"desayuno"],["Tostada con mantequilla y mermelada y café",[["Pan con mantequilla y mermelada",88],["Café con leche",200]],"desayuno"],["Cola Cao con galletas",[["Cola Cao con galletas María",240]],"desayuno"],["Cereales con leche",[["Cereales Chocapic con leche",240]],"desayuno"],["Yogur con cereales y fruta",[["Yogur natural",125],["Cereales Special K",30],["Plátano",100]],"desayuno"],["Pan con aguacate y huevo",[["Pan con aguacate y huevo",170],["Té negro",200]],"desayuno"],["Tostada de pavo y queso fresco",[["Tostada integral con aceite",46],["Pavo en lonchas (extra)",40],["Queso fresco batido 0%",40]],"desayuno"],["Bocadillo de Nocilla",[["Bocadillo de Nocilla",130]],"merienda"],["Sándwich de pavo y queso",[["Sándwich de pavo y queso",110]],"merienda"],["Yogur con galletas",[["Yogur con galletas Digestive",155]],"merienda"],["Plátano con Nutella",[["Plátano con Nutella",115]],"merienda"],["Fruta variada con frutos secos",[["Fruta variada (plato)",200],["Frutos secos variados",20]],"merienda"],["Tostada de queso fresco y mermelada",[["Tostada de queso fresco y mermelada",95]],"merienda"],["Barrita proteica y fruta",[["Barrita Fulfil (proteína)",55],["Manzana",150]],"merienda"],["Cola Cao con galletas Oreo",[["Leche con cacao (Cola Cao)",215],["Galletas Oreo",33]],"merienda"]];
 // ===== Versión y novedades =====
 // La variante (variants/<nombre>/variant.js) define antes de este código: VAR (ajustes), PLAN, DESAYUNOS, CAFE, MERIENDAS, POSTRES, WORK,
 // CHANGES, RECETAS, FOTOS, MENU_REC, PRIOR, DEFSCH y, si quiere, FOODS_EXTRA, ASKS_EXTRA, CLAVES.
@@ -756,7 +1448,7 @@ const FACES=["😣","😕","😐","🙂","😄"];
 
 // ===== Estado =====
 const $=s=>document.querySelector(s);
-let S=load(),cur=today(),tab="hoy",sheet=null,undo=null,toastT,pend="",chatBusy=false,pw=null,pseg="menu",rf="todo",fx=null,fxT,chkOn=false,celT,festT,fxDx=0,plq="";
+let S=load(),cur=today(),tab="hoy",sheet=null,undo=null,toastT,pend="",chatBusy=false,pw=null,pseg="menu",rf="todo",fx=null,fxT,chkOn=false,celT,festT,fxDx=0,plq="",ideaSlot="";
 const openAcc={semana:true};
 // El PDF/plan no da gramos: se escalan comida y cena. VAR.planScale = factores fijos; si no, se ajustan a las calorías de la persona (S.goal.k).
 const PLAN0=JSON.parse(JSON.stringify(PLAN));
@@ -781,11 +1473,34 @@ function W(d){return S.days[d]||(S.days[d]={meals:{},water:0,steps:0,work:[]})}
 const r0=v=>Math.round(v),r1=v=>Math.round(v*10)/10;
 function tot(d){const t={k:0,p:0,c:0,f:0,fi:0};const m=R(d).meals;for(const s in m)for(const e of m[s]){t.k+=e.k;t.p+=e.p;t.c+=e.c;t.f+=e.f;t.fi+=e.fi}return t}
 function ent(f,g){const k=g/100;return{id:S.id++,n:f.n,q:r0(g)+" g",fn:f.n,g,k:f.k*k,p:f.p*k,c:f.c*k,f:f.f*k,fi:f.fi*k}}
-function combo(name,ings){const e={id:S.id++,n:name,q:"plan",k:0,p:0,c:0,f:0,fi:0};for(const [n,g] of ings){const f=FD[n],k=g/100;e.k+=f.k*k;e.p+=f.p*k;e.c+=f.c*k;e.f+=f.f*k;e.fi+=f.fi*k}return e}
+// Ingredientes editables: S.rmod["r:<id>"] (receta) o S.rmod["m:<nombre>"] (plato del menú) guarda la lista personalizada; sin entrada = la original.
+const foodOf=n=>FD[n]||(S.custom||[]).find(f=>f.n===n);
+const ingsFor=(key,base)=>(S.rmod&&S.rmod[key])||base,isMod=key=>!!(S.rmod&&S.rmod[key]);
+function sumIngs(ings){const t={k:0,p:0,c:0,f:0,fi:0};for(const [n,g] of ings){const f=foodOf(n);if(!f)continue;const k=g/100;t.k+=f.k*k;t.p+=f.p*k;t.c+=f.c*k;t.f+=f.f*k;t.fi+=f.fi*k}return t}
+function combo(name,ings,mod){return Object.assign({id:S.id++,n:name,q:mod?"modificada":"plan"},sumIngs(ings))}
 function recTot(r){const t={k:0,p:0,c:0,f:0,fi:0};for(const i of r.ings){const k=i.g/100;t.k+=i.k*k;t.p+=i.p*k;t.c+=i.c*k;t.f+=i.f*k;t.fi+=i.fi*k}return t}
 function recEnt(r){const t=recTot(r),s=r.serv||1;return{id:S.id++,n:r.n,q:"1 ración",k:t.k/s,p:t.p/s,c:t.c/s,f:t.f/s,fi:t.fi/s}}
 const allFoods=()=>S.custom.concat(FOODS);
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+// Interpreta lo que se escriba como cantidad: "3", "2 y media", "1/2", "tres", "250 g", "1,5 kg", "medio litro"… -> {n: unidades/raciones, g: gramos si hay unidad de peso}
+const NUMW={un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,docena:12,media:.5,medio:.5};
+function qtyRead(txt){
+  let t=norm(String(txt||"")).replace(/½/g," 0.5 ").replace(/¼/g," 0.25 ").replace(/¾/g," 0.75 ").replace(/(\d),(\d)/g,"$1.$2");
+  if(/media docena/.test(t))return{n:6,g:0};
+  t=t.replace(/(\d+)\s*\/\s*(\d+)/g,(m,a,b)=>" "+(+a/+b)+" ").replace(/\b(un|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|docena|media|medio)\b/g,(m,w)=>" "+NUMW[w]+" ");
+  const re=/(\d+(?:\.\d+)?)\s*(kg|kilos?|g|gr|gramos?|ml|cl|l|litros?)?/g;let m,n=0,g=0,ok=false;
+  while((m=re.exec(t))){ok=true;const v=parseFloat(m[1]),u=m[2];if(u)g+=v*(/^(kg|kilo)/.test(u)?1000:u==="cl"?10:/^(l|litro)/.test(u)?1000:1);else n+=v}
+  return ok?{n,g}:null;
+}
+const NL=String.fromCharCode(10);
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).split("+").join("-").split("/").join("_").replace(/=+$/,"");
+const b64d=s=>decodeURIComponent(escape(atob(s.split("-").join("+").split("_").join("/"))));
+const recCode=(n,serv,ings)=>"~R1~"+b64e(JSON.stringify({n,s:serv||1,i:ings.map(([a,g])=>[a,Math.round(g)])}))+"~";
+function recFromText(t){const m=/~R1~([A-Za-z0-9_-]+)~/.exec(t||"");if(!m)return null;try{return JSON.parse(b64d(m[1]))}catch(e){return null}}
+function shareText(title,text){if(navigator.share)navigator.share({title,text}).catch(()=>{});else{try{navigator.clipboard.writeText(title+NL+text)}catch(e){}toast("Copiado: pégalo donde quieras")}}
+const plu=(u,n)=>n===1||/[\s(]/.test(u)?u:/[aeiouáéíóú]$/i.test(u)?u+"s":/z$/i.test(u)?u.slice(0,-1)+"ces":u+"es";
+const parseNum=txt=>{const r=qtyRead(txt);return r?(r.n||0):0};
+const parseQty=(txt,f)=>{const r=qtyRead(txt);if(!r)return 0;const g=r.g||(r.n&&f&&f.u&&f.ug?r.n*f.ug:r.n);return Math.round(g*10)/10};
 const dayLabel=d=>d===today()?"Hoy":d===shift(today(),-1)?"Ayer":d===shift(today(),1)?"Mañana":DAYS[dow(d)];
 const dateLabel=d=>{const x=new Date(d+"T12:00");return DAYS[x.getDay()]+" "+x.getDate()+" "+MONTHS[x.getMonth()]+" "+x.getFullYear()};
 function applyTheme(){const t=S.theme,h=document.documentElement;if(t==="auto")h.removeAttribute("data-theme");else h.dataset.theme=t;const dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches),m=document.querySelector("meta[name=theme-color]");if(m)m.content=dark?"#231a16":"#f5ecdf"}
@@ -796,10 +1511,10 @@ const dayDone=d=>goalsHit(d).k, dayAll=d=>{const h=goalsHit(d);return hitAll(h)}
 // recetas: gustos que se aprenden con 👍 y 👎
 function tagW(){const w={...PRIOR};for(const [id,v] of Object.entries(S.likes)){const r=RECETAS.find(x=>x.id===id);if(r)r.tags.forEach(t=>{w[t]=(w[t]||0)+v})}return w}
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1000;return h/1000}
-function rec(r){return combo(r.n,r.ings)}
+function rec(r){return combo(r.n,ingsFor("r:"+r.id,r.ings),isMod("r:"+r.id))}
 
 // ===== Racha y logros secretos =====
-function ensure(){S.ach=S.ach||{};S.gym=S.gym||{};S.gym.log=S.gym.log||[];S.gym.last=S.gym.last||{}}
+function ensure(){S.rmod=S.rmod||{};S.ach=S.ach||{};S.gym=S.gym||{};S.gym.log=S.gym.log||[];S.gym.last=S.gym.last||{}}
 const FLAMES=[[0,"#b8a99b","#d8ccc0"],[1,"#ff9f2e","#ffd65c"],[3,"#ff7a1a","#ffc23d"],[7,"#ff4d4d","#ff9a3c"],[14,"#ff4f8b","#ffa24d"],[30,"#b05cff","#ff7ab8"],[60,"#3aa0ff","#8be0ff"],[100,"#22d6c4","#e6fffb"]];
 const flameTier=n=>FLAMES.reduce((a,f,j)=>n>=f[0]?j:a,0);
 function runs(fn){ // días seguidos que cumplen fn, acabando hoy (o ayer, si hoy aún no cuenta); y la mejor racha
@@ -966,12 +1681,25 @@ function greet(){const h=new Date().getHours(),n=S.name||"";return h<6?"Buenas n
 function needBackup(){const n=Object.keys(S.days).filter(d=>tot(d).k>0).length;return n>=3&&(!S.bk||Date.now()-S.bk>14*864e5)}
 
 function threeMeals(x){const T=MEAL_TIMES(dow(cur)),l=["desayuno","comida","cena"],n=l.filter(k=>(x.meals[k]||[]).length).length;
-  return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Tus 3 comidas</b><span class="sub">${n}/3${n===3?" ✓":""}</span></div><div class="chips" style="margin-top:8px">${l.map(k=>{const ok=(x.meals[k]||[]).length;return`<span class="chip ${ok?"on":""}" style="pointer-events:none">${ok?"✓":"○"} ${MEALS.find(m=>m[0]===k)[1]} ${hh(T[k])}</span>`}).join("")}</div></div>`}
+  return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Tus 3 comidas</b><span class="sub">${n}/3${n===3?" ✓":""} <button class="x" data-a="rem" aria-label="Recordatorios de comidas" style="width:30px;height:30px;margin-left:6px">⏰</button></span></div><div class="chips" style="margin-top:8px">${l.map(k=>{const ok=(x.meals[k]||[]).length;return`<span class="chip ${ok?"on":""}" style="pointer-events:none">${ok?"✓":"○"} ${MEALS.find(m=>m[0]===k)[1]} ${hh(T[k])}</span>`}).join("")}</div></div>`}
 function todayMenu(){
   const w=dow(cur),p=PLAN[w];if(!p)return"";const x=R(cur),T=S.gain?MEAL_TIMES(w):null;
   const row=(slot,m,label)=>menuRow(m[0],m[1],slot,null,{label,time:T?hh(T[slot]):"",done:(x.meals[slot]||[]).some(e=>e.n===m[0])});
-  return`<div class="card tm"><div class="tmh"><b>🍽️ Hoy podrías comer…</b><span class="sub">${cur===today()?"del menú de hoy":"menú del "+DAYS[w].toLowerCase()}</span></div>${row("comida",p.comida,"Comida")}${row("cena",p.cena,"Cena")}${TX.planTip?`<div class="sub" style="margin-top:8px">💡 ${esc(TX.planTip)}</div>`:""}</div>`}
+  return`<div class="card tm"><div class="tmh"><b>🍽️ Hoy podrías comer…</b><span class="sub">${cur===today()?"del menú de hoy":"menú del "+DAYS[w].toLowerCase()}</span></div>${row("comida",p.comida,"Comida")}${row("cena",p.cena,"Cena")}${TX.planTip?`<div class="sub" style="margin-top:8px">💡 ${esc(TX.planTip)}</div>`:""}<button class="ghost" style="width:100%;margin-top:8px" data-a="ideas">💡 Más ideas para hoy</button></div>`}
 const sec=t=>`<div class="sec">${t}</div>`;
+// ===== Recordatorios de comidas: la web no puede sonar sola, pero sí crear alarmas del reloj (Android) y avisos semanales en el calendario (.ics) =====
+const MK=[["desayuno","Desayuno"],["comida","Comida"],["cena","Cena"]];
+function alarmUrl(k,w){const T=MEAL_TIMES(w===undefined?dow(today()):w)[k],hh2=Math.floor(T),mm=Math.round((T%1)*60);
+  return"intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR="+hh2+";i.android.intent.extra.alarm.MINUTES="+mm+";S.android.intent.extra.alarm.MESSAGE="+encodeURIComponent((MK.find(m=>m[0]===k)||[0,k])[1]+" · "+APP)+";end"}
+function icsMeals(){
+  const dd=["SU","MO","TU","WE","TH","FR","SA"],t=new Date(),st=t.getFullYear()+pad(t.getMonth()+1)+pad(t.getDate())+"T"+pad(t.getHours())+pad(t.getMinutes())+"00",L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//"+APP+"//comidas//ES","CALSCALE:GREGORIAN"];
+  for(let w=0;w<7;w++){const T=MEAL_TIMES(w);for(const [k,nm] of MK){const d=new Date();d.setDate(d.getDate()+((w-d.getDay()+7)%7));const h0=Math.floor(T[k]),m0=Math.round((T[k]%1)*60);
+    L.push("BEGIN:VEVENT","UID:"+APP+"-"+k+"-"+w+"@dieta-app","DTSTAMP:"+st,"DTSTART:"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(h0)+pad(m0)+"00","DURATION:PT30M","RRULE:FREQ=WEEKLY;BYDAY="+dd[w],"SUMMARY:"+nm+" 🍽️","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+nm,"TRIGGER:PT0M","END:VALARM","END:VEVENT")}}
+  L.push("END:VCALENDAR");return L.join("\r\n")}
+function shRem(){const T=MEAL_TIMES(dow(today()));
+  return shHead("⏰ Recordatorios de comidas")+`<div class="sub">La web no puede sonar sola con la app cerrada, pero puedes crear avisos de verdad en tu móvil:</div>
+${PLAT_AND?`<div class="sub gh">Alarma del reloj (hoy)</div><div class="chips fc">${MK.map(([k,nm])=>`<a class="chip" href="${alarmUrl(k)}">⏰ ${nm} ${hh(T[k])}</a>`).join("")}</div><div class="sub">Se abre el Reloj con la alarma puesta: solo tienes que guardarla. Es de una vez; para repetirla cada día, actívala en el Reloj.</div>`:""}
+<div class="sub gh">Avisos cada semana</div><button class="primary" style="margin-top:6px" data-a="icsdl">📅 Descargar recordatorios para el calendario</button><div class="sub" style="margin-top:6px">Crea un aviso semanal para cada comida con las horas de tu plan. Abre el archivo descargado con el Calendario para añadirlos.</div><button class="ghost" style="width:100%;margin-top:12px" data-a="close">Cerrar</button>`}
 function vHoy(){
   const g=S.goal,t=tot(cur),x=R(cur),left=g.k-t.k,c=coachMsg(),yest=R(shift(cur,-1)),ws=weekStats(cur),h=goalsHit(cur),sk=runs(dayDone);
   const meals=MEALS.map(([key,name,em])=>{
@@ -985,7 +1713,6 @@ ${S.seen!==VERSION?`<button class="card news" data-a="news">✨ Novedades de la 
 ${sec("Qué toca hoy")}
 ${coachCard(c)}
 ${S.gain?threeMeals(x):""}
-${todayMenu()}
 ${sec("Tus números")}
 <div class="card hero${dayAll(cur)?" complete":""}"><div class="ringw">${ring(t.k/g.k,h.k)}<div class="ringc"><b>${left>=0?r0(left):"+"+r0(-left)}</b><span>${left>=0?"kcal restantes":(S.gain?"kcal extra":"kcal de más")}</span></div><button class="clr" data-a="clrmeals" aria-label="Vaciar las comidas de hoy">🗑</button></div>
 <div class="macros">${mac("Proteína",t.p,g.p,"var(--gr)")}${mac("Hidratos",t.c,g.c,"var(--pk2)")}${mac("Grasas",t.f,g.f,"var(--li2)")}${mac("Fibra",t.fi,g.fi,"var(--mo)")}</div></div>
@@ -993,20 +1720,30 @@ ${ws.lg.length>=3?`<div class="sub" style="margin:8px 6px 0">Media de los últim
 <div class="row2"><div class="card mini"><span class="sub">💧 Agua${h.w?" ✓":""}</span><button class="clr" data-a="clrw" aria-label="Borrar el agua de hoy">↺</button><div class="big">${+(x.water/1000).toFixed(2)}<small> / ${g.water/1000} L</small></div><div class="drops">${Array.from({length:Math.round(g.water/250)},(_,i)=>`<svg viewBox="0 0 24 24" class="${x.water>=(i+1)*250?"on":""}"><path d="M12 3C12 3 5 11 5 15.5a7 7 0 0 0 14 0C19 11 12 3 12 3z"/></svg>`).join("")}</div><div class="pm"><button data-a="water" data-v="-250" aria-label="Menos agua">−</button><button data-a="water" data-v="250" aria-label="Más agua">+</button></div></div>
 <div class="card mini"><span class="sub">👟 Pasos${h.s?" ✓":""}</span><button class="clr" data-a="clrs" aria-label="Borrar los pasos de hoy">↺</button><div class="big bigi"><input id="steps" type="number" inputmode="numeric" value="${st}" style="width:${Math.max(3,String(st).length+1)}ch" aria-label="Pasos de hoy"><small>/ ${g.steps.toLocaleString("es-ES")}</small></div><input id="stsl" class="sl" type="range" min="0" max="${smax}" step="250" value="${Math.min(st,smax)}" style="--p:${sp}%;--f:${h.s?"var(--gr-d)":"var(--gr)"}" aria-label="Ajustar pasos"><div class="pm"><button data-a="st" data-v="-500" aria-label="Menos pasos">−</button><button data-a="st" data-v="500" aria-label="Más pasos">+</button></div></div></div>
 ${extra?`<div class="sub" style="margin:8px 6px 0">${extra}</div>`:""}
+${todayMenu()}
 ${sec("Lo que has comido")}
 ${meals}
 <div class="card meal"><div class="hd"><span class="t">🏃 Entreno</span></div>${wk}<button class="add" data-a="addw">+ Apuntar entreno</button></div>
 ${sec("Cuidarte")}
+<div class="card"><b>👫 Con tus amigos</b><div class="sub" style="margin:4px 0 8px">Pasa cómo va tu día o una receta por el chat que uséis (WhatsApp, Telegram…).</div><button class="ghost" style="width:100%" data-a="shday">📤 Compartir mi día</button></div>
 <div class="card"><b>¿Cómo te sientes hoy?</b><div class="mood">${FACES.map((e,i)=>`<button data-a="mood" data-v="${i+1}" class="${x.mood===i+1?"on":""}" aria-label="Ánimo ${i+1}">${e}</button>`).join("")}</div><div class="sub" style="margin-top:8px">Con el tiempo, en Progreso verás qué hábitos te sientan mejor.</div></div>
 <div class="card"><b>📝 Nota del día</b><textarea id="dn" placeholder="Cómo ha ido, qué te ha apetecido, qué quieres recordar…" style="margin-top:8px;min-height:70px">${esc(x.note||"")}</textarea></div>
 ${needBackup()?`<div class="card"><b>💾 Copia de seguridad</b><p class="sub" style="margin:4px 0 8px">Hace tiempo que no guardas una copia de tus datos.</p><button class="ghost" data-a="tab" data-v="set">Ir a Ajustes</button></div>`:""}`;
 }
 
+const baseOf=key=>key[0]==="r"?(RECETAS.find(r=>r.id===key.slice(2))||{ings:[]}).ings:((planFind(key.slice(2))||[0,[]])[1]);
+const macText=(key,f)=>{const m=sumIngs(ingsFor(key,baseOf(key)));return f==="r"?`${r0(m.k)} kcal · P ${r0(m.p)} g`:`${r0(m.k)} kcal · P ${r0(m.p)} · C ${r0(m.c)} · G ${r0(m.f)} · Fib ${r1(m.fi)}`};
+const macSpan=(key,f)=>`<span class="mac" data-ik="${esc(key)}" data-f="${f}">${macText(key,f)}</span>`;
+function ingEditor(key,base){
+  const l=ingsFor(key,base),mod=isMod(key);
+  return`<div class="sub" style="margin-bottom:2px">Ingredientes (toca los gramos para cambiarlos)</div><ul class="list ied">${l.map(([n,g],i)=>`<li><span class="in">${esc(n)}</span><input class="ig" type="number" inputmode="decimal" data-k="${esc(key)}" data-i="${i}" value="${g}" aria-label="Gramos de ${esc(n)}"><span class="u">g</span><button class="x" data-a="igdel" data-k="${esc(key)}" data-i="${i}" aria-label="Quitar ${esc(n)}">✕</button></li>`).join("")}</ul><div class="two"><button class="ghost" style="flex:1" data-a="igadd" data-k="${esc(key)}">+ Ingrediente</button>${mod?`<button class="ghost" style="flex:1" data-a="igreset" data-k="${esc(key)}">↺ Original</button>`:""}</div>${mod?`<div class="sub" style="margin-top:6px">Es tu versión: lo que añadas al día usará estos ingredientes.</div>`:""}`}
+function modIngs(key,fn){S.rmod=S.rmod||{};const base=baseOf(key),l=(S.rmod[key]||base).map(a=>[a[0],a[1]]);fn(l);if(!l.length){toast("Deja al menos un ingrediente");return false}
+  if(JSON.stringify(l)===JSON.stringify(base))delete S.rmod[key];else S.rmod[key]=l;save();return true}
 function dishPhoto(id){const ph=FOTOS[id];return ph?`<figure class="dish"><img src="img/${id}.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Foto: ${esc(ph[0])} · ${esc(ph[1])} · Wikimedia Commons</figcaption></figure>`:""}
-function toolBtns(rid,n){return`<div class="two" style="margin-top:10px"><a class="ghost yt" style="flex:1;margin:0" href="https://www.youtube.com/results?search_query=${encodeURIComponent("receta "+n)}" target="_blank" rel="noopener">▶ Vídeo</a><button class="ghost" style="flex:1" data-a="ing2shop" ${rid?`data-rid="${rid}"`:`data-n="${esc(n)}"`}>🛒 A la compra</button></div><button class="ghost" style="width:100%;margin-top:8px" data-a="wake">☀️ Pantalla siempre encendida</button>`}
+function toolBtns(rid,n){return`<div class="two" style="margin-top:10px"><a class="ghost yt" style="flex:1;margin:0" href="https://www.youtube.com/results?search_query=${encodeURIComponent("receta "+n)}" target="_blank" rel="noopener">▶ Vídeo</a><button class="ghost" style="flex:1" data-a="ing2shop" ${rid?`data-rid="${rid}"`:`data-n="${esc(n)}"`}>🛒 A la compra</button></div><button class="ghost" style="width:100%;margin-top:8px" data-a="shrec" ${rid?`data-rid="${rid}"`:`data-n="${esc(n)}"`}>📤 Pasar esta receta a un amigo</button><button class="ghost" style="width:100%;margin-top:8px" data-a="wake">☀️ Pantalla siempre encendida</button>`}
 function menuRow(n,ings,slot,title,o){
-  o=o||{};const m=combo(n,ings),rid=MENU_REC[n],r=rid&&RECETAS.find(x=>x.id===rid),oid="m_"+n;
-  return`${title?`<h2>${title}</h2>`:""}<div class="rc menu"><details class="rd2" data-id="${esc(oid)}" ${openAcc[oid]?"open":""}><summary><div class="rsum"><b>${esc(n)}</b>${o.tag?`<span class="new">${esc(o.tag)}</span>`:""}<div class="ing">${o.label?esc(o.label)+" · ":""}${o.time?"⏰ "+o.time+" · ":""}${r0(m.k)} kcal · P ${r0(m.p)} · C ${r0(m.c)} · G ${r0(m.f)} · Fib ${r1(m.fi)}</div></div><span class="chev">▾</span></summary><div class="rdb">${rid?dishPhoto(rid):""}<div class="sub" style="margin-bottom:2px">Ingredientes de esta ración</div><ul class="list">${ings.map(i=>`<li>${esc(i[0])} · ${i[1]} g</li>`).join("")}</ul>${r?`<div class="sub" style="margin:8px 0 2px">Pasos</div><ol class="steps">${r.st.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}${toolBtns(rid,n)}</div></details><div class="ra">${o.done?'<span class="okb">✓ Apuntado</span>':`<button class="add2" data-a="planadd2" data-slot="${slot}" data-n="${esc(n)}">Añadir</button>`}</div></div>`;
+  o=o||{};const key="m:"+n,cur=ingsFor(key,ings),m=sumIngs(cur),rid=MENU_REC[n],r=rid&&RECETAS.find(x=>x.id===rid),oid="m_"+n;
+  return`${title?`<h2>${title}</h2>`:""}<div class="rc menu"><details class="rd2" data-id="${esc(oid)}" ${openAcc[oid]?"open":""}><summary><div class="rsum"><b>${esc(n)}</b>${o.tag?`<span class="new">${esc(o.tag)}</span>`:""}<div class="ing">${o.label?esc(o.label)+" · ":""}${o.time?"⏰ "+o.time+" · ":""}${macSpan(key,"m")}${isMod(key)?" · ✎":""}</div></div><span class="chev">▾</span></summary><div class="rdb">${rid?dishPhoto(rid):""}${ingEditor(key,ings)}${r?`<div class="sub" style="margin:8px 0 2px">Pasos</div><ol class="steps">${r.st.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}${toolBtns(rid,n)}</div></details><div class="ra">${o.done?'<span class="okb">✓ Apuntado</span>':`<button class="add2" data-a="planadd2" data-slot="${slot}" data-n="${esc(n)}">Añadir</button>`}</div></div>`;
 }
 const miniRow=(n,ings,slot)=>menuRow(n,ings,slot);
 function planBlock(w){
@@ -1015,12 +1752,15 @@ function planBlock(w){
 }
 const hit=(q,...f)=>{const ws=norm(q).split(" ").filter(Boolean),h=f.map(x=>norm(x)).join(" | ");return ws.every(w=>h.includes(w))};
 const ingTxt=ings=>ings.map(i=>i[0]).join(" ");
+function ideasCard(){
+  const sl=[["comida","🍝 Comida"],["cena","🌙 Cena"],["desayuno","🍳 Desayuno"],["merienda","🍎 Merienda"]],list=ideaSlot?IDEAS.filter(i=>i[2]===ideaSlot):[];
+  return`<div class="card"><b>💡 Más ideas para cada comida</b><div class="sub" style="margin:4px 0 8px">${IDEAS.length} ideas con filetes, panes, bocadillos, platos de cuchara… Toca una comida para verlas; puedes cambiar las cantidades.</div><div class="chips">${sl.map(([k,l])=>`<button class="chip ${ideaSlot===k?"on":""}" data-a="ideaslot" data-v="${k}">${l} (${IDEAS.filter(i=>i[2]===k).length})</button>`).join("")}</div>${list.map(([n,ings,s])=>menuRow(n,ings,s)).join("")}</div>`}
 function menuSearch(q){
   const seen=new Map();
   for(const w of [1,2,3,4,5,6,0]){const p=PLAN[w];for(const [slot,m] of [["comida",p.comida],["cena",p.cena]])if(hit(q,m[0],ingTxt(m[1]))){if(!seen.has(m[0]))seen.set(m[0],{m,slot,days:[]});seen.get(m[0]).days.push(DAYS[w].slice(0,3))}}
   const wk=[...seen.values()].map(v=>menuRow(v.m[0],v.m[1],v.slot,null,{tag:v.days.join(" · ")})).join("");
   const sec=(t,list,slot)=>{const r=list.filter(([n,i])=>hit(q,n,ingTxt(i))).map(([n,i])=>menuRow(n,i,slot)).join("");return r?`<h2>${t}</h2>`+r:""};
-  const body=(wk?`<h2>En la semana</h2>${wk}`:"")+sec("Desayunos",DESAYUNOS.concat(CAFES),"desayuno")+sec("Meriendas",MERIENDAS,"merienda")+sec("Postres y extras",POSTRES,"extras");
+  const body=(wk?`<h2>En la semana</h2>${wk}`:"")+sec("Desayunos",DESAYUNOS.concat(CAFES),"desayuno")+sec("Meriendas",MERIENDAS,"merienda")+sec("Postres y extras",POSTRES,"extras")+(()=>{const r=IDEAS.filter(i=>hit(q,i[0],ingTxt(i[1]))).map(i=>menuRow(i[0],i[1],i[2])).join("");return r?`<h2>Más ideas</h2>`+r:""})();
   return body?`<div class="card" style="margin-top:10px">${body}</div>`:`<div class="sub" style="margin:14px 4px">No encuentro nada con “${esc(q)}” en el menú. Prueba con otra palabra (pollo, pasta, yogur…).</div>`;
 }
 function planBody(){return pseg==="menu"?pMenu():pseg==="rec"?pRec():pMias()}
@@ -1035,12 +1775,13 @@ function pMenu(){
 <h2>Desayuno (elige uno)</h2>${DESAYUNOS.map(([n,i])=>miniRow(n,i,"desayuno")).join("")}${CAFES.map(([n,i])=>miniRow(n,i,"desayuno")).join("")}
 <h2>${TX.menuMerienda}</h2>${MERIENDAS.map(([n,i])=>miniRow(n,i,"merienda")).join("")}
 <h2>${TX.menuPostre}</h2>${POSTRES.map(([n,i])=>miniRow(n,i,"extras")).join("")}</div>
+${ideasCard()}
 ${acc("claves","Claves del plan",`${CLAVES}`)}`;
 }
 function recCard(r,w){
   const m=rec(r),lk=S.likes[r.id]||0,fresh=((S.unl&&S.unl.fresh)||[]).includes(r.id),oid="r_"+r.id;
-  return`<div class="rc"><details class="rd2" data-id="${oid}" ${openAcc[oid]?"open":""}><summary><div class="rsum"><b>${esc(r.n)}</b>${fresh?'<span class="new">Nueva</span>':""}<div class="ing">⏱ ${r.min} min · ${r0(m.k)} kcal · P ${r0(m.p)} g · ${slotName(r.slot).toLowerCase()}</div><div class="tg">${r.tags.slice(0,4).map(t=>`<span class="${(w[t]||0)>=.5?"hot":""}">${esc(t)}</span>`).join("")}</div></div><span class="chev">▾</span></summary>
-<div class="rdb">${dishPhoto(r.id)}<div class="sub" style="margin-bottom:2px">Ingredientes (1 ración)</div><ul class="list">${r.ings.map(i=>`<li>${esc(i[0])} · ${i[1]} g</li>`).join("")}</ul><div class="sub" style="margin:8px 0 2px">Pasos</div><ol class="steps">${r.st.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>${toolBtns(r.id,r.n)}</div></details>
+  return`<div class="rc"><details class="rd2" data-id="${oid}" ${openAcc[oid]?"open":""}><summary><div class="rsum"><b>${esc(r.n)}</b>${fresh?'<span class="new">Nueva</span>':""}<div class="ing">⏱ ${r.min} min · ${macSpan("r:"+r.id,"r")}${isMod("r:"+r.id)?" · ✎":""} · ${slotName(r.slot).toLowerCase()}</div><div class="tg">${r.tags.slice(0,4).map(t=>`<span class="${(w[t]||0)>=.5?"hot":""}">${esc(t)}</span>`).join("")}</div></div><span class="chev">▾</span></summary>
+<div class="rdb">${dishPhoto(r.id)}${ingEditor("r:"+r.id,r.ings)}<div class="sub" style="margin:8px 0 2px">Pasos</div><ol class="steps">${r.st.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>${toolBtns(r.id,r.n)}</div></details>
 <div class="ra"><button class="th ${lk===1?"on":""}" data-a="like" data-id="${r.id}" aria-label="Me gusta">👍</button><button class="th bad ${lk===-1?"on":""}" data-a="nolike" data-id="${r.id}" aria-label="No me gusta">👎</button><button class="add2" data-a="radd" data-id="${r.id}">Añadir</button></div></div>`;
 }
 // cada día se desbloquean 2 recetas nuevas, las que más encajan con tus gustos
@@ -1067,8 +1808,8 @@ ${no.length?acc("noqt","No me gustan ("+no.length+")",no.map(r=>`<div class="pl"
 }
 function pMias(){
   const qq=plq.trim(),mine=qq?S.recipes.filter(r=>hit(qq,r.n,ingTxt(r.ings||[]))):S.recipes;
-  const rc=mine.map(r=>{const t=recTot(r),s=r.serv||1;return`<div class="pl"><div class="h"><div><b>${esc(r.n)}</b><div class="ing">${r0(t.k/s)} kcal · P ${r0(t.p/s)} · C ${r0(t.c/s)} · G ${r0(t.f/s)} · Fib ${r1(t.fi/s)} por ración</div></div><div class="acts"><button class="add2" data-a="recadd" data-id="${r.id}">Añadir</button><button class="x" data-a="redit" data-id="${r.id}" aria-label="Editar">✎</button><button class="x" data-a="recdel" data-id="${r.id}" aria-label="Borrar">✕</button></div></div></div>`}).join("");
-  return`<button class="add" style="width:100%" data-a="rnew">+ Crear receta</button><div class="card"><b>Mis recetas</b>${rc||(qq?`<div class="sub" style="margin-top:6px">Ninguna de tus recetas coincide con “${esc(qq)}”.</div>`:'<div class="sub" style="margin-top:6px">Aún no tienes recetas. Crea una con sus ingredientes y las calorías se calculan solas.</div>')}</div>`;
+  const rc=mine.map(r=>{const t=recTot(r),s=r.serv||1;return`<div class="pl"><div class="h"><div><b>${esc(r.n)}</b><div class="ing">${r0(t.k/s)} kcal · P ${r0(t.p/s)} · C ${r0(t.c/s)} · G ${r0(t.f/s)} · Fib ${r1(t.fi/s)} por ración</div></div><div class="acts"><button class="add2" data-a="recadd" data-id="${r.id}">Añadir</button><button class="x" data-a="shrec" data-mid="${r.id}" aria-label="Pasar a un amigo">📤</button><button class="x" data-a="redit" data-id="${r.id}" aria-label="Editar">✎</button><button class="x" data-a="recdel" data-id="${r.id}" aria-label="Borrar">✕</button></div></div></div>`}).join("");
+  return`<div class="two"><button class="add" data-a="rnew">+ Crear receta</button><button class="add alt" data-a="importr">📥 Pegar receta de un amigo</button></div><div class="card"><b>Mis recetas</b>${rc||(qq?`<div class="sub" style="margin-top:6px">Ninguna de tus recetas coincide con “${esc(qq)}”.</div>`:'<div class="sub" style="margin-top:6px">Aún no tienes recetas. Crea una con sus ingredientes y las calorías se calculan solas.</div>')}</div>`;
 }
 function coachCard(c){const k=today()+"|"+c[1];if(S.dis&&S.dis[k])return"";return`<div class="card coach dz"><button class="xdis" data-a="dis" data-k="${esc(k)}" aria-label="Cerrar">✕</button><div class="em">${c[0]}</div><div><b>${esc(c[1])}</b><p>${esc(c[2])}</p></div></div>`}
 function planMsg(){const k=today()+"|plan";if(S.dis&&S.dis[k])return"";const p=PLAN[(dow(today())+1)%7];return`<div class="card coach dz"><button class="xdis" data-a="dis" data-k="${k}" aria-label="Cerrar">✕</button><div class="em">🗓️</div><div><b>Mañana: ${esc(p.comida[0])}</b><p>Cena: ${esc(p.cena[0])}.${TX.planTip?" "+esc(TX.planTip):""}</p></div></div>`}
@@ -1252,12 +1993,12 @@ function calHtml(){
 }
 function shDetail(){
   const f=sheet.sel,ed=sheet.edit;
-  if(f.fuera)return shHead((f.e?f.e+" ":"")+esc(f.n))+(f.tip?`<div class="tip">💡 ${esc(f.tip)}</div>`:"")+`<div class="sub">${f.place?"Cuántas raciones (valores aproximados)":"Ración normal, aproximada"}</div><div class="chips">${(f.place?[[.5,"½"],[1,"1"],[1.5,"1½"],[2,"2"],[3,"3"]]:[[.75,"Pequeña"],[1,"Normal"],[1.3,"Grande"]]).map(([v,l])=>`<button class="chip ${sheet.mult===v?"on":""}" data-a="mult" data-v="${v}">${l}</button>`).join("")}</div><div class="prev" id="prev"></div><button class="primary" data-a="addsel">Añadir a ${esc(slotName(sheet.slot).toLowerCase())}</button><button class="ghost" style="width:100%;margin-top:8px" data-a="unsel">Volver</button>`;
-  return shHead(esc(f.n))+`<div class="sub">Por 100 g: ${r0(f.k)} kcal · P ${r1(f.p)} · C ${r1(f.c)} · G ${r1(f.f)} · Fib ${r1(f.fi)}</div><label>Cantidad (gramos)</label><input id="qty" type="number" inputmode="decimal" value="${sheet.g}">${f.u?`<div class="chips">${[0.5,1,2,3].map(n=>`<button class="chip" data-a="unit" data-v="${n*f.ug}">${n} ${esc(f.u)}</button>`).join("")}</div>`:""}<div class="prev" id="prev"></div><button class="primary" data-a="addsel">${ed?"Guardar cambios":"Añadir a "+esc(slotName(sheet.slot).toLowerCase())}</button><button class="ghost" style="width:100%;margin-top:8px" data-a="${ed?"close":"unsel"}">${ed?"Cancelar":"Volver"}</button>`;
+  if(f.fuera)return shHead((f.e?f.e+" ":"")+esc(f.n))+(f.tip?`<div class="tip">💡 ${esc(f.tip)}</div>`:"")+`<div class="sub">${f.place?"Cuántas raciones (valores aproximados)":"Ración normal, aproximada"}</div><div class="chips">${(f.place?[[.5,"½"],[1,"1"],[1.5,"1½"],[2,"2"],[3,"3"]]:[[.75,"Pequeña"],[1,"Normal"],[1.3,"Grande"]]).map(([v,l])=>`<button class="chip ${sheet.mult===v?"on":""}" data-a="mult" data-v="${v}">${l}</button>`).join("")}</div><input id="qm" type="text" autocomplete="off" placeholder="Otra cantidad: 2 y media, 4…" style="margin-top:8px"><div class="prev" id="prev"></div><button class="primary" data-a="addsel">Añadir a ${esc(slotName(sheet.slot).toLowerCase())}</button><button class="ghost" style="width:100%;margin-top:8px" data-a="unsel">Volver</button>`;
+  return shHead(esc(f.n))+`<div class="sub">Por 100 g: ${r0(f.k)} kcal · P ${r1(f.p)} · C ${r1(f.c)} · G ${r1(f.f)} · Fib ${r1(f.fi)}</div><label>¿Cuánto?</label><div class="chips">${(f.u&&f.ug?[1,2,3].map(n=>[n*f.ug,n+" "+plu(f.u,n)]):[50,100,150,200].map(g=>[g,g+" g"])).map(([g,l])=>`<button class="chip" data-a="unit" data-v="${g}">${esc(l)}</button>`).join("")}</div><input id="qtx" type="text" autocomplete="off" placeholder="Otra cantidad: 4, 2 y media, 250 g…" style="margin-top:8px"><div class="sub" id="qtr" style="margin:4px 2px"></div><label>Gramos</label><input id="qty" type="number" inputmode="decimal" value="${sheet.g}"><div class="prev" id="prev"></div><button class="primary" data-a="addsel">${ed?"Guardar cambios":"Añadir a "+esc(slotName(sheet.slot).toLowerCase())}</button>${ed?"":`<button class="ghost" style="width:100%;margin-top:8px" data-a="mix">🧩 Añadir ingredientes…</button>`}<button class="ghost" style="width:100%;margin-top:8px" data-a="${ed?"close":"unsel"}">${ed?"Cancelar":"Volver"}</button>`;
 }
-function shReceta(){const r=sheet.rec;return shHead((r.id?"Editar":"Nueva")+" receta")+`<label>Nombre</label><input id="rn2" value="${esc(r.n)}" placeholder="Ej. Bowl de arroz y pollo"><label>Para cuántas raciones</label><input id="rs" type="number" inputmode="decimal" value="${r.serv}">
+function shReceta(){const r=sheet.rec;return shHead(sheet.mix?"🧩 Tu plato":(r.id?"Editar":"Nueva")+" receta")+`<label>Nombre</label><input id="rn2" value="${esc(r.n)}" placeholder="Ej. Bowl de arroz y pollo"><label>Para cuántas raciones</label><input id="rs" type="number" inputmode="decimal" value="${r.serv}">
 <h2 style="margin-left:0">Ingredientes (gramos)</h2>${r.ings.map((g,i)=>`<div class="ri"><div class="n"><b>${esc(g.n)}</b><span class="sub" id="rm${i}"></span></div><input class="rg" data-i="${i}" type="number" inputmode="decimal" value="${g.g}" aria-label="Gramos de ${esc(g.n)}"><span class="u">g</span><button class="x" data-a="rdel" data-i="${i}" aria-label="Quitar">✕</button></div>`).join("")||'<div class="sub">Aún no hay ingredientes.</div>'}
-<button class="add" data-a="rpick">+ Ingrediente</button><div class="sub" style="margin-top:12px">Total por ración</div><div class="prev" id="rtot"></div><button class="primary" data-a="rsaveR">Guardar receta</button>`}
+<button class="add" data-a="rpick">+ Ingrediente</button><div class="sub" style="margin-top:12px">Total por ración</div><div class="prev" id="rtot"></div>${sheet.mix?`<button class="primary" data-a="mixadd">Añadir a ${esc(slotName(sheet.slot).toLowerCase())}</button><button class="ghost" style="width:100%;margin-top:8px" data-a="rsaveR">Guardar también como receta</button>`:`<button class="primary" data-a="rsaveR">Guardar receta</button>`}`}
 function shCompra(){
   const tt={};for(const d of Object.keys(PLAN))for(const m of [PLAN[d].comida,PLAN[d].cena])for(const [n,g] of m[1])tt[n]=(tt[n]||0)+g;
   const rows=Object.entries(tt).sort((a,b)=>a[0].localeCompare(b[0],"es")).map(([n,g])=>`<button data-a="shop" data-n="${esc(n)}"><div class="n"><b>${S.shop[n]?"☑":"☐"} ${esc(n)}</b></div><span>${Math.ceil(g/50)*50} g</span></button>`).join("");
@@ -1288,13 +2029,16 @@ function drawSheet0(){
   if(md==="cal")h=calHtml();
   else if(md==="compra")h=shCompra();
   else if(md==="receta")h=shReceta();
-  else if(md==="lugares"||md==="fuera")h=shFuera();
+  else if((md==="lugares"||md==="fuera")&&!sheet.sel)h=shFuera();
   else if(md==="train")h=shTrain();
   else if(md==="racha")h=shRacha();
   else if(md==="rview")h=shRView();
   else if(md==="savemeal")h=shHead("⭐ Guardar como receta")+`<label>Nombre</label><input id="sm" value="${esc(sheet.name||("Mi "+nm.toLowerCase()))}"><div class="sub" style="margin-top:8px">Se guarda con lo que llevas en ${esc(nm.toLowerCase())}. La encontrarás en Plan → Mis recetas y en “Del plan”.</div><button class="primary" data-a="smsave">Guardar</button>`;
   else if(md==="setup")h=shSetup();
+  else if(md==="rem")h=shRem();
+  else if(md==="importr")h=shHead("📥 Receta de un amigo")+`<div class="sub">Pega aquí el mensaje que te han pasado (el que acaba en un código largo entre ~).</div><textarea id="irt" placeholder="Pega aquí…" style="min-height:140px;margin-top:8px"></textarea><button class="primary" data-a="importgo">Guardar receta</button><button class="ghost" style="width:100%;margin-top:8px" data-a="close">Cancelar</button>`;
   else if(md==="scan")h=shScan();
+  else if(md==="ipick")h=shHead("Añadir ingrediente")+`<input id="rq" placeholder="Busca un alimento…" autocomplete="off" value="${esc(sheet.rq||"")}"><div class="res" id="rres"></div><button class="ghost" style="width:100%;margin-top:10px" data-a="close">Cancelar</button>`;
   else if(md==="rpick")h=shHead("Añadir ingrediente")+`<input id="rq" placeholder="Busca un alimento…" autocomplete="off" value="${esc(sheet.rq||"")}"><div class="res" id="rres"></div><button class="ghost" style="width:100%;margin-top:10px" data-a="rcreate">No está: crear alimento</button><button class="ghost" style="width:100%;margin-top:8px" data-a="rback">Volver a la receta</button>`;
   else if(md==="slot")h=shHead("¿A qué comida?")+`<div class="res">${MEALS.map(([k,n,em])=>`<button data-a="slotadd" data-v="${k}"><div class="n"><b>${em} ${n}</b></div><span class="ok">+</span></button>`).join("")}</div>`;
   else if(md==="entreno")h=shHead("🏃 Apuntar entreno")+`<div class="chips">${WORK.map(w=>`<button class="chip ${sheet.wt===w?"on":""}" data-a="wt" data-v="${w}">${w}</button>`).join("")}</div><label>Duración (minutos)</label><input id="wm" type="number" inputmode="numeric" value="60"><button class="primary" data-a="wsaveb">Guardar</button>`;
@@ -1311,6 +2055,7 @@ function drawSheet0(){
   if(md==="lugares"||md==="fuera")drawPlaces();
   if(md==="train")gTimer();
   if(md==="rpick")drawRes("rq","rres","rpickfood");
+  if(md==="ipick")drawRes("rq","rres","ipickfood");
   if(md==="receta")updRec();
   if(sheet.sel&&!["receta","scan"].includes(md))prev();
 }
@@ -1323,15 +2068,15 @@ function habitual(){const c={};for(const d of Object.values(S.days))for(const k 
 const usualHtml=()=>'<div class="sub gh">⭐ Lo de siempre</div><div class="chips fc">'+USUAL.map(([e,l,t])=>usualBtn(e,l,t)).join("")+habitual().map(n=>usualBtn("🔁",n)).join("")+"</div>";
 function drawRes(inp,resId,act){
   const qv=($("#"+inp)?$("#"+inp).value:"").trim(),res=$("#"+resId);if(!res)return;
-  const l=qv?allFoods().filter(f=>norm(f.n).includes(norm(qv))):S.recent.map(n=>allFoods().find(f=>f.n===n)).filter(Boolean);
-  res.innerHTML=((!qv&&act==="pick")?usualHtml():"")+(qv?"":(l.length?'<div class="sub" style="margin:10px 0 2px">Recientes</div>':'<div class="sub" style="margin:10px 0">Escribe para buscar. Hay más de 200 alimentos, puedes escanear productos y crear los tuyos.</div>'))+l.slice(0,40).map(f=>`<button data-a="${act}" data-n="${esc(f.n)}"><div class="n"><b>${esc(f.n)}</b><span>${r0(f.k)} kcal por 100 g · P ${r0(f.p)}</span></div><span class="ok">›</span></button>`).join("")+(qv&&!l.length?'<div class="sub" style="margin:12px 0">No lo encuentro. Prueba “Escanear”, “Rápido” o “Crear”.</div>':"");
+  const nq0=norm(qv),sc0=f=>{const n=norm(f.n);return n.startsWith(nq0)?0:n.includes(" "+nq0)?1:2},l=qv?allFoods().filter(f=>hit(qv,f.n)).sort((a,b)=>sc0(a)-sc0(b)):S.recent.map(n=>allFoods().find(f=>f.n===n)).filter(Boolean);
+  res.innerHTML=((!qv&&act==="pick")?usualHtml():"")+(qv?"":(l.length?'<div class="sub" style="margin:10px 0 2px">Recientes</div>':'<div class="sub" style="margin:10px 0">Escribe para buscar. Hay más de 900 alimentos, puedes escanear productos y crear los tuyos.</div>'))+l.slice(0,80).map(f=>`<button data-a="${act}" data-n="${esc(f.n)}"><div class="n"><b>${esc(f.n)}</b><span>${r0(f.k)} kcal por 100 g · P ${r0(f.p)}</span></div><span class="ok">›</span></button>`).join("")+(qv&&!l.length?'<div class="sub" style="margin:12px 0">No lo encuentro. Prueba “Escanear”, “Rápido” o “Crear”.</div>':"");
 }
-function prev(){const f=sheet.sel,p=$("#prev");if(!p)return;const k=f.fuera?sheet.mult:(parseFloat(($("#qty")||{}).value)||0)/100;p.innerHTML=[["kcal",f.k],["proteína",f.p],["hidratos",f.c],["grasas",f.f],["fibra",f.fi]].map(([l,v])=>`<div><b>${l==="fibra"?r1(v*k):r0(v*k)}</b><span>${l}</span></div>`).join("")}
+function prev(){const f=sheet.sel,p=$("#prev");if(!p)return;const q0=$("#qtr");if(q0&&!f.fuera){const g0=parseFloat(($("#qty")||{}).value)||0;q0.textContent=f.u&&f.ug?"= "+r1(g0/f.ug)+" "+plu(f.u,r1(g0/f.ug))+" ≈ "+r0(g0)+" g":"= "+r0(g0)+" g"}const k=f.fuera?sheet.mult:(parseFloat(($("#qty")||{}).value)||0)/100;p.innerHTML=[["kcal",f.k],["proteína",f.p],["hidratos",f.c],["grasas",f.f],["fibra",f.fi]].map(([l,v])=>`<div><b>${l==="fibra"?r1(v*k):r0(v*k)}</b><span>${l}</span></div>`).join("")}
 function updRec(){const r=sheet.rec;if(!r)return;const t=recTot(r),s=parseFloat(r.serv)||1;r.ings.forEach((i,j)=>{const e=$("#rm"+j);if(e)e.textContent=r0(i.k*i.g/100)+" kcal · P "+r0(i.p*i.g/100)+" · C "+r0(i.c*i.g/100)+" · G "+r0(i.f*i.g/100)});const p=$("#rtot");if(p)p.innerHTML=[["kcal",t.k/s],["proteína",t.p/s],["hidratos",t.c/s],["grasas",t.f/s],["fibra",t.fi/s]].map(([l,v])=>`<div><b>${l==="fibra"?r1(v):r0(v)}</b><span>${l}</span></div>`).join("")}
 
 function put(slot,e){const m=W(cur).meals;(m[slot]||(m[slot]=[])).push(e);save()}
 function toast(msg,fn){const t=$("#toast");undo=fn||null;t.innerHTML=esc(msg)+(fn?'<button data-a="undo">Deshacer</button>':"");t.className="on";clearTimeout(toastT);toastT=setTimeout(()=>{t.className="";undo=null},4500)}
-function planFind(n){const all=[].concat(Object.values(PLAN).flatMap(p=>[p.comida,p.cena]),DESAYUNOS,CAFES,MERIENDAS,POSTRES);return all.find(a=>a[0]===n)}
+function planFind(n){const all=[].concat(Object.values(PLAN).flatMap(p=>[p.comida,p.cena]),DESAYUNOS,CAFES,MERIENDAS,POSTRES,IDEAS.map(i=>[i[0],i[1]]));return all.find(a=>a[0]===n)}
 function ingOf(f,g){return{n:f.n,g,k:f.k,p:f.p,c:f.c,f:f.f,fi:f.fi}}
 
 // ===== Lugares: cadenas, supermercados y búsqueda en tiempo real (OpenStreetMap) =====
@@ -1498,7 +2243,7 @@ const SFX={
 };
 // vibración corta (Android): cada sonido tiene su toque
 const HAP={tap:8,tick:5,tab:10,open:8,close:6,add:[12,40,12],del:15,like:12,dislike:10,soft:10,water:8,mood:8,win:[20,60,20,60,40],fest:[30,80,30,80,30,80,60]};
-function buzz(p){if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+function buzz(p){if(S.vib&&PLAT_AND&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
 function sfx(k,a){const t=performance.now();if(lastSfx[k]&&t-lastSfx[k]<55)return;lastSfx[k]=t;if(HAP[k])buzz(HAP[k]);try{SFX[k](a)}catch(e){}}
 // melodía del logo: sube con el anillo, florece con el corazón y la hoja
 function logoMelody(){
@@ -1525,7 +2270,7 @@ function startSplash(){
   }
   splashT=setTimeout(closeSplash,played?3100:2300);
 }
-const SM={clrmeals:"del",clrw:"del",clrs:"del",dis:"tick",add:"open",addw:"open",cal:"open",compra:"open",shopscan:"open",rnew:"open",redit:"open",savemeal:"open",close:"close",festclose:"tick",addsel:"add",planadd2:"add",radd:"add",rsave:"add",csave:"add",iaadd:"add",slotadd:"add",recslot:"add",smsave:"add",shopadd:"add",shopfound:"add",shopname:"add",repeat:"add",rsaveR:"add",ing2shop:"add",placesave:"add",placeremote:"add",placenew:"add",msave:"add",shareweek:"add",del:"del",delw:"del",recdel:"del",shopxdel:"del",rdel:"del",like:"like",nolike:"dislike",placeopen:"open",placescan:"open",placeback:"close",placeitem:"tick",cday:"tick",cm:"tick",setyear:"tick",setmonth:"tick",cview:"tick",unit:"tick",mult:"tick",pw:"tick",rf:"tick",wt:"tick",sch:"tick",undo:"tick",smode:"tick",shop:"tick",shopx:"tick"};
+const SM={shrec:"tick",shday:"tick",importgo:"add",importr:"open",clrmeals:"del",clrw:"del",clrs:"del",dis:"tick",add:"open",addw:"open",cal:"open",compra:"open",shopscan:"open",rnew:"open",redit:"open",savemeal:"open",close:"close",festclose:"tick",addsel:"add",planadd2:"add",radd:"add",rsave:"add",csave:"add",iaadd:"add",slotadd:"add",recslot:"add",smsave:"add",shopadd:"add",shopfound:"add",shopname:"add",repeat:"add",rsaveR:"add",ing2shop:"add",placesave:"add",placeremote:"add",placenew:"add",msave:"add",shareweek:"add",del:"del",delw:"del",recdel:"del",shopxdel:"del",rdel:"del",like:"like",nolike:"dislike",placeopen:"open",placescan:"open",placeback:"close",placeitem:"tick",cday:"tick",cm:"tick",setyear:"tick",setmonth:"tick",cview:"tick",unit:"tick",mult:"tick",pw:"tick",rf:"tick",wt:"tick",sch:"tick",undo:"tick",smode:"tick",shop:"tick",shopx:"tick"};
 function clickSound(a,v){
   if(a==="tab")sfx("tab",{i:TABS.findIndex(t=>t[0]===v),d:Math.sign(fxDx)||1});
   else if(a==="day")sfx("slide",+v);
@@ -1609,12 +2354,12 @@ document.addEventListener("click",e=>{
     fpick(){sheet.sel=FUERA.find(f=>f.n===b.dataset.n);sheet.mult=1;drawSheet()},
     mult(){sheet.mult=+v;drawSheet()},
     unsel(){sheet.sel=null;drawSheet()},
-    unit(){$("#qty").value=+v;prev()},
+    unit(){$("#qty").value=+v;const q=$("#qtx");if(q)q.value="";prev()},
     addsel(){const f=sheet.sel;
-      if(f.fuera){const k=sheet.mult;put(sheet.slot,{id:S.id++,n:f.n,q:f.place?"×"+k:"ración "+(k<1?"pequeña":k>1?"grande":"normal"),k:f.k*k,p:f.p*k,c:f.c*k,f:f.f*k,fi:f.fi*k})}
+      if(f.fuera){const k=sheet.mult;put(sheet.slot,{id:S.id++,n:f.n,q:f.place||![.75,1,1.3].includes(k)?"×"+r1(k):"ración "+(k<1?"pequeña":k>1?"grande":"normal"),k:f.k*k,p:f.p*k,c:f.c*k,f:f.f*k,fi:f.fi*k})}
       else{const g=parseFloat($("#qty").value)||0;if(g>0){const en=ent(f,g);if(sheet.edit){const l=W(cur).meals[sheet.edit.s];en.id=l[sheet.edit.i].id;l[sheet.edit.i]=en;save()}else{put(sheet.slot,en);S.recent=[f.n,...S.recent.filter(n=>n!==f.n)].slice(0,10)}save()}}
       closeSheet();view()},
-    planadd2(){const p=planFind(b.dataset.n);put(b.dataset.slot,combo(p[0],p[1]));closeSheet();toast("Añadido: "+p[0]);view()},
+    planadd2(){const p=planFind(b.dataset.n);put(b.dataset.slot,combo(p[0],ingsFor("m:"+p[0],p[1]),isMod("m:"+p[0])));closeSheet();toast("Añadido: "+p[0]);view()},
     rsave(){const k=parseFloat($("#rk").value)||0;if(k>0)put(sheet.slot,{id:S.id++,n:$("#rn").value.trim()||"Añadido rápido",q:"manual",k,p:parseFloat($("#rp").value)||0,c:parseFloat($("#rc").value)||0,f:parseFloat($("#rf").value)||0,fi:parseFloat($("#rfi").value)||0});save();closeSheet();view()},
     csave(){const n=$("#cn").value.trim(),k=parseFloat($("#ck").value)||0;if(!n||k<=0)return;const f={n,k,p:parseFloat($("#cp").value)||0,c:parseFloat($("#cc").value)||0,f:parseFloat($("#cf").value)||0,fi:parseFloat($("#cfi").value)||0,u:"",ug:0};if(sheet.code)f.bar=sheet.code;S.custom.unshift(f);save();
       if(sheet.rec){sheet.rec.ings.push(ingOf(f,100));sheet.mode="receta";sheet.sel=null}else{sheet.sel=f;sheet.g=100;sheet.mode="buscar"}drawSheet()},
@@ -1626,6 +2371,10 @@ document.addEventListener("click",e=>{
     mkcode(){sheet.mode="crear";sheet.sel=null;sheet.err="";drawSheet()},
     usefound(){const f=sheet.found;if(sheet.store)f.store=sheet.store;if(!S.custom.some(x=>x.bar===f.bar&&x.n===f.n))S.custom.unshift(f);save();sheet.sel=f;sheet.g=f.ug||100;sheet.mode="buscar";sheet.found=null;drawSheet()},
     // recetas propias
+    mix(){const f=sheet.sel,g=parseFloat($("#qty").value)||f.ug||100;sheet.rec={n:f.n,serv:1,ings:[ingOf(f,g)]};sheet.mixName=f.n;sheet.mix=1;sheet.mode="receta";sheet.sel=null;drawSheet()},
+    mixadd(){const r=sheet.rec;let n=($("#rn2").value||"").trim()||r.n;r.serv=parseFloat($("#rs").value)||1;if(!r.ings.length){toast("Añade algún ingrediente");return}
+      if(n===sheet.mixName&&r.ings.length>1)n=r.ings[0].n+" con "+r.ings.slice(1).map(i=>i.n.toLowerCase()).join(" y ");
+      r.n=n;put(sheet.slot,recEnt(r));closeSheet();toast("Añadido: "+n);view()},
     rnew(){sheet={mode:"receta",slot:"comida",rec:{n:"",serv:1,ings:[]}};drawSheet()},
     redit(){const r=S.recipes.find(r=>r.id==b.dataset.id);sheet={mode:"receta",slot:"comida",rec:JSON.parse(JSON.stringify(r))};drawSheet()},
     rpick(){sheet.mode="rpick";sheet.rq="";drawSheet()},
@@ -1642,7 +2391,7 @@ document.addEventListener("click",e=>{
     like(){const id=b.dataset.id;if(S.likes[id]===1)delete S.likes[id];else S.likes[id]=1;save();if(sheet&&sheet.mode==="rview")drawSheet();view();toast(S.likes[id]===1?"Anotado: te gusta 👍":"Quitado")},
     nolike(){const id=b.dataset.id;if(S.likes[id]===-1)delete S.likes[id];else S.likes[id]=-1;save();if(sheet&&sheet.mode==="rview")closeSheet();view();toast(S.likes[id]===-1?"Anotado: no te gusta 👎, te sugeriré menos así":"Quitado")},
     rview(){sheet={mode:"rview",rid:b.dataset.id,slot:"comida"};drawSheet()},
-    radd(){const r=RECETAS.find(x=>x.id===b.dataset.id);put(r.slot,combo(r.n,r.ings));if(sheet)closeSheet();toast("Añadido a "+slotName(r.slot).toLowerCase()+": "+r.n);view()},
+    radd(){const r=RECETAS.find(x=>x.id===b.dataset.id);put(r.slot,rec(r));if(sheet)closeSheet();toast("Añadido a "+slotName(r.slot).toLowerCase()+": "+r.n);view()},
     // compra
     compra(){stopScan();sheet={mode:"compra",slot:"comida"};drawSheet()},
     shopscan(){stopScan();sheet={mode:"scan",slot:"comida",shop:1,found:null,err:"",msg:""};drawSheet();startScan()},
@@ -1678,7 +2427,7 @@ document.addEventListener("click",e=>{
     placeremote(){const r=sheet.remote[+b.dataset.i],ch=PLACES.find(p=>p.m&&p.m.test(r.n));if(ch){openPlace(ch.id);return}let u=S.places.find(p=>p.n===r.n&&(p.st||"")===(r.st||""));if(!u){u={id:"u"+S.id++,n:r.n,k:r.k,st:r.st,items:[]};S.places.unshift(u);save()}openPlace(u.id)},
     placenew(){const n=($("#pq").value||"").trim();if(!n)return;const u={id:"u"+S.id++,n,k:"rest",items:[]};S.places.unshift(u);save();openPlace(u.id)},
     // extras
-    ing2shop(){const list=b.dataset.rid?RECETAS.find(x=>x.id===b.dataset.rid).ings:planFind(b.dataset.n)[1];list.forEach(([n,g])=>{const t=n+" · "+g+" g";if(!S.shopX.some(x=>x.n===t))S.shopX.push({n:t,d:0})});save();toast("Ingredientes añadidos a la compra")},
+    ing2shop(){const list=b.dataset.rid?ingsFor("r:"+b.dataset.rid,RECETAS.find(x=>x.id===b.dataset.rid).ings):ingsFor("m:"+b.dataset.n,planFind(b.dataset.n)[1]);list.forEach(([n,g])=>{const t=n+" · "+g+" g";if(!S.shopX.some(x=>x.n===t))S.shopX.push({n:t,d:0})});save();toast("Ingredientes añadidos a la compra")},
     wake(){if(window.__wl){window.__wl.release();window.__wl=null;toast("La pantalla vuelve a apagarse sola");return}try{navigator.wakeLock.request("screen").then(l=>{window.__wl=l;l.addEventListener("release",()=>{window.__wl=null});toast("La pantalla se queda encendida")}).catch(()=>toast("Este móvil no lo permite aquí"))}catch(e){toast("Este móvil no lo permite aquí")}},
     shareweek(){const t=weekText();if(navigator.share){navigator.share({title:"Mi semana en "+APP,text:t}).catch(()=>{})}else{try{navigator.clipboard.writeText(t)}catch(x){}toast("Resumen copiado")}},
     msave(){const m={d:today(),w:parseFloat($("#mw").value)||0,h:parseFloat($("#mh").value)||0,t:parseFloat($("#mt").value)||0};if(!m.w&&!m.h&&!m.t)return;S.meas=S.meas.filter(x=>x.d!==m.d);S.meas.push(m);save();view();toast("Medidas guardadas")},
@@ -1699,6 +2448,22 @@ document.addEventListener("click",e=>{
     clrs(){const x=W(cur),o=x.steps;if(!o)return;x.steps=0;save();view();toast("Pasos borrados",()=>{x.steps=o;save();view()})},
     dis(){S.dis=S.dis||{};const t0=today();for(const k in S.dis)if(!k.startsWith(t0))delete S.dis[k];S.dis[b.dataset.k]=1;save();view()},
     plqclr(){plq="";view()},
+    shrec(){let n,ings;if(b.dataset.rid){const r=RECETAS.find(x=>x.id===b.dataset.rid);n=r.n;ings=ingsFor("r:"+r.id,r.ings)}else if(b.dataset.mid){const r=S.recipes.find(x=>x.id==b.dataset.mid);n=r.n;ings=r.ings.map(i=>[i.n,i.g])}else{const p=planFind(b.dataset.n);n=p[0];ings=ingsFor("m:"+n,p[1])}
+      shareText("🍽️ "+n+" ("+APP+")",ings.map(([a,g])=>"• "+a+" · "+g+" g").join(NL)+NL+NL+"Para guardarla en tu app: Plan → Mis recetas → “Pegar receta de un amigo” y pega este mensaje."+NL+recCode(n,1,ings))},
+    importr(){sheet={mode:"importr",slot:"comida"};drawSheet()},
+    importgo(){const r=recFromText($("#irt").value);if(!r){toast("No encuentro el código de la receta en ese texto");return}
+      const ings=[];let miss=0;for(const [a,g] of r.i){const f=foodOf(a);if(f)ings.push(ingOf(f,g));else miss++}
+      if(!ings.length){toast("Esa receta usa alimentos que no tengo");return}
+      S.recipes.unshift({id:S.id++,n:r.n,serv:r.s||1,ings});save();closeSheet();view();toast("Receta guardada"+(miss?" (faltan "+miss+" ingrediente"+(miss>1?"s":"")+")":""))},
+    shday(){const g=S.goal,t=tot(cur),x=R(cur),sk=runs(dayDone);shareText(APP+" · mi día",(S.name||"Yo")+" · "+dateLabel(cur)+NL+r0(t.k)+" / "+g.k+" kcal"+(dayAll(cur)?" ✓ día completo":dayDone(cur)?" ✓ calorías cumplidas":"")+NL+"💧 "+x.water+" ml · 👟 "+(x.steps||0)+" pasos"+(sk.n?NL+"🔥 racha de "+sk.n+" día"+(sk.n>1?"s":""):""))},
+    ideaslot(){ideaSlot=ideaSlot===v?"":v;const el=$("#plres");if(el)el.innerHTML=planBody();else view()},
+    ideas(){tab="plan";pseg="menu";plq="";ideaSlot="comida";fx="t";fxDx=28;view()},
+    igdel(){if(modIngs(b.dataset.k,l=>l.splice(+b.dataset.i,1)))view()},
+    igadd(){sheet={mode:"ipick",slot:"comida",key:b.dataset.k,rq:""};drawSheet()},
+    ipickfood(){const f=allFoods().find(f=>f.n===b.dataset.n);if(f&&modIngs(sheet.key,l=>l.push([f.n,f.ug||100]))){closeSheet();view();toast("Añadido: "+f.n)}},
+    igreset(){delete S.rmod[b.dataset.k];save();view();toast("Vuelve la receta original")},
+    rem(){sheet={mode:"rem",slot:"comida"};drawSheet()},
+    icsdl(){const blob=new Blob([icsMeals()],{type:"text/calendar"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="recordatorios-"+APP.toLowerCase()+".ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("Archivo descargado: ábrelo con el Calendario")},
     // ajustes
     theme(){S.theme=v;save();applyTheme();view()},
     sch(){const d=b.dataset.d,k=b.dataset.k;S.sched[d]=S.sched[d]||{};S.sched[d][k]=S.sched[d][k]?0:1;save();view()},
@@ -1717,14 +2482,17 @@ document.addEventListener("click",e=>{
 document.addEventListener("input",e=>{
   const t=e.target,id=t.id;
   if(id==="q"){sheet.q=t.value;drawRes("q","res","pick")}
-  else if(id==="rq"){sheet.rq=t.value;drawRes("rq","rres","rpickfood")}
+  else if(id==="rq"){sheet.rq=t.value;drawRes("rq","rres",sheet.mode==="ipick"?"ipickfood":"rpickfood")}
   else if(id==="qty")prev();
+  else if(id==="qtx"){const g=parseQty(t.value,sheet.sel);if(g>0){$("#qty").value=g;prev()}}
+  else if(id==="qm"){const n=parseNum(t.value);if(n>0){sheet.mult=n;prev()}}
   else if(id==="it")sheet.text=t.value;
   else if(id==="rn2")sheet.rec.n=t.value;
   else if(id==="rs"){sheet.rec.serv=parseFloat(t.value)||1;updRec()}
   else if(t.classList.contains("rg")){sheet.rec.ings[+t.dataset.i].g=parseFloat(t.value)||0;updRec()}
   else if(id==="pq"){sheet.pq=t.value;clearTimeout(pTimer);drawPlaces();if(t.value.trim().length>=3)pTimer=setTimeout(()=>remoteSearch(t.value.trim()),650)}
   else if(id==="dn"){W(cur).note=t.value;save()}
+  else if(t.classList.contains("ig")){const g=parseFloat(t.value)||0,i=+t.dataset.i;modIngs(t.dataset.k,l=>{l[i][1]=g});document.querySelectorAll(".mac").forEach(e=>{if(e.dataset.ik===t.dataset.k)e.textContent=macText(e.dataset.ik,e.dataset.f)})}
   else if(id==="plq"){plq=t.value;const el=$("#plres");if(el)el.innerHTML=planBody();const c=$(".srch .x");if(c)c.style.display=plq?"":"none"}
   else if(t.classList.contains("gw")){sheet.w[t.dataset.e]=parseFloat(t.value)||0}
   else if(t.dataset.gp!==undefined){ensure();S.gym.plan=S.gym.plan||Object.fromEntries([0,1,2,3,4,5,6].map(d=>[d,gplan(d)]));S.gym.plan[t.dataset.gp]=t.value;save();view()}
