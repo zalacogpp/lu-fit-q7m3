@@ -8,11 +8,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Lu Fit">
+<meta name="apple-mobile-web-app-title" content="LuDi">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Lu Fit</title>
+<title>LuDi</title>
+<script>try{var _t=JSON.parse(localStorage.getItem("lufit.v1")).theme;if(_t&&_t!=="auto")document.documentElement.dataset.theme=_t}catch(e){}</script>
 <style>
 /* Paleta: beige, rosa pastel, verde pastel, moka y moradito. Claro, oscuro y automático. */
 :root{color-scheme:light;--be:#f5ecdf;--card:#fffaf3;--be3:#f0e4d3;--line:#e5d5c0;--text:#4a3629;--mute:#7d6759;--pk:#f2b5c3;--pk2:#ec9db0;--gr:#9fd1ab;--gr-d:#4f8a62;--mo:#8a6a56;--li:#c4b0e6;--li2:#b39bdf;--d1:#ec8fa8;--d2:#79bb8b;--d3:#a58bdc;--d4:#8a6a56;--d5:#e0b06a;--btn:#8a6a56;--btn-t:#fbf6ee;--track:#eadccb;--c1:#f9dbe3;--c2:#e2d6f5;--cp:#5d4637;--bg1:#fbe3e8;--bg2:#e6dcf6;--nav:rgba(255,250,243,.94);--bea:rgba(245,236,223,.95);--bez:rgba(245,236,223,0)}
@@ -214,9 +215,90 @@ details.acc .body{padding:0 16px 16px}
 .conf{position:fixed;top:0;font-size:22px;z-index:49;pointer-events:none;animation:conf 1.8s ease-in forwards}
 @keyframes conf{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(70vh) rotate(260deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.conf{display:none}#app.fx-r,#app.fx-l,#app.fx-f{animation:none}}
+
+/* v1.3b */
+:root{--ok:#7ccb95;--okbg:#e1f3e6}
+html[data-theme=dark]{--ok:#6bbd86;--okbg:#25382c}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]){--ok:#6bbd86;--okbg:#25382c}}
+.cal7 button.done{background:var(--ok);color:#12301c}
+.cal7 button.all{box-shadow:0 0 0 2px var(--ok),0 4px 12px rgba(80,170,110,.35)}
+.cal7 button.sel.all{box-shadow:inset 0 0 0 2.5px var(--mo),0 0 0 2px var(--ok)}
+.card.hero.complete{background:linear-gradient(135deg,var(--okbg),var(--card));border-color:var(--ok);box-shadow:0 0 0 2px var(--ok),0 10px 26px rgba(80,170,110,.25)}
+.okb{background:var(--ok);color:#12301c}
+.okb.soft{background:var(--okbg);color:var(--text)}
+/* barra de pasos que se arrastra */
+input.sl{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:12px;padding:0;border:0;background:linear-gradient(to right,var(--f,var(--gr)) var(--p,0%),var(--track) var(--p,0%));margin:10px 0 4px;outline:none;touch-action:pan-y}
+input.sl::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--gr-d);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+input.sl::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--card);border:3px solid var(--gr-d)}
+/* pestañas con indicador deslizante */
+.tb nav{position:relative}
+.pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:18px;background:var(--pk);transition:transform .42s cubic-bezier(.3,1.35,.5,1);z-index:0;pointer-events:none}
+.tb button{position:relative;z-index:1}
+.tb button.on{background:transparent;color:#4a3629}
+.tb .dot{display:none}
+/* animaciones */
+button{transition:transform .2s cubic-bezier(.3,1.6,.5,1),filter .15s ease,background-color .2s ease,box-shadow .2s ease}
+button:active{transform:scale(.91);filter:brightness(.92)}
+#app.fx-t>*{animation:rise .5s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes rise{from{opacity:0;transform:translate(var(--dx,0px),18px) scale(.985)}to{opacity:1;transform:none}}
+.fxr .rfg{animation:ringin 1.1s cubic-bezier(.3,.8,.3,1)}
+@keyframes ringin{from{stroke-dasharray:0 402}}
+.fxr .bar i{animation:barin .9s cubic-bezier(.3,.8,.3,1)}
+@keyframes barin{from{width:0}}
+.bump{display:inline-block;transform-origin:left center;animation:bump .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.2)}}
+.sheet .back{animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0}}
+.sheet .in{animation:up2 .4s cubic-bezier(.2,.9,.3,1.05)}
+@keyframes up2{from{transform:translateY(70px);opacity:.3}to{transform:none;opacity:1}}
+.rp{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ripple .55s ease-out;pointer-events:none;width:120px;height:120px;margin:-60px 0 0 -60px}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+/* recetas */
+.new{margin-left:8px;font-size:10.5px;padding:1px 7px;border-radius:9px;background:var(--d1);color:#fff;font-weight:700;vertical-align:middle}
+details.rd{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.rd>summary{list-style:none;font-weight:700;font-size:14px;color:var(--mo);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+details.rd>summary::-webkit-details-marker{display:none}
+details.rd>summary::after{content:"▾";transition:transform .2s}
+details.rd[open]>summary::after{transform:rotate(180deg)}
+.rdb{padding-top:8px}
+.steps{padding-left:20px}.steps li{margin:6px 0;font-size:14.5px;color:var(--cp)}
+a.yt{display:block;text-decoration:none;color:inherit;margin-top:10px;text-align:center}
+/* pantalla de inicio */
+#splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 20% 0,var(--bg1) 0,transparent 50%),radial-gradient(ellipse at 90% 10%,var(--bg2) 0,transparent 45%),var(--be);animation:spfail .01s 6s forwards}
+#splash.out{opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+@keyframes spfail{to{opacity:0;visibility:hidden}}
+.sp-in{text-align:center}
+.sp-logo{width:132px;height:132px;overflow:visible}
+.sp-ring{animation:spring 1.1s .15s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes spring{to{stroke-dashoffset:58}}
+.sp-heart{transform-origin:60px 58px;transform:scale(0);animation:sppop .55s .85s cubic-bezier(.3,1.9,.5,1) forwards}
+@keyframes sppop{to{transform:scale(1)}}
+.sp-name{margin-top:10px;font-size:46px;font-weight:800;letter-spacing:-.03em;opacity:0;transform:translateY(14px);animation:spup .6s .95s cubic-bezier(.2,.9,.3,1) forwards}
+.sp-name b{background:linear-gradient(135deg,var(--pk2),var(--li2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp-sub{margin-top:4px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);opacity:0;animation:spup .6s 1.25s ease forwards}
+@keyframes spup{to{opacity:1;transform:none}}
+/* felicitaciones */
+#cel.big{background:linear-gradient(135deg,var(--okbg),var(--c2));border-color:var(--ok);font-size:16px}
+#cel .em{display:inline-block;font-size:26px}
+#cel.show .em{animation:fbounce .6s ease 3}
+#fest{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(124,203,149,.55),rgba(236,157,176,.35) 60%,rgba(0,0,0,.25));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#fest.on{display:flex;animation:festin 3.3s ease forwards}
+@keyframes festin{0%{opacity:0}10%{opacity:1}85%{opacity:1}100%{opacity:0}}
+#fest .fback{position:absolute;inset:0;width:100%}
+#fest .fi{position:relative;text-align:center;background:var(--card);border-radius:30px;padding:28px 34px;box-shadow:0 20px 60px rgba(60,40,30,.35);animation:fpop .7s cubic-bezier(.3,1.7,.5,1);pointer-events:none}
+@keyframes fpop{from{transform:scale(.5);opacity:0}}
+#fest .fe{font-size:64px;animation:fbounce 1s ease infinite}
+@keyframes fbounce{50%{transform:translateY(-10px) scale(1.12)}}
+#fest .ft{font-size:24px;font-weight:800;margin-top:6px}
+#fest .fs{font-size:14px;color:var(--mute);margin-top:4px}
+.cf{position:fixed;top:-20px;z-index:70;pointer-events:none;animation:cfall linear forwards}
+@keyframes cfall{to{transform:translateY(108vh) rotate(720deg);opacity:.9}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}#app.fx-t>*{animation:none}}
 </style>
 </head>
 <body>
+<div id="splash"><div class="sp-in"><svg class="sp-logo" viewBox="0 0 120 120"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec9db0"/><stop offset="1" stop-color="#b39bdf"/></linearGradient></defs><circle class="sp-ring" cx="60" cy="60" r="46" fill="none" stroke="url(#spg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 60 60)"/><path class="sp-heart" d="M60 84 C30 63 35 36 52 39 C57 40 60 44 60 48 C60 44 63 40 68 39 C85 36 90 63 60 84Z" fill="#8a6a56"/></svg><div class="sp-name">Lu<b>Di</b></div><div class="sp-sub">tu dieta, a tu ritmo</div></div></div>
 <div id="app"></div>
 <div class="tb"><nav id="tb"></nav></div>
 <div id="sheet" class="sheet"></div>
@@ -224,6 +306,7 @@ details.acc .body{padding:0 16px 16px}
 <input type="file" id="ph" accept="image/*" capture="environment" style="display:none">
 <input type="file" id="bc" accept="image/*" capture="environment" style="display:none">
 <div id="cel"></div>
+<div id="fest"></div>
 
 <script>
 // ===== Datos fijos =====
@@ -271,8 +354,9 @@ const WORK=["Pádel","Partido","Gimnasio","Cardio","Paseo largo","Otro"];
 
 // ===== Versión y novedades =====
 const VERSION="1.3";
+const APP="LuDi";
 const CHANGES=[
-["1.3","29 nov",["Interfaz más cómoda y ordenada","Escáner de códigos de barras","Recetas recomendadas con 👍 y 👎 que aprenden tus gustos","Celebraciones y avisos al acercarte a tus metas","Días completados en verde en el calendario","Pregúntale a Claude desde el Entrenador"]],
+["1.3","29 nov",["Pantalla de inicio con logo","Interfaz más fluida y animada","Escáner de códigos de barras, también para la compra","Recetas paso a paso con vídeo; cada día salen recetas nuevas según tus gustos","Felicitaciones con sonido al cumplir tus metas","Días completados en verde en el calendario"]],
 ["1.2","29 nov",["Modo oscuro","Calendario, recetas propias y lista de la compra"]],
 ["1.0","29 nov",["Primera versión"]]];
 const AI_URL=""; // ponytail: pega aquí la URL de tu Worker de Cloudflare (ver ia/LEEME.md). Vacío = la app funciona sin IA.
@@ -281,46 +365,66 @@ const CLAUDE_INSTR="Actúa como mi entrenador personal y nutricionista de seguim
 const SLOTC={desayuno:"var(--d1)",comida:"var(--d2)",merienda:"var(--d3)",cena:"var(--d4)",extras:"var(--d5)"};
 const MESES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const FUERA=[["Menú del día (2 platos y postre)",950,35,95,45,8],["Tapas variadas (3-4)",600,25,45,32,3],["Hamburguesa con patatas",950,35,85,50,6],["Media pizza",750,30,90,28,5],["Kebab",850,38,80,40,6],["Sushi (10 piezas)",500,22,75,12,3],["Bocadillo (tortilla o jamón)",550,22,55,24,3],["Ensalada grande con proteína",450,30,25,25,6],["Pasta de restaurante",800,28,100,30,5],["Arroz o paella (ración)",700,30,95,20,4],["Carne o pescado a la plancha con guarnición",650,45,40,30,5],["Café con leche y tostada",300,10,35,12,2],["Helado (2 bolas)",300,5,38,15,1]].map(a=>({n:a[0],k:a[1],p:a[2],c:a[3],f:a[4],fi:a[5],fuera:1}));
-// Recetas recomendadas: id, nombre, comida, minutos, etiquetas (para aprender gustos), ingredientes, pasos
+// Recetas recomendadas: id, nombre, comida, minutos, etiquetas (para aprender gustos), ingredientes, pasos (escritos para LuDi)
 const RECETAS=[
-["tortitas","Tortitas de avena y plátano","desayuno",10,["dulce","avena","plátano","rápido"],[["Copos de avena",40],["Plátano",100],["Huevo",50],["Yogur griego natural",60]],"Tritura todo, cocina en sartén antiadherente 2 min por lado y sirve con fruta."],
-["overnight","Overnight de avena y chía","desayuno",5,["dulce","avena","chía","yogur","sin cocinar"],[["Copos de avena",40],["Semillas de chía",12],["Yogur natural",125],["Fresas",80]],"Mezcla avena, chía y yogur en un bote, déjalo en la nevera toda la noche y añade las fresas."],
-["tostada-queso","Tostada de queso fresco y tomate","desayuno",5,["salado","tostada","tomate","rápido"],[["Pan integral",60],["Queso fresco",50],["Tomate",80],["Aceite de oliva",5]],"Tuesta el pan, extiende el queso, añade el tomate en rodajas y un hilo de aceite."],
-["bowl-yogur","Bowl de yogur griego con arándanos","desayuno",3,["dulce","yogur","fruta","rápido"],[["Yogur griego natural",150],["Arándanos",60],["Frutos secos variados",15],["Cacao en polvo",5]],"Pon el yogur en un bol y añade arándanos, frutos secos y cacao por encima."],
-["revuelto-espinacas","Revuelto de huevo y espinacas con tostada","desayuno",10,["salado","huevo","vegetal","tostada"],[["Huevo",100],["Espinacas",60],["Pan integral",40],["Aceite de oliva",5]],"Saltea las espinacas 2 min, añade los huevos batidos y remueve. Sirve con la tostada."],
-["pollo-limon","Pollo al limón con arroz","comida",25,["pollo","arroz","horno","salado"],[["Pechuga de pollo (cocinada)",150],["Arroz cocido",180],["Brócoli",100],["Aceite de oliva",10]],"Marina el pollo con limón y ajo, hazlo a la plancha o al horno y sirve con arroz y brócoli al vapor."],
-["salmon-quinoa","Salmón con quinoa y espárragos","comida",25,["pescado","salmón","quinoa","horno"],[["Salmón",150],["Quinoa cocida",150],["Espárragos",120],["Aceite de oliva",5]],"Hornea el salmón 12 min a 200 °C, saltea los espárragos y sirve con la quinoa."],
-["garbanzos-atun","Ensalada de garbanzos y atún","comida",10,["legumbre","atún","ensalada","pescado","sin cocinar"],[["Garbanzos cocidos",150],["Atún al natural",55],["Tomate",100],["Pepino",80],["Aceite de oliva",10]],"Mezcla todo en un bol y aliña con aceite, limón y sal."],
-["pasta-pollo","Pasta integral con pollo y calabacín","comida",20,["pasta","pollo","vegetal","salado"],[["Pasta integral cocida",200],["Pechuga de pollo (cocinada)",120],["Calabacín",120],["Tomate",80],["Aceite de oliva",10]],"Cuece la pasta, saltea el calabacín con el pollo en tiras, añade el tomate y mezcla."],
-["lentejas-huevo","Lentejas con verduras y huevo","comida",25,["legumbre","huevo","cuchara","vegetal"],[["Lentejas cocidas",250],["Zanahoria",60],["Cebolla",40],["Huevo",50],["Aceite de oliva",5]],"Sofríe zanahoria y cebolla, añade las lentejas y calienta 5 min. Corona con un huevo duro."],
-["hamb-pavo","Hamburguesa de pavo con boniato","comida",25,["pavo","hamburguesa","boniato","horno"],[["Carne picada de pavo",150],["Boniato",200],["Ensalada mixta (sin aliñar)",100],["Aceite de oliva",10]],"Forma la hamburguesa y hazla a la plancha. Hornea el boniato en gajos 25 min a 200 °C."],
-["arroz-gambas","Arroz con gambas y verduras","comida",20,["arroz","marisco","vegetal","salado"],[["Arroz cocido",180],["Gambas",120],["Verduras salteadas",150],["Aceite de oliva",10]],"Saltea las verduras, añade las gambas 3 min y mezcla con el arroz."],
-["merluza-patatas","Merluza al horno con patatas","comida",30,["pescado","merluza","patata","horno"],[["Merluza",180],["Patata cocida o al horno",200],["Pimiento",60],["Aceite de oliva",10]],"Hornea las patatas con el pimiento 20 min, añade la merluza y hornea 10 min más."],
-["tofu-arroz","Tofu salteado con arroz integral","comida",20,["tofu","arroz","vegetal","salado"],[["Tofu",150],["Arroz integral cocido",180],["Verduras salteadas",150],["Aceite de oliva",10]],"Dora el tofu en dados, añade las verduras y sirve sobre el arroz."],
-["pizza-atun","Pizza fina casera con atún","comida",25,["pizza","atún","pescado","horno","salado"],[["Pizza de base fina",220],["Atún al natural",55]],"Hornea la base con tomate y queso, añade el atún y vuelve al horno 3 min."],
-["tortilla-espinacas","Tortilla de espinacas y queso","cena",10,["huevo","tortilla","vegetal","rápido","salado"],[["Huevo",150],["Espinacas",80],["Queso fresco",40],["Aceite de oliva",5]],"Saltea las espinacas, añade los huevos batidos con el queso y cuaja la tortilla."],
-["crema-pollo","Crema de calabaza con pollo","cena",15,["pollo","crema","cuchara","vegetal"],[["Crema de calabaza",300],["Pechuga de pollo (cocinada)",100]],"Calienta la crema y añade el pollo desmenuzado por encima."],
-["revuelto-jamon","Revuelto de champiñones y jamón","cena",10,["huevo","jamón","vegetal","rápido","salado"],[["Huevo",150],["Champiñones",150],["Jamón serrano",30],["Aceite de oliva",5]],"Saltea los champiñones, añade el jamón en taquitos y los huevos batidos."],
-["ensalada-pollo","Ensalada templada de pollo y aguacate","cena",10,["pollo","ensalada","aguacate","sin cocinar"],[["Pechuga de pollo (cocinada)",130],["Ensalada mixta (sin aliñar)",150],["Aguacate",50],["Aceite de oliva",5]],"Calienta el pollo en tiras y mézclalo con la ensalada y el aguacate."],
-["pescado-ensalada","Pescado a la plancha con ensalada","cena",12,["pescado","merluza","ensalada","rápido"],[["Merluza",200],["Ensalada mixta (sin aliñar)",150],["Aceite de oliva",10]],"Dora la merluza a la plancha 3 min por lado y sirve con la ensalada."],
-["sopa-huevo","Sopa de verduras con huevo duro","cena",15,["cuchara","huevo","vegetal","ligero"],[["Sopa de verduras",300],["Huevo",100],["Pan integral",30]],"Calienta la sopa y añade el huevo duro troceado. Acompaña con pan."],
-["hamb-ensalada","Hamburguesa casera con ensalada","cena",20,["hamburguesa","ternera","ensalada","salado"],[["Hamburguesa de ternera casera",130],["Ensalada mixta (sin aliñar)",150],["Aceite de oliva",5]],"Haz la hamburguesa a la plancha y sirve con una ensalada grande."],
-["yogur-cacao","Yogur con cacao y plátano","merienda",3,["dulce","yogur","plátano","rápido"],[["Yogur natural",125],["Cacao en polvo",5],["Plátano",80]],"Mezcla el yogur con el cacao y añade el plátano en rodajas."],
-["fruta-choco","Fruta con chocolate negro","merienda",3,["dulce","fruta","chocolate","rápido"],[["Manzana",150],["Chocolate negro 70%",15]],"Corta la manzana y acompáñala con dos onzas de chocolate negro."],
-["tostada-crema","Tostada con crema de cacahuete y plátano","merienda",5,["dulce","tostada","plátano","cacahuete"],[["Pan integral",40],["Crema de cacahuete",16],["Plátano",80]],"Tuesta el pan, unta la crema y coloca el plátano en rodajas."],
-["mug-cake","Mug cake de avena y cacao","merienda",5,["dulce","avena","chocolate","microondas"],[["Copos de avena",30],["Huevo",50],["Cacao en polvo",8],["Leche semidesnatada",60]],"Mezcla todo en una taza y microondas 90 segundos."],
-["helado-yogur","Helado de yogur y fresas","merienda",5,["dulce","yogur","fruta","frío"],[["Yogur griego natural",150],["Fresas",100],["Miel",7]],"Tritura todo y congela 2 horas, o tómalo cremoso."],
-["hummus-zan","Hummus con zanahoria","merienda",3,["salado","legumbre","vegetal","sin cocinar","ligero"],[["Hummus",60],["Zanahoria",120]],"Corta la zanahoria en bastones y mójalos en el hummus."]
+["tortitas","Tortitas de avena y plátano","desayuno",10,["dulce","avena","plátano","rápido"],[["Copos de avena",40],["Plátano",100],["Huevo",50],["Yogur griego natural",60]],["Tritura la avena, el plátano, el huevo y el yogur hasta tener una masa fina.","Calienta una sartén antiadherente a fuego medio con unas gotas de aceite.","Echa porciones de masa y cocina 2 minutos por lado, hasta que salgan burbujas y se doren.","Sirve con unas rodajas de fruta o un poco de canela."]],
+["overnight","Overnight de avena y chía","desayuno",5,["dulce","avena","chía","yogur","sin cocinar"],[["Copos de avena",40],["Semillas de chía",12],["Yogur natural",125],["Fresas",80]],["Mezcla en un bote la avena, la chía y el yogur.","Tapa y deja en la nevera toda la noche (mínimo 4 horas).","Por la mañana remueve y añade las fresas troceadas por encima."]],
+["tostada-queso","Tostada de queso fresco y tomate","desayuno",5,["salado","tostada","tomate","rápido"],[["Pan integral",60],["Queso fresco",50],["Tomate",80],["Aceite de oliva",5]],["Tuesta el pan integral.","Extiende el queso fresco por encima.","Corta el tomate en rodajas, colócalo sobre el queso y termina con un hilo de aceite y una pizca de sal."]],
+["bowl-yogur","Bowl de yogur griego con arándanos","desayuno",3,["dulce","yogur","fruta","rápido"],[["Yogur griego natural",150],["Arándanos",60],["Frutos secos variados",15],["Cacao en polvo",5]],["Pon el yogur griego en un bol.","Añade los arándanos y los frutos secos picados.","Espolvorea el cacao por encima y sirve al momento."]],
+["revuelto-espinacas","Revuelto de huevo y espinacas con tostada","desayuno",10,["salado","huevo","vegetal","tostada"],[["Huevo",100],["Espinacas",60],["Pan integral",40],["Aceite de oliva",5]],["Lava las espinacas y saltéalas 2 minutos en una sartén con un poco de aceite.","Bate los huevos con una pizca de sal y viértelos sobre las espinacas.","Remueve a fuego medio-bajo hasta que cuajen pero queden jugosos.","Sirve con la tostada de pan integral."]],
+["huevos-aguacate","Tostada con huevo y aguacate","desayuno",8,["salado","huevo","aguacate","tostada"],[["Pan integral",60],["Huevo",100],["Aguacate",50]],["Tuesta el pan integral.","Aplasta el aguacate con un tenedor, sal y unas gotas de limón, y extiéndelo sobre la tostada.","Haz los huevos a la plancha o pochados (3 minutos en agua con un chorrito de vinagre).","Colócalos encima y termina con pimienta."]],
+["yogur-chia","Yogur griego con chía y fruta","desayuno",4,["dulce","yogur","chía","fruta","sin cocinar"],[["Yogur griego natural",125],["Semillas de chía",15],["Fresas",100],["Frutos secos variados",15]],["Mezcla el yogur griego con las semillas de chía y deja reposar 5 minutos.","Lava y trocea las fresas.","Sirve el yogur con las fresas y los frutos secos por encima."]],
+["porridge","Porridge de avena con plátano","desayuno",10,["dulce","avena","plátano","cuchara","caliente"],[["Copos de avena",40],["Leche semidesnatada",200],["Plátano",80],["Cacao en polvo",5]],["Calienta la leche en un cazo a fuego medio, sin que hierva.","Añade la avena y cocina 5 minutos removiendo hasta que espese.","Sirve con el plátano en rodajas y el cacao espolvoreado."]],
+["tostada-pavo","Tostada de pavo y tomate","desayuno",5,["salado","tostada","pavo","tomate","rápido"],[["Pan integral",60],["Pechuga de pavo (fiambre)",45],["Tomate",80],["Aceite de oliva",5]],["Tuesta el pan integral.","Pon encima el pavo y el tomate en rodajas.","Aliña con aceite y una pizca de sal."]],
+["pollo-limon","Pollo al limón con arroz","comida",25,["pollo","arroz","horno","salado"],[["Pechuga de pollo (cocinada)",150],["Arroz cocido",180],["Brócoli",100],["Aceite de oliva",10]],["Marina el pollo con zumo de limón, ajo picado, sal y pimienta durante 10 minutos.","Dóralo a la plancha o al horno (200 °C, 15 minutos) hasta que esté hecho por dentro.","Cuece el brócoli al vapor 5 minutos.","Sirve con el arroz y un chorrito de aceite."]],
+["salmon-quinoa","Salmón con quinoa y espárragos","comida",25,["pescado","salmón","quinoa","horno"],[["Salmón",150],["Quinoa cocida",150],["Espárragos",120],["Aceite de oliva",5]],["Precalienta el horno a 200 °C.","Sazona el salmón y hornéalo 12 minutos.","Saltea los espárragos en una sartén con un poco de aceite 4 minutos.","Sirve con la quinoa ya cocida."]],
+["garbanzos-atun","Ensalada de garbanzos y atún","comida",10,["legumbre","atún","ensalada","pescado","sin cocinar"],[["Garbanzos cocidos",150],["Atún al natural",55],["Tomate",100],["Pepino",80],["Aceite de oliva",10]],["Escurre y lava los garbanzos.","Trocea el tomate y el pepino.","Mezcla todo en un bol con el atún escurrido.","Aliña con aceite, limón y sal."]],
+["pasta-pollo","Pasta integral con pollo y calabacín","comida",20,["pasta","pollo","vegetal","salado"],[["Pasta integral cocida",200],["Pechuga de pollo (cocinada)",120],["Calabacín",120],["Tomate",80],["Aceite de oliva",10]],["Cuece la pasta integral según el paquete.","Corta el pollo cocinado en tiras y el calabacín en dados.","Saltea el calabacín 4 minutos, añade el pollo y el tomate troceado.","Mezcla con la pasta y sirve."]],
+["lentejas-huevo","Lentejas con verduras y huevo","comida",25,["legumbre","huevo","cuchara","vegetal"],[["Lentejas cocidas",250],["Zanahoria",60],["Cebolla",40],["Huevo",50],["Aceite de oliva",5]],["Sofríe la zanahoria y la cebolla picadas 5 minutos.","Añade las lentejas cocidas con un poco de su caldo y calienta 5 minutos.","Cuece el huevo 10 minutos, pélalo y córtalo.","Sirve las lentejas con el huevo por encima."]],
+["hamb-pavo","Hamburguesa de pavo con boniato","comida",25,["pavo","hamburguesa","boniato","horno"],[["Carne picada de pavo",150],["Boniato",200],["Ensalada mixta (sin aliñar)",100],["Aceite de oliva",10]],["Precalienta el horno a 200 °C y corta el boniato en gajos.","Hornea el boniato con un poco de aceite durante 25 minutos.","Forma una hamburguesa con la carne de pavo, sal y especias, y hazla a la plancha 4 minutos por lado.","Sirve con la ensalada."]],
+["arroz-gambas","Arroz con gambas y verduras","comida",20,["arroz","marisco","vegetal","salado"],[["Arroz cocido",180],["Gambas",120],["Verduras salteadas",150],["Aceite de oliva",10]],["Saltea las verduras 5 minutos en una sartén amplia.","Añade las gambas y cocínalas 3 minutos.","Incorpora el arroz cocido y mezcla un par de minutos a fuego fuerte.","Rectifica de sal y sirve."]],
+["merluza-patatas","Merluza al horno con patatas","comida",30,["pescado","merluza","patata","horno"],[["Merluza",180],["Patata cocida o al horno",200],["Pimiento",60],["Aceite de oliva",10]],["Precalienta el horno a 200 °C.","Hornea las patatas en rodajas con el pimiento troceado y un poco de aceite 20 minutos.","Añade la merluza sazonada encima y hornea 10 minutos más.","Sirve todo junto."]],
+["tofu-arroz","Tofu salteado con arroz integral","comida",20,["tofu","arroz","vegetal","salado"],[["Tofu",150],["Arroz integral cocido",180],["Verduras salteadas",150],["Aceite de oliva",10]],["Escurre el tofu, sécalo y córtalo en dados.","Dóralo en una sartén con aceite 5 minutos hasta que esté crujiente.","Añade las verduras salteadas y cocina 3 minutos más.","Sirve sobre el arroz integral."]],
+["pizza-atun","Pizza fina casera con atún","comida",25,["pizza","atún","pescado","horno","salado"],[["Pizza de base fina",220],["Atún al natural",55]],["Precalienta el horno a 220 °C.","Extiende tomate sobre la base fina y añade el atún escurrido.","Hornea 8-10 minutos hasta que la base esté crujiente.","Deja reposar un minuto antes de cortar."]],
+["boniato-pollo","Pollo con boniato y brócoli","comida",30,["pollo","boniato","horno","vegetal"],[["Pechuga de pollo (cocinada)",150],["Boniato",200],["Brócoli",150],["Aceite de oliva",10]],["Precalienta el horno a 200 °C.","Corta el boniato en gajos y hornéalo con un poco de aceite 25 minutos.","Dora el pollo a la plancha con sal y especias (o usa pollo ya cocinado).","Cuece el brócoli al vapor 5 minutos y sirve todo junto."]],
+["pasta-bolonesa","Pasta integral con boloñesa de pavo","comida",25,["pasta","pavo","salado","vegetal"],[["Pasta integral cocida",200],["Carne picada de pavo",120],["Tomate",100],["Verduras salteadas",100],["Aceite de oliva",5]],["Cuece la pasta integral según el paquete.","Sofríe la carne de pavo picada con sal y orégano hasta que cambie de color.","Añade el tomate triturado y las verduras salteadas y cocina 10 minutos.","Mezcla con la pasta."]],
+["arroz-pavo","Arroz con pavo y verduras salteadas","comida",20,["arroz","pavo","vegetal","salado"],[["Arroz cocido",180],["Pavo (cocinado)",120],["Verduras salteadas",150],["Aceite de oliva",5]],["Corta el pavo en dados y dóralo en una sartén con un poco de aceite.","Añade las verduras salteadas y cocina 4 minutos.","Incorpora el arroz cocido y mezcla a fuego fuerte 2 minutos.","Sazona y sirve."]],
+["lentejas-estofadas","Lentejas estofadas con verduras","comida",25,["legumbre","cuchara","vegetal"],[["Lentejas cocidas",250],["Zanahoria",50],["Cebolla",40],["Aceite de oliva",5]],["Sofríe la zanahoria y la cebolla picadas 5 minutos con un poco de aceite.","Añade las lentejas cocidas, un poco de pimentón y medio vaso de agua.","Cocina a fuego suave 10 minutos hasta que espese.","Sirve caliente."]],
+["salmon-esparragos","Salmón a la plancha con espárragos","comida",15,["pescado","salmón","plancha","vegetal"],[["Salmón",150],["Espárragos",150],["Arroz cocido",120],["Aceite de oliva",5]],["Sazona el salmón con sal y pimienta.","Hazlo a la plancha 4 minutos por lado con un hilo de aceite.","Saltea los espárragos 4 minutos en la misma sartén.","Sirve con el arroz."]],
+["garbanzos-espinacas","Garbanzos con espinacas y huevo","comida",20,["legumbre","vegetal","cuchara","huevo"],[["Garbanzos cocidos",200],["Espinacas",100],["Cebolla",40],["Aceite de oliva",10],["Huevo",50]],["Sofríe la cebolla picada 4 minutos con aceite.","Añade las espinacas y cocina hasta que se reduzcan.","Incorpora los garbanzos cocidos, una pizca de comino y sal, y calienta 5 minutos.","Corona con el huevo cocido troceado."]],
+["quinoa-bowl","Bowl de quinoa, pollo y aguacate","comida",12,["quinoa","pollo","aguacate","bowl","sin cocinar"],[["Quinoa cocida",150],["Pechuga de pollo (cocinada)",120],["Aguacate",50],["Tomate",80]],["Calienta o usa la quinoa ya cocida y colócala en un bol.","Añade el pollo en tiras, el aguacate en láminas y el tomate troceado.","Aliña con limón, sal y un hilo de aceite."]],
+["paella-verduras","Arroz de verduras con pollo","comida",25,["arroz","pollo","vegetal","salado"],[["Arroz cocido",200],["Pechuga de pollo (cocinada)",120],["Verduras salteadas",100],["Aceite de oliva",10]],["Saltea las verduras 5 minutos en una sartén amplia.","Añade el pollo cocinado en trozos y cocina 3 minutos.","Incorpora el arroz cocido con una pizca de pimentón y de cúrcuma.","Mezcla 3 minutos a fuego medio y sirve."]],
+["tortilla-espinacas","Tortilla de espinacas y queso","cena",10,["huevo","tortilla","vegetal","rápido","salado"],[["Huevo",150],["Espinacas",80],["Queso fresco",40],["Aceite de oliva",5]],["Saltea las espinacas 2 minutos con un poco de aceite.","Bate los huevos con el queso fresco desmenuzado y una pizca de sal.","Viértelo sobre las espinacas y cuaja la tortilla a fuego medio-bajo, 3 minutos por lado."]],
+["crema-pollo","Crema de calabaza con pollo","cena",15,["pollo","crema","cuchara","vegetal"],[["Crema de calabaza",300],["Pechuga de pollo (cocinada)",100]],["Calienta la crema de calabaza en un cazo.","Desmenuza el pollo cocinado.","Sirve la crema en un bol y añade el pollo por encima."]],
+["revuelto-jamon","Revuelto de champiñones y jamón","cena",10,["huevo","jamón","vegetal","rápido","salado"],[["Huevo",150],["Champiñones",150],["Jamón serrano",30],["Aceite de oliva",5]],["Saltea los champiñones laminados 5 minutos hasta que suelten el agua.","Añade el jamón en taquitos.","Bate los huevos, viértelos y remueve hasta que cuajen."]],
+["ensalada-pollo","Ensalada templada de pollo y aguacate","cena",10,["pollo","ensalada","aguacate","sin cocinar"],[["Pechuga de pollo (cocinada)",130],["Ensalada mixta (sin aliñar)",150],["Aguacate",50],["Aceite de oliva",5]],["Corta el pollo cocinado en tiras y caliéntalo 2 minutos en la sartén.","Pon la ensalada en un plato y añade el aguacate en láminas.","Coloca el pollo templado encima y aliña con aceite, limón y sal."]],
+["pescado-ensalada","Pescado a la plancha con ensalada","cena",12,["pescado","merluza","ensalada","rápido"],[["Merluza",200],["Ensalada mixta (sin aliñar)",150],["Aceite de oliva",10]],["Seca la merluza y sazónala.","Cocínala a la plancha 3 minutos por lado con un hilo de aceite.","Sirve con la ensalada aliñada."]],
+["sopa-huevo","Sopa de verduras con huevo duro","cena",15,["cuchara","huevo","vegetal","ligero"],[["Sopa de verduras",300],["Huevo",100],["Pan integral",30]],["Cuece el huevo 10 minutos, enfría y pela.","Calienta la sopa de verduras.","Sírvela con el huevo troceado y el pan integral al lado."]],
+["hamb-ensalada","Hamburguesa casera con ensalada","cena",20,["hamburguesa","ternera","ensalada","salado"],[["Hamburguesa de ternera casera",130],["Ensalada mixta (sin aliñar)",150],["Aceite de oliva",5]],["Forma la hamburguesa con sal y pimienta.","Hazla a la plancha 4 minutos por lado.","Sirve con una ensalada grande aliñada."]],
+["tortilla-calabacin","Tortilla de calabacín con ensalada","cena",15,["huevo","tortilla","vegetal","salado"],[["Huevo",150],["Calabacín",150],["Ensalada mixta (sin aliñar)",150],["Aceite de oliva",5]],["Corta el calabacín en dados pequeños y saltéalo 6 minutos hasta que se ablande.","Bate los huevos con sal y mézclalos con el calabacín.","Cuaja la tortilla a fuego medio, 3 minutos por lado.","Sirve con la ensalada."]],
+["salmon-ensalada","Salmón a la plancha con ensalada","cena",15,["pescado","salmón","ensalada","plancha"],[["Salmón",130],["Ensalada mixta (sin aliñar)",150],["Patata cocida o al horno",100],["Aceite de oliva",5]],["Sazona el salmón y hazlo a la plancha 4 minutos por lado.","Cuece la patata y córtala en rodajas.","Sirve con la ensalada y un hilo de aceite."]],
+["revuelto-gambas","Revuelto de champiñones y gambas","cena",12,["huevo","marisco","vegetal","rápido"],[["Huevo",100],["Champiñones",150],["Gambas",100],["Aceite de oliva",5]],["Saltea los champiñones 5 minutos.","Añade las gambas peladas y cocina 2 minutos.","Vierte los huevos batidos y remueve hasta que cuajen."]],
+["pizza-verduras","Pizza casera de base fina con verduras","cena",20,["pizza","horno","vegetal","salado"],[["Pizza de base fina",220]],["Precalienta el horno a 220 °C.","Extiende tomate sobre la base y añade verduras laminadas (calabacín, champiñones, pimiento).","Hornea 8-10 minutos hasta que esté dorada."]],
+["tofu-verduras","Tofu a la plancha con verduras","cena",15,["tofu","vegetal","plancha","arroz"],[["Tofu",150],["Verduras salteadas",200],["Arroz cocido",100],["Aceite de oliva",5]],["Escurre y seca el tofu; córtalo en dados.","Dóralo a la plancha con un hilo de aceite 5 minutos.","Añade las verduras salteadas y cocina 3 minutos más.","Sirve con el arroz."]],
+["yogur-cacao","Yogur con cacao y plátano","merienda",3,["dulce","yogur","plátano","rápido"],[["Yogur natural",125],["Cacao en polvo",5],["Plátano",80]],["Mezcla el yogur con el cacao.","Corta el plátano en rodajas y añádelo por encima."]],
+["fruta-choco","Fruta con chocolate negro","merienda",3,["dulce","fruta","chocolate","rápido"],[["Manzana",150],["Chocolate negro 70%",15]],["Lava y corta la manzana en gajos.","Acompáñala con dos onzas de chocolate negro."]],
+["tostada-crema","Tostada con crema de cacahuete y plátano","merienda",5,["dulce","tostada","plátano","cacahuete"],[["Pan integral",40],["Crema de cacahuete",16],["Plátano",80]],["Tuesta el pan.","Unta la crema de cacahuete.","Coloca el plátano en rodajas encima."]],
+["mug-cake","Mug cake de avena y cacao","merienda",5,["dulce","avena","chocolate","microondas"],[["Copos de avena",30],["Huevo",50],["Cacao en polvo",8],["Leche semidesnatada",60]],["Mezcla en una taza grande la avena, el huevo, el cacao y la leche.","Cocina en el microondas 90 segundos.","Déjalo reposar 1 minuto antes de comer."]],
+["helado-yogur","Helado de yogur y fresas","merienda",5,["dulce","yogur","fruta","frío"],[["Yogur griego natural",150],["Fresas",100],["Miel",7]],["Tritura el yogur con las fresas y la miel.","Congela 2 horas, removiendo una vez, o tómalo cremoso al momento."]],
+["hummus-zan","Hummus con zanahoria","merienda",3,["salado","legumbre","vegetal","sin cocinar","ligero"],[["Hummus",60],["Zanahoria",120]],["Pela la zanahoria y córtala en bastones.","Sirve con el hummus para mojar."]],
+["yogur-frutos","Yogur con frutos secos y miel","merienda",3,["dulce","yogur","rápido"],[["Yogur natural",125],["Frutos secos variados",20],["Miel",7]],["Pon el yogur natural en un bol.","Añade los frutos secos picados.","Termina con un hilo de miel."]],
+["tostada-jamon","Tostada de jamón y tomate","merienda",4,["salado","tostada","jamón","tomate","rápido"],[["Pan integral",30],["Jamón serrano",20],["Tomate",60]],["Tuesta el pan.","Añade el tomate rallado o en rodajas.","Coloca el jamón serrano por encima."]],
+["queso-fruta","Queso fresco batido con fresas","merienda",3,["dulce","fruta","ligero","rápido"],[["Queso fresco batido 0%",125],["Fresas",100],["Frutos secos variados",10]],["Pon el queso fresco batido en un bol.","Añade las fresas troceadas y los frutos secos.","Sirve frío."]]
 ].map(a=>({id:a[0],n:a[1],slot:a[2],min:a[3],tags:a[4],ings:a[5],st:a[6]}));
 const PRIOR={pollo:.4,huevo:.3,pasta:.3,arroz:.3,legumbre:.2,pescado:.3,avena:.3,yogur:.3,dulce:.3,aguacate:.2,boniato:.2,hamburguesa:.2,pizza:.2,tortilla:.2,tostada:.2};
 const FACES=["😣","😕","😐","🙂","😄"];
 
 // ===== Estado =====
 const $=s=>document.querySelector(s);
-let S=load(),cur=today(),tab="hoy",sheet=null,undo=null,toastT,pend="",chatBusy=false,pw=null,pseg="menu",rf="todo",fx=null,fxT,chkOn=false,celT;
+let S=load(),cur=today(),tab="hoy",sheet=null,undo=null,toastT,pend="",chatBusy=false,pw=null,pseg="menu",rf="todo",fx=null,fxT,chkOn=false,celT,festT,fxDx=0;
 const openAcc={semana:true};
 function DEFSCH(){return{1:{c:1},2:{c:1},3:{c:1,e:"Pádel 17:00"},4:{c:1},5:{},6:{},0:{}}}
-function load(){try{const s=JSON.parse(localStorage.getItem("lufit.v1"));if(s&&s.v===1){s.recipes=s.recipes||[];s.sched=s.sched||DEFSCH();s.theme=s.theme||"auto";s.shop=s.shop||{};s.shopX=s.shopX||[];s.likes=s.likes||{};s.chat=s.chat||[];s.seen=s.seen||"";s.bk=s.bk||0;return s}}catch(e){}return{v:1,name:"Lu",goal:{...G0},days:{},weights:[],custom:[],recent:[],id:1,recipes:[],sched:DEFSCH(),theme:"auto",shop:{},shopX:[],likes:{},chat:[],seen:"",bk:0}}
+function load(){try{const s=JSON.parse(localStorage.getItem("lufit.v1"));if(s&&s.v===1){s.recipes=s.recipes||[];s.sched=s.sched||DEFSCH();s.theme=s.theme||"auto";s.shop=s.shop||{};s.shopX=s.shopX||[];s.likes=s.likes||{};s.chat=s.chat||[];s.seen=s.seen||"";s.bk=s.bk||0;if(s.sound===undefined)s.sound=true;s.unl=s.unl||null;return s}}catch(e){}return{v:1,name:"Lu",goal:{...G0},days:{},weights:[],custom:[],recent:[],id:1,recipes:[],sched:DEFSCH(),theme:"auto",shop:{},shopX:[],likes:{},chat:[],seen:"",bk:0,sound:true,unl:null}}
 function save(){try{localStorage.setItem("lufit.v1",JSON.stringify(S))}catch(e){}}
 function iso(d){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function today(){return iso(new Date())}
@@ -403,11 +507,18 @@ function moodInsights(){
 // ===== Vistas =====
 const ICON={hoy:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',prog:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',coach:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',set:'<path d="M5 8h14M5 16h14"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/>'};
 const TABS=[["hoy","Hoy"],["plan","Plan"],["prog","Progreso"],["coach","Entrenador"],["set","Ajustes"]];
-function drawTabs(){$("#tb").innerHTML=TABS.map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${tab===k?"on":""}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}${k==="set"&&S.seen!==VERSION?'<i class="dot"></i>':""}</button>`).join("")}
+let tabsBuilt=false;
+function drawTabs(){
+  const nav=$("#tb");
+  if(!tabsBuilt){nav.innerHTML='<i class="pill"></i>'+TABS.map(([k,l])=>`<button data-a="tab" data-v="${k}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}<i class="dot"></i></button>`).join("");tabsBuilt=true}
+  const i=TABS.findIndex(t=>t[0]===tab);
+  nav.querySelector(".pill").style.transform="translateX("+i*100+"%)";
+  nav.querySelectorAll("button").forEach((b,j)=>{b.classList.toggle("on",j===i);const d=b.querySelector(".dot");if(d)d.style.display=(TABS[j][0]==="set"&&S.seen!==VERSION)?"block":"none"});
+}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function bar(v,max,col,id){return`<div class="bar"><i ${id?`id="${id}" `:""}style="width:${Math.min(100,max?v/max*100:0)}%;background:${col}"></i></div>`}
 function mac(l,v,max,col,u){return`<div class="mac"><div class="l"><span>${l}</span><b>${r0(v)}${u||" g"} <span style="font-weight:400">/ ${max}</span></b></div>${bar(v,max,col)}</div>`}
-function ring(p,done){const C=2*Math.PI*64,q=Math.min(p,1),a=done?"--gr":"--pk2",b=done?"--gr-d":"--li2";return`<svg viewBox="0 0 150 150"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(${a})"/><stop offset="1" style="stop-color:var(${b})"/></linearGradient></defs><circle cx="75" cy="75" r="64" fill="none" style="stroke:var(--track)" stroke-width="13"/><circle cx="75" cy="75" r="64" fill="none" stroke="url(#rg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C*q} ${C}" transform="rotate(-90 75 75)"/></svg>`}
+function ring(p,done){const C=2*Math.PI*64,q=Math.min(p,1),a=done?"--gr":"--pk2",b=done?"--gr-d":"--li2";return`<svg viewBox="0 0 150 150"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(${a})"/><stop offset="1" style="stop-color:var(${b})"/></linearGradient></defs><circle cx="75" cy="75" r="64" fill="none" style="stroke:var(--track)" stroke-width="13"/><circle cx="75" cy="75" r="64" fill="none" class="rfg" stroke="url(#rg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C*q} ${C}" transform="rotate(-90 75 75)"/></svg>`}
 function acc(id,title,body){return`<details class="acc" data-id="${id}" ${openAcc[id]?"open":""}><summary>${title}</summary><div class="body">${body}</div></details>`}
 function itemRow(key,e,i){
   const inner=`<b>${esc(e.n)}</b><span>${esc(e.q)} · P ${r0(e.p)} · C ${r0(e.c)} · G ${r0(e.f)} · Fib ${r1(e.fi)}</span>`;
@@ -419,18 +530,18 @@ function vHoy(){
   const g=S.goal,t=tot(cur),x=R(cur),left=g.k-t.k,c=coachMsg(),yest=R(shift(cur,-1)),ws=weekStats(cur),h=goalsHit(cur);
   const meals=MEALS.map(([key,name,em])=>{
     const es=x.meals[key]||[],sk=es.reduce((s,e)=>s+e.k,0),ye=(yest.meals[key]||[]).length;
-    return`<div class="card meal"><div class="hd"><span class="t">${em} ${name}</span><span class="k">${es.length?r0(sk)+" kcal":""}</span></div>${es.map((e,i)=>itemRow(key,e,i)).join("")}<div class="two"><button class="add" data-a="add" data-v="${key}">+ Añadir</button>${!es.length&&ye?`<button class="add alt" data-a="repeat" data-v="${key}">↺ Repetir ayer</button>`:""}</div></div>`}).join("");
+    return`<div class="card meal"><div class="hd"><span class="t">${em} ${name}</span><span class="k">${es.length?r0(sk)+" kcal":""}</span></div>${es.map((e,i)=>itemRow(key,e,i)).join("")}<div class="two"><button class="add" data-a="add" data-v="${key}">+ Añadir</button>${!es.length&&ye?`<button class="add alt" data-a="repeat" data-v="${key}">↺ Repetir ayer</button>`:""}${es.length?`<button class="add alt" data-a="savemeal" data-v="${key}">⭐ Guardar</button>`:""}</div></div>`}).join("");
   const wk=(x.work||[]).map((w,i)=>`<div class="it"><div class="n"><b>${esc(w.t)}</b><span>${w.m} min</span></div><button class="x" data-a="delw" data-i="${i}" aria-label="Quitar">✕</button></div>`).join("");
-  const st=x.steps||0;
+  const st=x.steps||0,smax=Math.max(Math.round(g.steps*1.6/500)*500,Math.ceil(st/500)*500),sp=Math.min(100,st/smax*100);
   const extra=[x.act?"🔥 "+x.act+" kcal activas":"",x.sleep?"😴 "+x.sleep+" h de sueño":""].filter(Boolean).join(" · ");
-  return`<div class="top"><button class="tt" data-a="cal" aria-label="Abrir calendario"><span class="h1">${dayLabel(cur)}<span class="caret">▾</span></span><span class="sub">${dateLabel(cur)}${h.k?'<span class="okb">✓ completo</span>':""}</span></button><div class="nav"><button data-a="day" data-v="-1" aria-label="Día anterior">‹</button><button data-a="day" data-v="1" aria-label="Día siguiente">›</button></div></div>
+  return`<div class="top"><button class="tt" data-a="cal" aria-label="Abrir calendario"><span class="h1">${dayLabel(cur)}<span class="caret">▾</span></span><span class="sub">${dateLabel(cur)}${dayAll(cur)?'<span class="okb">✓ día completo</span>':h.k?'<span class="okb soft">✓ calorías</span>':""}</span></button><div class="nav"><button data-a="day" data-v="-1" aria-label="Día anterior">‹</button><button data-a="day" data-v="1" aria-label="Día siguiente">›</button></div></div>
 ${S.seen!==VERSION?`<button class="card news" data-a="news">✨ Novedades de la versión ${VERSION}: toca para verlas</button>`:""}
 <div class="card coach"><div class="em">${c[0]}</div><div><b>${esc(c[1])}</b><p>${esc(c[2])}</p></div></div>
-<div class="card hero"><div class="ringw">${ring(t.k/g.k,h.k)}<div class="ringc"><b>${left>=0?r0(left):"+"+r0(-left)}</b><span>${left>=0?"kcal restantes":"kcal de más"}</span></div></div>
+<div class="card hero${dayAll(cur)?" complete":""}"><div class="ringw">${ring(t.k/g.k,h.k)}<div class="ringc"><b>${left>=0?r0(left):"+"+r0(-left)}</b><span>${left>=0?"kcal restantes":"kcal de más"}</span></div></div>
 <div class="macros">${mac("Proteína",t.p,g.p,"var(--gr)")}${mac("Hidratos",t.c,g.c,"var(--pk2)")}${mac("Grasas",t.f,g.f,"var(--li2)")}${mac("Fibra",t.fi,g.fi,"var(--mo)")}</div></div>
 ${ws.lg.length>=3?`<div class="sub" style="margin:8px 6px 0">Media de los últimos 7 días: ${r0(ws.av(a=>a.t.k)).toLocaleString("es-ES")} kcal · ${r0(ws.av(a=>a.t.p))} g de proteína</div>`:""}
 <div class="row2"><div class="card mini"><span class="sub">💧 Agua${h.w?" ✓":""}</span><div class="big">${+(x.water/1000).toFixed(2)}<small> / ${g.water/1000} L</small></div>${bar(x.water,g.water,"var(--li2)")}<div class="pm"><button data-a="water" data-v="-250" aria-label="Menos agua">−</button><button data-a="water" data-v="250" aria-label="Más agua">+</button></div></div>
-<div class="card mini"><span class="sub">👟 Pasos${h.s?" ✓":""}</span><div class="big bigi"><input id="steps" type="number" inputmode="numeric" value="${st}" style="width:${Math.max(3,String(st).length+1)}ch" aria-label="Pasos de hoy"><small>/ ${g.steps.toLocaleString("es-ES")}</small></div>${bar(st,g.steps,"var(--gr)","stbar")}<div class="pm"><button data-a="st" data-v="-500" aria-label="Menos pasos">−</button><button data-a="st" data-v="500" aria-label="Más pasos">+</button></div></div></div>
+<div class="card mini"><span class="sub">👟 Pasos${h.s?" ✓":""}</span><div class="big bigi"><input id="steps" type="number" inputmode="numeric" value="${st}" style="width:${Math.max(3,String(st).length+1)}ch" aria-label="Pasos de hoy"><small>/ ${g.steps.toLocaleString("es-ES")}</small></div><input id="stsl" class="sl" type="range" min="0" max="${smax}" step="250" value="${Math.min(st,smax)}" style="--p:${sp}%;--f:${h.s?"var(--gr-d)":"var(--gr)"}" aria-label="Ajustar pasos"><div class="pm"><button data-a="st" data-v="-500" aria-label="Menos pasos">−</button><button data-a="st" data-v="500" aria-label="Más pasos">+</button></div></div></div>
 ${extra?`<div class="sub" style="margin:8px 6px 0">${extra}</div>`:""}
 ${meals}
 <div class="card meal"><div class="hd"><span class="t">🏃 Entreno</span></div>${wk}<button class="add" data-a="addw">+ Apuntar entreno</button></div>
@@ -457,18 +568,30 @@ function pMenu(){
 ${acc("claves","Claves del plan",`<ul class="list"><li>Días de clase: lleva algo en la mochila para el tren.</li><li>Días de partido: algo con hidratos y proteína 2-3 h antes y cena completa después.</li><li>No hace falta ayuno intermitente: de 10:30 a 20:00 ya tienes unas 14 h de ayuno nocturno.</li><li>Fin de semana: estructura (proteína y verdura, postre pensado), no prohibiciones.</li><li>Constancia, no recorte: comer suficiente es lo que te deja entrenar bien.</li></ul>`)}`;
 }
 function recCard(r,w){
-  const m=rec(r),lk=S.likes[r.id]||0;
-  return`<div class="rc"><div><b>${esc(r.n)}</b><div class="ing">⏱ ${r.min} min · ${r0(m.k)} kcal · P ${r0(m.p)} g · ${slotName(r.slot).toLowerCase()}</div><div class="tg">${r.tags.slice(0,4).map(t=>`<span class="${(w[t]||0)>=.5?"hot":""}">${esc(t)}</span>`).join("")}</div></div><div class="ra"><button class="th ${lk===1?"on":""}" data-a="like" data-id="${r.id}" aria-label="Me gusta">👍</button><button class="th bad ${lk===-1?"on":""}" data-a="nolike" data-id="${r.id}" aria-label="No me gusta">👎</button><button class="ghost" data-a="rview" data-id="${r.id}">Ver</button><button class="add2" data-a="radd" data-id="${r.id}">Añadir</button></div></div>`;
+  const m=rec(r),lk=S.likes[r.id]||0,fresh=((S.unl&&S.unl.fresh)||[]).includes(r.id),oid="r_"+r.id,yt="https://www.youtube.com/results?search_query="+encodeURIComponent("receta "+r.n);
+  return`<div class="rc"><div><b>${esc(r.n)}</b>${fresh?'<span class="new">Nueva</span>':""}<div class="ing">⏱ ${r.min} min · ${r0(m.k)} kcal · P ${r0(m.p)} g · ${slotName(r.slot).toLowerCase()}</div><div class="tg">${r.tags.slice(0,4).map(t=>`<span class="${(w[t]||0)>=.5?"hot":""}">${esc(t)}</span>`).join("")}</div></div>
+<details class="rd" data-id="${oid}" ${openAcc[oid]?"open":""}><summary>Receta paso a paso</summary><div class="rdb"><div class="sub" style="margin-bottom:2px">Ingredientes (1 ración)</div><ul class="list">${r.ings.map(i=>`<li>${esc(i[0])} · ${i[1]} g</li>`).join("")}</ul><div class="sub" style="margin:8px 0 2px">Pasos</div><ol class="steps">${r.st.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><a class="ghost yt" href="${yt}" target="_blank" rel="noopener">▶ Ver vídeo de esta receta</a></div></details>
+<div class="ra"><button class="th ${lk===1?"on":""}" data-a="like" data-id="${r.id}" aria-label="Me gusta">👍</button><button class="th bad ${lk===-1?"on":""}" data-a="nolike" data-id="${r.id}" aria-label="No me gusta">👎</button><button class="add2" data-a="radd" data-id="${r.id}">Añadir</button></div></div>`;
+}
+// cada día se desbloquean 2 recetas nuevas, las que más encajan con tus gustos
+function unlockSync(){
+  const w=tagW(),t0=today(),score=r=>r.tags.reduce((s,t)=>s+(w[t]||0),0)+hash(r.id+"x")*.4;
+  if(!S.unl){S.unl={ids:RECETAS.slice().sort((a,b)=>score(b)-score(a)).slice(0,16).map(r=>r.id),d:t0,fresh:[]};save();return}
+  const days=Math.min(7,Math.max(0,Math.round((new Date(t0+"T12:00")-new Date(S.unl.d+"T12:00"))/864e5)));
+  if(!days)return;
+  const fresh=[];for(let i=0;i<days*2;i++){const lock=RECETAS.filter(r=>!S.unl.ids.includes(r.id)).sort((a,b)=>score(b)-score(a));if(!lock.length)break;S.unl.ids.push(lock[0].id);fresh.push(lock[0].id)}
+  S.unl.d=t0;S.unl.fresh=fresh;save();
 }
 function pRec(){
   const w=tagW(),jit=r=>hash(r.id+today())*.4,sc=r=>r.tags.reduce((s,t)=>s+(w[t]||0),0)+jit(r)+(["comida","cena"].includes(r.slot)&&rec(r).p>=28?.3:0);
-  const ok=RECETAS.filter(r=>S.likes[r.id]!==-1&&(rf==="todo"||r.slot===rf)).sort((a,b)=>sc(b)-sc(a)),no=RECETAS.filter(r=>S.likes[r.id]===-1);
+  const ids=(S.unl&&S.unl.ids)||[],fresh=(S.unl&&S.unl.fresh)||[],vis=RECETAS.filter(r=>ids.includes(r.id)),left=RECETAS.length-vis.length;
+  const ok=vis.filter(r=>S.likes[r.id]!==-1&&(rf==="todo"||(rf==="nuevas"?fresh.includes(r.id):r.slot===rf))).sort((a,b)=>sc(b)-sc(a)),no=vis.filter(r=>S.likes[r.id]===-1);
   const net={};for(const [id,v] of Object.entries(S.likes)){const r=RECETAS.find(x=>x.id===id);if(r)r.tags.forEach(t=>{net[t]=(net[t]||0)+v})}
   const like=Object.entries(net).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,4).map(a=>a[0]),dis=Object.entries(net).filter(([,v])=>v<0).sort((a,b)=>a[1]-b[1]).slice(0,3).map(a=>a[0]);
-  const chips=[["todo","Todo"],["desayuno","Desayuno"],["comida","Comida"],["cena","Cena"],["merienda","Merienda"]];
-  return`<div class="card" style="margin-top:10px"><b>🧠 Tus gustos</b><p class="sub" style="margin-top:4px">${like.length||dis.length?(like.length?"Te gustan: "+like.join(", ")+". ":"")+(dis.length?"Evito: "+dis.join(", ")+".":""):"Dale 👍 o 👎 a las recetas y las sugerencias se irán ajustando a ti."}</p></div>
+  const chips=[["todo","Todo"],["nuevas","✨ Nuevas"+(fresh.length?" ("+fresh.length+")":"")],["desayuno","Desayuno"],["comida","Comida"],["cena","Cena"],["merienda","Merienda"]];
+  return`<div class="card" style="margin-top:10px"><b>🧠 Tus gustos</b><p class="sub" style="margin-top:4px">${like.length||dis.length?(like.length?"Te gustan: "+like.join(", ")+". ":"")+(dis.length?"Evito: "+dis.join(", ")+".":""):"Dale 👍 o 👎 a las recetas y las sugerencias se irán ajustando a ti."}</p><p class="sub" style="margin-top:6px">Cada día aparecen 2 recetas nuevas según tus gustos.${left?" Quedan "+left+" por descubrir.":" Ya has descubierto todas por ahora."}</p></div>
 <div class="chips" style="margin-top:12px">${chips.map(([k,l])=>`<button class="chip ${rf===k?"on":""}" data-a="rf" data-v="${k}">${l}</button>`).join("")}</div>
-${ok.slice(0,14).map(r=>recCard(r,w)).join("")||'<div class="sub">No hay más recetas en esta categoría.</div>'}
+${ok.slice(0,40).map(r=>recCard(r,w)).join("")||'<div class="sub">No hay recetas en esta categoría por ahora.</div>'}
 ${no.length?acc("noqt","No me gustan ("+no.length+")",no.map(r=>`<div class="pl"><div class="h"><div><b>${esc(r.n)}</b></div><button class="add2" data-a="like" data-id="${r.id}">Recuperar</button></div></div>`).join("")):""}`;
 }
 function pMias(){
@@ -524,18 +647,19 @@ function claudePrompt(q){
 function vSet(){
   const g=S.goal,f=(k,l)=>`<div><label>${l}</label><input data-g="${k}" type="number" inputmode="decimal" value="${g[k]}"></div>`;
   const url=location.origin+location.pathname;
-  return`<h1>Ajustes</h1><div class="sub">Lu Fit · versión ${VERSION}</div>
+  return`<h1>Ajustes</h1><div class="sub">${APP} · versión ${VERSION}</div>
 ${acc("nov","✨ Novedades",CHANGES.map(([v,d,l])=>`<div style="margin:8px 0"><b>${v}</b> <span class="sub">· ${d}</span><ul class="list">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join(""))}
 ${acc("que","📖 Qué puedes hacer",`<ul class="list"><li>Apuntar comidas, agua, pasos, entrenos y ánimo en “Hoy”.</li><li>Tocar la fecha para abrir el calendario.</li><li>Escanear códigos de barras para añadir productos.</li><li>Seguir el menú, descubrir recetas y crear las tuyas en “Plan”.</li><li>Ver tu peso y tu revisión semanal en “Progreso”.</li><li>Recibir consejos y organizar tu semana en “Entrenador”.</li></ul>`)}
-${acc("apa","🎨 Apariencia",`<div class="chips">${[["auto","Automático"],["light","Claro"],["dark","Oscuro"]].map(([k,l])=>`<button class="chip ${S.theme===k?"on":""}" data-a="theme" data-v="${k}">${l}</button>`).join("")}</div>`)}
+${acc("apa","🎨 Apariencia y sonido",`<div class="chips">${[["auto","Automático"],["light","Claro"],["dark","Oscuro"]].map(([k,l])=>`<button class="chip ${S.theme===k?"on":""}" data-a="theme" data-v="${k}">${l}</button>`).join("")}</div><div class="chips">${[["on","🔔 Sonidos: sí"],["off","🔕 Sonidos: no"]].map(([k,l])=>`<button class="chip ${(S.sound?"on":"off")===k?"on":""}" data-a="snd" data-v="${k}">${l}</button>`).join("")}</div>`)}
 ${acc("obj","🎯 Nombre y objetivos",`<label style="margin-top:0">Tu nombre</label><input id="nm" value="${esc(S.name)}"><div class="grid2" style="margin-top:6px">${f("k","Calorías")}${f("p","Proteína (g)")}${f("c","Hidratos (g)")}${f("f","Grasas (g)")}${f("fi","Fibra (g)")}${f("water","Agua (ml)")}${f("steps","Pasos")}</div><div class="sub" style="margin-top:10px">Son cifras de partida y se ajustan cada semana según peso, energía y entreno.</div>`)}
 ${acc("sal","⌚ Reloj y Salud",`<p class="sub" style="margin-bottom:6px">La app no puede leer Salud directamente, pero un Atajo de iPhone sí puede mandarle los datos. En Atajos crea una automatización (por ejemplo, cada noche): “Obtener muestras de Salud” (pasos de hoy, suma) y “Abrir URL” con esta dirección:</p><textarea readonly style="min-height:70px;font-size:12px">${esc(url)}?pasos=[Pasos]&amp;activas=[Energía activa]&amp;sueno=[Horas de sueño]&amp;entreno=Pádel:60</textarea><p class="sub" style="margin-top:6px">Sustituye cada [Pasos] por la variable del Atajo. Puedes usar solo los que quieras: pasos, activas, sueno, peso y entreno (tipo:minutos).</p>`)}
 ${acc("bk","💾 Copia de seguridad",`<p class="sub" style="margin-bottom:10px">Tus datos viven solo en este móvil. Copia esto de vez en cuando por si cambias de teléfono.</p><div class="grid2"><button class="ghost" data-a="export">Copiar mis datos</button><button class="ghost" data-a="import">Restaurar</button></div><textarea id="bk" style="margin-top:10px;display:none" placeholder="Pega aquí la copia y pulsa Restaurar otra vez"></textarea>`)}
 <div class="sub" style="text-align:center;margin-top:18px">Los valores de los alimentos son aproximados.<br>Esta app no sustituye a un médico ni a un dietista.</div>`;
 }
 function view(){
-  drawTabs();const a=$("#app");a.innerHTML=tab==="hoy"?vHoy():tab==="plan"?vPlan():tab==="prog"?vProg():tab==="coach"?vCoach():vSet();
-  if(fx){a.className="";void a.offsetWidth;a.className="fx-"+fx;fx=null;clearTimeout(fxT);fxT=setTimeout(()=>{a.className=""},360)}
+  drawTabs();const a=$("#app");if(!fx)a.className="";
+  a.innerHTML=tab==="hoy"?vHoy():tab==="plan"?vPlan():tab==="prog"?vProg():tab==="coach"?vCoach():vSet();
+  if(fx){const dx=fx==="r"?30:fx==="l"?-30:fx==="t"?fxDx:0;[...a.children].forEach((c,i)=>c.style.setProperty("--i",Math.min(i,9)));a.style.setProperty("--dx",dx+"px");a.className="";void a.offsetWidth;a.className="fx-t fxr";clearTimeout(fxT);fxT=setTimeout(()=>{a.className=""},1300);fx=null}
   if(chkOn)chk();
 }
 
@@ -569,7 +693,7 @@ function shCompra(){
   const tt={};for(const d of Object.keys(PLAN))for(const m of [PLAN[d].comida,PLAN[d].cena])for(const [n,g] of m[1])tt[n]=(tt[n]||0)+g;
   const rows=Object.entries(tt).sort((a,b)=>a[0].localeCompare(b[0],"es")).map(([n,g])=>`<button data-a="shop" data-n="${esc(n)}"><div class="n"><b>${S.shop[n]?"☑":"☐"} ${esc(n)}</b></div><span>${Math.ceil(g/50)*50} g</span></button>`).join("");
   const ex=S.shopX.map((x,i)=>`<div class="rowx"><button class="n" data-a="shopx" data-i="${i}"><b>${x.d?"☑":"☐"} ${esc(x.n)}</b></button><button class="x" data-a="shopxdel" data-i="${i}" aria-label="Quitar">✕</button></div>`).join("");
-  return shHead("🛒 La compra")+`<div class="grid2" style="grid-template-columns:1fr auto"><input id="sx" placeholder="Añadir producto (ej. leche, 2 L)" autocomplete="off"><button class="ghost" data-a="shopadd">Añadir</button></div>${ex?`<div class="sub" style="margin:12px 0 2px">Lo que has añadido</div><div class="res">${ex}</div>`:""}<div class="sub" style="margin:12px 0 2px">Del menú (cantidades aproximadas; sin desayunos ni meriendas)</div><div class="res">${rows}</div><button class="ghost" style="width:100%;margin-top:10px" data-a="shopclear">Quitar todas las marcas</button>`;
+  return shHead("🛒 La compra")+`<button class="primary" style="margin:0 0 10px" data-a="shopscan">📷 Escanear un producto</button><div class="grid2" style="grid-template-columns:1fr auto"><input id="sx" placeholder="Añadir producto (ej. leche, 2 L)" autocomplete="off"><button class="ghost" data-a="shopadd">Añadir</button></div>${ex?`<div class="sub" style="margin:12px 0 2px">Lo que has añadido</div><div class="res">${ex}</div>`:""}<div class="sub" style="margin:12px 0 2px">Del menú (cantidades aproximadas; sin desayunos ni meriendas)</div><div class="res">${rows}</div><button class="ghost" style="width:100%;margin-top:10px" data-a="shopclear">Quitar todas las marcas</button>`;
 }
 function shRView(){
   const r=RECETAS.find(x=>x.id===sheet.rid),m=rec(r),lk=S.likes[r.id]||0;
@@ -578,9 +702,9 @@ function shRView(){
 function shScan(){
   const s=sheet,f=s.found;
   let body="";
-  if(f){body=`<div class="card" style="margin:0 0 10px"><b>${esc(f.n)}</b><div class="sub" style="margin-top:4px">Por 100 g: ${r0(f.k)} kcal · P ${r1(f.p)} · C ${r1(f.c)} · G ${r1(f.f)} · Fib ${r1(f.fi)}${f.ug?" · ración "+f.ug+" g":""}</div>${!f.k?'<div class="sub warn" style="margin-top:6px">Faltan datos de calorías. Revísalos antes de usarlo.</div>':""}</div><button class="primary" data-a="usefound">Guardar en mis productos y usar</button><button class="ghost" style="width:100%;margin-top:8px" data-a="rescan">Escanear otro</button>`}
-  else{body=`<video id="sv" class="sv" playsinline muted autoplay></video><div class="sub" id="smsg" style="margin:6px 0">${esc(s.msg||"")}</div>${s.err?`<div class="sub warn" style="margin-bottom:6px">${esc(s.err)}</div>${s.code?`<button class="ghost" style="width:100%;margin-bottom:6px" data-a="mkcode">Crear este producto a mano</button>`:""}`:""}<div class="grid2" style="grid-template-columns:1fr auto"><input id="bm" type="number" inputmode="numeric" placeholder="O escribe el código" autocomplete="off"><button class="ghost" data-a="bsearch">Buscar</button></div><button class="ghost" style="width:100%;margin-top:8px" data-a="bcphoto">📷 Hacer foto del código</button>`}
-  return shHead("📷 Escanear producto")+tabsHtml()+body;
+  if(f){body=`<div class="card" style="margin:0 0 10px"><b>${esc(f.n)}</b><div class="sub" style="margin-top:4px">Por 100 g: ${r0(f.k)} kcal · P ${r1(f.p)} · C ${r1(f.c)} · G ${r1(f.f)} · Fib ${r1(f.fi)}${f.ug?" · ración "+f.ug+" g":""}</div>${!f.k?'<div class="sub warn" style="margin-top:6px">Faltan datos de calorías. Revísalos antes de usarlo.</div>':""}</div>${s.shop?`<button class="primary" data-a="shopfound">Añadir a la compra</button><button class="ghost" style="width:100%;margin-top:8px" data-a="rescan">Escanear otro</button><button class="ghost" style="width:100%;margin-top:8px" data-a="compra">Volver a la lista</button>`:`<button class="primary" data-a="usefound">Guardar en mis productos y usar</button><button class="ghost" style="width:100%;margin-top:8px" data-a="rescan">Escanear otro</button>`}`}
+  else{body=`<video id="sv" class="sv" playsinline muted autoplay></video><div class="sub" id="smsg" style="margin:6px 0">${esc(s.msg||"")}</div>${s.err?`<div class="sub warn" style="margin-bottom:6px">${esc(s.err)}</div>${s.code?(s.shop?`<div class="grid2" style="grid-template-columns:1fr auto;margin-bottom:6px"><input id="sn" placeholder="Nombre del producto"><button class="ghost" data-a="shopname">Añadir</button></div>`:`<button class="ghost" style="width:100%;margin-bottom:6px" data-a="mkcode">Crear este producto a mano</button>`):""}`:""}<div class="grid2" style="grid-template-columns:1fr auto"><input id="bm" type="number" inputmode="numeric" placeholder="O escribe el código" autocomplete="off"><button class="ghost" data-a="bsearch">Buscar</button></div><button class="ghost" style="width:100%;margin-top:8px" data-a="bcphoto">📷 Hacer foto del código</button>${s.shop?`<button class="ghost" style="width:100%;margin-top:8px" data-a="compra">Volver a la compra</button>`:""}`}
+  return shHead(s.shop?"📷 Escanear para la compra":"📷 Escanear producto")+(s.shop?"":tabsHtml())+body;
 }
 function drawSheet(){
   const el=$("#sheet");
@@ -590,6 +714,7 @@ function drawSheet(){
   else if(md==="compra")h=shCompra();
   else if(md==="receta")h=shReceta();
   else if(md==="rview")h=shRView();
+  else if(md==="savemeal")h=shHead("⭐ Guardar como receta")+`<label>Nombre</label><input id="sm" value="${esc(sheet.name||("Mi "+nm.toLowerCase()))}"><div class="sub" style="margin-top:8px">Se guarda con lo que llevas en ${esc(nm.toLowerCase())}. La encontrarás en Plan → Mis recetas y en “Del plan”.</div><button class="primary" data-a="smsave">Guardar</button>`;
   else if(md==="scan")h=shScan();
   else if(md==="rpick")h=shHead("Añadir ingrediente")+`<input id="rq" placeholder="Busca un alimento…" autocomplete="off" value="${esc(sheet.rq||"")}"><div class="res" id="rres"></div><button class="ghost" style="width:100%;margin-top:10px" data-a="rcreate">No está: crear alimento</button><button class="ghost" style="width:100%;margin-top:8px" data-a="rback">Volver a la receta</button>`;
   else if(md==="slot")h=shHead("¿A qué comida?")+`<div class="res">${MEALS.map(([k,n,em])=>`<button data-a="slotadd" data-v="${k}"><div class="n"><b>${em} ${n}</b></div><span class="ok">+</span></button>`).join("")}</div>`;
@@ -657,18 +782,27 @@ async function decodePhoto(file){
 }
 
 // ===== Celebraciones y avisos suaves =====
+let AC=null;
+function au(){if(!S.sound)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();try{navigator.audioSession.type="ambient"}catch(e){}}if(AC.state==="suspended")AC.resume()}catch(e){return null}return AC}
+function tone(f,t0,d,type,v){const c=au();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+const SFX={soft:()=>{tone(880,0,.25,"sine",.07);tone(1175,.1,.3,"sine",.05)},win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.5,"triangle",.13));tone(1319,.38,.8,"sine",.1)},fest:()=>{[523,659,784,1047,1319,1568,2093].forEach((f,i)=>tone(f,i*.09,.55,"triangle",.14));[1047,1319,1568].forEach(f=>tone(f,.8,1.1,"sine",.09));[262,392].forEach(f=>tone(f,.8,1.2,"triangle",.06))}};
+function sfx(k){try{SFX[k]()}catch(e){}}
+function confetti(n){const cols=["#ec9db0","#7ccb95","#b39bdf","#8a6a56","#e0b06a"];for(let i=0;i<n;i++){const e=document.createElement("i");e.className="cf";e.style.cssText="left:"+Math.random()*100+"vw;background:"+cols[i%5]+";width:"+(6+Math.random()*7)+"px;height:"+(8+Math.random()*10)+"px;animation-duration:"+(1.8+Math.random()*1.6)+"s;animation-delay:"+Math.random()*.5+"s;border-radius:"+(Math.random()<.4?"50%":"2px");document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}}
 function banner(emoji,text,soft){
-  const c=$("#cel");c.innerHTML=`<span style="font-size:${soft?20:26}px">${emoji}</span><span>${esc(text)}</span>`;c.className=soft?"soft":"";void c.offsetWidth;c.className=(soft?"soft ":"")+"show";clearTimeout(celT);celT=setTimeout(()=>{c.className=""},soft?2500:3300);
-  if(!soft)for(let i=0;i<16;i++){const s=document.createElement("span");s.className="conf";s.textContent=["🎉","✨","💖","⭐","🌸"][i%5];s.style.left=(5+Math.random()*90)+"vw";s.style.animationDelay=(Math.random()*.5)+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),2400)}
+  const c=$("#cel");c.innerHTML=`<span class="em">${emoji}</span><span>${esc(text)}</span>`;c.className="";void c.offsetWidth;c.className=(soft?"soft ":"big ")+"show";clearTimeout(celT);celT=setTimeout(()=>{c.className=""},soft?2600:3400);
+  if(soft)sfx("soft");else{sfx("win");confetti(34)}
 }
+function fest(emoji,title,sub){const f=$("#fest");f.innerHTML=`<button class="fback" data-a="festclose" aria-label="Cerrar"></button><div class="fi"><div class="fe">${emoji}</div><div class="ft">${esc(title)}</div><div class="fs">${esc(sub)}</div></div>`;f.className="";void f.offsetWidth;f.className="on";sfx("fest");confetti(70);clearTimeout(festT);festT=setTimeout(()=>{f.className=""},3300)}
+function bump(sel){const e=document.querySelector(sel);if(e){e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")}}
+function slSync(v){const s=$("#stsl");if(!s)return;if(+s.max<v)s.max=Math.ceil(v/500)*500;s.value=v;s.style.setProperty("--p",Math.min(100,v/+s.max*100)+"%");s.style.setProperty("--f",v>=S.goal.steps?"var(--gr-d)":"var(--gr)")}
 function seedFlags(){const d=today();if(!S.days[d])return;const x=S.days[d],h=goalsHit(d),g=S.goal,t=tot(d);x.cel=x.cel||{};x.nud=x.nud||{};if(h.k)x.cel.k=1;if(h.w)x.cel.w=1;if(h.s)x.cel.s=1;if(h.k&&h.w&&h.s)x.cel.a=1;if((x.steps||0)>=g.steps*.8)x.nud.s=1;if(x.water>=g.water*.8)x.nud.w=1;if(t.k>=g.k*.8)x.nud.k=1}
 function chk(){
   if(cur!==today())return;const d=today(),x=R(d);if(!S.days[d])return;const g=S.goal,t=tot(d),h=goalsHit(d),f=x.cel||(x.cel={}),n=x.nud||(x.nud={});
   const a=h.k&&h.w&&h.s&&!f.a;let msg=null;
-  if(h.k&&!f.k){f.k=1;msg=["🎉","¡Calorías de hoy conseguidas! Día redondo."]}
+  if(h.k&&!f.k){f.k=1;msg=["🎉","¡Calorías de hoy conseguidas!"]}
   if(h.w&&!f.w){f.w=1;msg=["💧","¡Agua completada! Tu cuerpo te lo agradece."]}
   if(h.s&&!f.s){f.s=1;msg=["👟","¡Pasos cumplidos! Qué máquina."]}
-  if(a){f.a=1;msg=["⭐","¡Día completo! Calorías, agua y pasos. Estás on fire."]}
+  if(a){f.a=1;save();fest("⭐","¡Día completo!","Calorías, agua y pasos. Estás on fire, "+(S.name||""));return}
   if(msg){save();banner(msg[0],msg[1],false);return}
   let soft=null;
   if(!f.s&&!n.s&&(x.steps||0)>=g.steps*.8){n.s=1;soft=["👟","¡Ya casi! Te quedan "+(g.steps-(x.steps||0)).toLocaleString("es-ES")+" pasos."]}
@@ -686,13 +820,15 @@ async function iaCalc(){const s=sheet;if(s.busy)return;s.busy=true;s.err="";draw
 async function chatSend(txt){S.chat.push({r:"u",t:txt});S.chat=S.chat.slice(-20);save();chatBusy=true;view();try{const r=await ai({mode:"chat",messages:S.chat.slice(-10).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t})),context:aiCtx()});S.chat.push({r:"a",t:r.text||"…"})}catch(e){S.chat.push({r:"a",t:"No he podido conectar ahora mismo. Prueba en un rato."})}chatBusy=false;save();if(tab==="coach")view()}
 
 // ===== Eventos =====
-document.addEventListener("touchstart",()=>{},{passive:true}); // iOS solo muestra :active si hay un touchstart
+document.addEventListener("touchstart",()=>{au()},{passive:true}); // iOS solo muestra :active si hay un touchstart; además desbloquea el sonido
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button.chip,button.ghost,button.primary,button.add,button.add2,button.x,.pm button,.stp button,.nav button,.th,.seg button,.days button,.mood button,.yg button");if(!b||!b.closest("#app,#sheet"))return;b.classList.add("rp");const r=b.getBoundingClientRect(),p=document.createElement("span");p.className="ripple";p.style.left=(e.clientX-r.left)+"px";p.style.top=(e.clientY-r.top)+"px";b.appendChild(p);setTimeout(()=>p.remove(),600)}); // onda al tocar
+// iOS solo muestra :active si hay un touchstart
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.id)openAcc[d.dataset.id]=d.open},true);
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
   const key=v!==undefined?`[data-a="${a}"][data-v="${v}"]`:null;
   const H={
-    tab(){tab=v;if(v==="set"&&S.seen!==VERSION){S.seen=VERSION;save()}window.scrollTo(0,0);fx="f";view()},
+    tab(){const o=TABS.findIndex(t=>t[0]===tab),n=TABS.findIndex(t=>t[0]===v);fxDx=n>o?28:-28;tab=v;if(v==="set"&&S.seen!==VERSION){S.seen=VERSION;save()}window.scrollTo(0,0);fx="t";view()},
     news(){tab="set";S.seen=VERSION;openAcc.nov=true;save();window.scrollTo(0,0);fx="f";view()},
     day(){cur=shift(cur,+v);fx=+v>0?"r":"l";view()},
     cal(){sheet={mode:"cal",y:+cur.slice(0,4),m:+cur.slice(5,7)-1,view:"days"};drawSheet()},
@@ -705,8 +841,8 @@ document.addEventListener("click",e=>{
     pw(){pw=+v;view()},
     pseg(){pseg=v;fx="f";view()},
     rf(){rf=v;view()},
-    water(){const x=W(cur);x.water=Math.max(0,x.water+(+v));save();view()},
-    st(){const x=W(cur);x.steps=Math.max(0,(x.steps||0)+(+v));save();view()},
+    water(){const x=W(cur);x.water=Math.max(0,x.water+(+v));save();view();bump(".row2 .mini:nth-child(1) .big")},
+    st(){const x=W(cur);x.steps=Math.max(0,(x.steps||0)+(+v));save();view();bump(".row2 .mini:nth-child(2) .big")},
     mood(){const x=W(cur);x.mood=x.mood===+v?0:+v;save();view()},
     add(){openSheet(v)},
     repeat(){const ye=R(shift(cur,-1)).meals[v]||[];ye.forEach(e=>put(v,{...e,id:S.id++}));toast("Repetido de ayer");view()},
@@ -758,7 +894,14 @@ document.addEventListener("click",e=>{
     rview(){sheet={mode:"rview",rid:b.dataset.id,slot:"comida"};drawSheet()},
     radd(){const r=RECETAS.find(x=>x.id===b.dataset.id);put(r.slot,combo(r.n,r.ings));if(sheet)closeSheet();toast("Añadido a "+slotName(r.slot).toLowerCase()+": "+r.n);view()},
     // compra
-    compra(){sheet={mode:"compra",slot:"comida"};drawSheet()},
+    compra(){stopScan();sheet={mode:"compra",slot:"comida"};drawSheet()},
+    shopscan(){stopScan();sheet={mode:"scan",slot:"comida",shop:1,found:null,err:"",msg:""};drawSheet();startScan()},
+    shopfound(){const f=sheet.found;if(!S.custom.some(x=>x.bar===f.bar&&x.n===f.n))S.custom.unshift(f);if(!S.shopX.some(x=>x.n===f.n))S.shopX.push({n:f.n,d:0});save();toast("Añadido a la compra: "+f.n);sheet={mode:"compra",slot:"comida"};drawSheet()},
+    shopname(){const n=($("#sn").value||"").trim();if(!n)return;S.shopX.push({n,d:0});save();toast("Añadido a la compra: "+n);sheet={mode:"compra",slot:"comida"};drawSheet()},
+    festclose(){const f=$("#fest");f.className=""},
+    savemeal(){sheet={mode:"savemeal",slot:v,name:""};drawSheet()},
+    smsave(){const es=W(cur).meals[sheet.slot]||[],nm=($("#sm").value||"").trim()||"Mi comida";if(!es.length){closeSheet();return}const ings=es.map(e=>e.fn&&e.g?{n:e.n,g:e.g,k:e.k/e.g*100,p:e.p/e.g*100,c:e.c/e.g*100,f:e.f/e.g*100,fi:e.fi/e.g*100}:{n:e.n,g:100,k:e.k,p:e.p,c:e.c,f:e.f,fi:e.fi});S.recipes.unshift({id:S.id++,n:nm,serv:1,ings});save();closeSheet();toast("Guardada en Plan → Mis recetas")},
+    snd(){S.sound=v==="on";save();if(S.sound)sfx("soft");view()},
     shop(){S.shop[b.dataset.n]=!S.shop[b.dataset.n];save();drawSheet()},
     shopadd(){const i=$("#sx"),t=(i.value||"").trim();if(!t)return;S.shopX.push({n:t,d:0});save();drawSheet()},
     shopx(){const x=S.shopX[+b.dataset.i];x.d=x.d?0:1;save();drawSheet()},
@@ -789,14 +932,15 @@ document.addEventListener("input",e=>{
   else if(id==="rs"){sheet.rec.serv=parseFloat(t.value)||1;updRec()}
   else if(t.classList.contains("rg")){sheet.rec.ings[+t.dataset.i].g=parseFloat(t.value)||0;updRec()}
   // el teclado numérico del iPhone no tiene "Listo": se guarda mientras escribe (sin redibujar)
-  else if(id==="steps"){const v=parseInt(t.value)||0;W(cur).steps=v;save();t.style.width=Math.max(3,String(v).length+1)+"ch";const bb=$("#stbar");if(bb)bb.style.width=Math.min(100,v/S.goal.steps*100)+"%"}
+  else if(id==="steps"){const v=parseInt(t.value)||0;W(cur).steps=v;save();t.style.width=Math.max(3,String(v).length+1)+"ch";slSync(v)}
+  else if(id==="stsl"){const v=parseInt(t.value)||0;W(cur).steps=v;save();const n=$("#steps");n.value=v;n.style.width=Math.max(3,String(v).length+1)+"ch";slSync(v)}
   else if(id==="nm"){S.name=t.value.trim()||"Lu";save()}
   else if(t.dataset.g){const v=parseFloat(t.value);if(v>0){S.goal[t.dataset.g]=v;save()}}
   else if(t.dataset.sch!==undefined){const d=t.dataset.sch;S.sched[d]=S.sched[d]||{};S.sched[d].e=t.value.trim();save()}
 });
 document.addEventListener("change",async e=>{
   const t=e.target;
-  if(t.id==="steps")view();
+  if(t.id==="steps"||t.id==="stsl")view();
   else if(t.id==="ph"&&t.files&&t.files[0]&&sheet){try{sheet.img=await shrink(t.files[0],1024)}catch(x){sheet.err="No he podido leer la foto."}t.value="";drawSheet()}
   else if(t.id==="bc"&&t.files&&t.files[0]&&sheet){const f=t.files[0];t.value="";decodePhoto(f)}
 });
@@ -820,7 +964,8 @@ document.addEventListener("keydown",e=>{
 applyTheme();
 seedFlags();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-view();chkOn=true;
+unlockSync();view();chkOn=true;
+setTimeout(()=>{const sp=$("#splash");if(sp){sp.classList.add("out");setTimeout(()=>sp.remove(),700)}},2100);
 if(pend)toast(pend);
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
