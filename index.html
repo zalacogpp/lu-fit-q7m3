@@ -903,13 +903,14 @@ function drawPlaces(){
   }
   el.innerHTML=h;
 }
-async function overpass(q){
+async function overpass(q){ // búsqueda en tiempo real con OpenStreetMap (Nominatim), acotada a Puerto Real y alrededores
   const key=norm(q);if(pCache[key])return pCache[key];
   const clean=q.replace(/[^\p{L}\p{N} '&-]/gu,"").slice(0,40);if(clean.length<3)return[];
-  const body='[out:json][timeout:20];(nwr(around:12000,36.5285,-6.1925)["name"~"'+clean+'",i]["amenity"~"restaurant|fast_food|cafe|bar|pub|ice_cream"];nwr(around:12000,36.5285,-6.1925)["name"~"'+clean+'",i]["shop"~"supermarket|convenience|bakery|butcher|greengrocer|deli"];);out center tags 30;';
-  const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(body)});
-  const j=await r.json(),seen=new Set(),out=[];
-  for(const e of j.elements||[]){const t=e.tags||{};if(!t.name)continue;const st=[t["addr:street"],t["addr:housenumber"]].filter(Boolean).join(" "),k=t.shop?"super":t.amenity==="fast_food"?"fast":["cafe","bar","pub","ice_cream"].includes(t.amenity)?"cafe":"rest",id=t.name+"|"+st;if(seen.has(id))continue;seen.add(id);out.push({n:t.name,k,st})}
+  const c=new AbortController(),to=setTimeout(()=>c.abort(),9000);
+  const r=await fetch("https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q:clean,format:"jsonv2",viewbox:"-6.32,36.62,-6.07,36.44",bounded:1,limit:25,addressdetails:1,"accept-language":"es"}),{signal:c.signal});clearTimeout(to);
+  if(!r.ok)throw new Error("nominatim");
+  const j=await r.json(),seen=new Set(),out=[],OK=/^(restaurant|fast_food|cafe|bar|pub|ice_cream|food_court|biergarten|supermarket|convenience|bakery|butcher|greengrocer|deli|pastry|seafood|confectionery)$/;
+  for(const e of j){if(!(e.category==="amenity"||e.category==="shop")||!OK.test(e.type)||!e.name)continue;const a=e.address||{},st=[a.road,a.house_number].filter(Boolean).join(" "),k=["supermarket","convenience","bakery","butcher","greengrocer","deli","pastry","seafood","confectionery"].includes(e.type)?"super":e.type==="fast_food"?"fast":["cafe","bar","pub","ice_cream"].includes(e.type)?"cafe":"rest",id=e.name+"|"+st;if(seen.has(id))continue;seen.add(id);out.push({n:e.name,k,st})}
   pCache[key]=out;return out;
 }
 async function remoteSearch(q){
