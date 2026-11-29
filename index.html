@@ -295,10 +295,51 @@ a.yt{display:block;text-decoration:none;color:inherit;margin-top:10px;text-align
 .cf{position:fixed;top:-20px;z-index:70;pointer-events:none;animation:cfall linear forwards}
 @keyframes cfall{to{transform:translateY(108vh) rotate(720deg);opacity:.9}}
 @media (prefers-reduced-motion:reduce){.cf{display:none}#app.fx-t>*{animation:none}}
+
+/* v1.2 b: logo, transiciones laterales, recetas con foto */
+html,body{overflow-x:hidden}
+.sp-logo{width:150px;height:150px}
+.sp-glow{opacity:.14;transform-box:fill-box;transform-origin:center;animation:spglow 2.6s ease-in-out infinite}
+@keyframes spglow{50%{transform:scale(1.07);opacity:.22}}
+.sp-ring{stroke-dasharray:327;stroke-dashoffset:327;animation:spring2 1.25s .15s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes spring2{to{stroke-dashoffset:72}}
+.sp-dot{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:sppop2 .5s 1.2s cubic-bezier(.3,1.9,.5,1) forwards}
+@keyframes sppop2{to{transform:scale(1);opacity:1}}
+.sp-heart{transform-box:fill-box;transform-origin:50% 60%;transform:scale(0);animation:sppop .55s .85s cubic-bezier(.3,1.9,.5,1) forwards}
+.sp-leaf{transform-box:fill-box;transform-origin:0% 100%;transform:scale(0) rotate(-35deg);opacity:0;animation:spleaf .7s 1.3s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes spleaf{to{transform:none;opacity:1}}
+.sp-vein{opacity:0;animation:spup .4s 1.7s forwards}
+.sp-name{opacity:1;transform:none;animation:none;display:flex;justify-content:center;margin-top:8px;font-size:48px;font-weight:800;letter-spacing:-.03em;color:var(--mo)}
+.sp-name span{display:inline-block;opacity:0;transform:translateY(20px) scale(.8);animation:spl .55s cubic-bezier(.2,1.4,.4,1) forwards}
+.sp-name .d{color:var(--pk2)}.sp-name .i{color:var(--li2)}
+@keyframes spl{to{opacity:1;transform:none}}
+.appo{position:fixed;left:0;right:0;z-index:5;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px 0;pointer-events:none}
+.appo.slide-out{animation:slout .4s cubic-bezier(.4,0,.8,.6) forwards}
+@keyframes slout{to{transform:translateX(var(--dx));opacity:0}}
+#app.slide-in{animation:slin .55s cubic-bezier(.2,.9,.25,1)}
+@keyframes slin{from{transform:translateX(var(--dx));opacity:0}to{transform:none;opacity:1}}
+#app.slide-in>*{animation:rise2 .5s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes rise2{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sweep{position:fixed;top:42%;left:0;width:130px;height:130px;margin-top:-65px;z-index:7;pointer-events:none;opacity:0}
+.sweep.to-l{animation:swl .85s cubic-bezier(.45,0,.25,1)}
+.sweep.to-r{animation:swr .85s cubic-bezier(.45,0,.25,1)}
+@keyframes swl{0%{transform:translateX(100vw) rotate(0);opacity:0}15%{opacity:.55}85%{opacity:.55}100%{transform:translateX(-150px) rotate(-540deg);opacity:0}}
+@keyframes swr{0%{transform:translateX(-150px) rotate(0);opacity:0}15%{opacity:.55}85%{opacity:.55}100%{transform:translateX(100vw) rotate(540deg);opacity:0}}
+details.rd2>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+details.rd2>summary::-webkit-details-marker{display:none}
+details.rd2>summary:active{opacity:.8}
+.rsum{flex:1;min-width:0}
+.chev{font-size:18px;color:var(--mo);transition:transform .3s cubic-bezier(.3,1.5,.5,1);margin-top:2px}
+details.rd2[open] .chev{transform:rotate(180deg)}
+.rdb{padding-top:10px}
+figure.dish{margin:0 0 10px}
+.dish img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block;background:var(--be3)}
+.dish figcaption{font-size:10.5px;color:var(--mute);margin-top:4px}
+@media (prefers-reduced-motion:reduce){.sweep,.appo{display:none}#app.slide-in,#app.slide-in>*{animation:none}}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sp-in"><svg class="sp-logo" viewBox="0 0 120 120"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec9db0"/><stop offset="1" stop-color="#b39bdf"/></linearGradient></defs><circle class="sp-ring" cx="60" cy="60" r="46" fill="none" stroke="url(#spg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 60 60)"/><path class="sp-heart" d="M60 84 C30 63 35 36 52 39 C57 40 60 44 60 48 C60 44 63 40 68 39 C85 36 90 63 60 84Z" fill="#8a6a56"/></svg><div class="sp-name">Lu<b>Di</b></div><div class="sp-sub">tu dieta, a tu ritmo</div></div></div>
+<div id="splash"><div class="sp-in"><svg class="sp-logo" viewBox="0 0 140 140"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec9db0"/><stop offset="1" stop-color="#b39bdf"/></linearGradient></defs><circle class="sp-glow" cx="70" cy="70" r="56" fill="url(#spg)"/><circle class="sp-ring" cx="70" cy="70" r="52" fill="none" stroke="url(#spg)" stroke-width="11" stroke-linecap="round" transform="rotate(-90 70 70)"/><circle class="sp-dot" cx="18.9" cy="60.3" r="8" fill="#7ccb95" stroke="#fffaf3" stroke-width="3"/><g transform="translate(70 77) translate(-60 -60)"><path class="sp-heart" d="M60 84 C30 63 35 36 52 39 C57 40 60 44 60 48 C60 44 63 40 68 39 C85 36 90 63 60 84Z" fill="#8a6a56"/><path class="sp-leaf" d="M60 48 C59 35 70 24 86 26 C86 42 75 51 60 48Z" fill="#7ccb95"/><path class="sp-vein" d="M62 46 C69 39 76 33 82 29" stroke="#fffaf3" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".75"/></g></svg><div class="sp-name"><span style="animation-delay:1.0s">L</span><span style="animation-delay:1.08s">u</span><span class="d" style="animation-delay:1.16s">D</span><span class="i" style="animation-delay:1.24s">i</span></div><div class="sp-sub">tu dieta, a tu ritmo</div></div></div>
 <div id="app"></div>
 <div class="tb"><nav id="tb"></nav></div>
 <div id="sheet" class="sheet"></div>
@@ -353,12 +394,12 @@ const POSTRES=[["Yogur con cacao",[["Yogur natural",125],["Cacao en polvo",5]]],
 const WORK=["Pádel","Partido","Gimnasio","Cardio","Paseo largo","Otro"];
 
 // ===== Versión y novedades =====
-const VERSION="1.3";
+const VERSION="1.2";
 const APP="LuDi";
 const CHANGES=[
-["1.3","29 nov",["Pantalla de inicio con logo","Interfaz más fluida y animada","Escáner de códigos de barras, también para la compra","Recetas paso a paso con vídeo; cada día salen recetas nuevas según tus gustos","Felicitaciones con sonido al cumplir tus metas","Días completados en verde en el calendario"]],
-["1.2","29 nov",["Modo oscuro","Calendario, recetas propias y lista de la compra"]],
-["1.0","29 nov",["Primera versión"]]];
+["1.2","29 nov",["Pantalla de inicio con logo","Transiciones laterales y sonidos acogedores","Escáner de códigos de barras, también para la compra","Recetas que se abren con sus pasos y la foto del plato","Cada día, recetas nuevas según tus gustos","Felicitaciones al cumplir tus metas y días completados en verde"]],
+["1.1","29 nov",["Nueva paleta de colores y modo oscuro","Calendario, recetas propias y lista de la compra","Comer fuera, repetir ayer y ánimo del día"]],
+["1.0","29 nov",["Primera versión: diario, plan, progreso y entrenador"]]];
 const AI_URL=""; // ponytail: pega aquí la URL de tu Worker de Cloudflare (ver ia/LEEME.md). Vacío = la app funciona sin IA.
 const ASKS=[["Como fuera","Hoy como fuera de casa. ¿Cómo cuadro el resto del día y qué puedo pedir?"],["Qué ceno","¿Qué ceno hoy para llegar a mi objetivo, con lo que llevo?"],["Cómo voy","¿Cómo voy esta semana y qué ajustarías?"],["Antojo dulce","Tengo antojo de dulce. ¿Qué hago sin pasarme ni sentirme mal?"],["Con Gon","Voy a comer con Gon y no sé qué pedir. Dame opciones en casa y en la calle."]];
 const CLAUDE_INSTR="Actúa como mi entrenador personal y nutricionista de seguimiento. Háblame en español de España, cercano, claro y sin culpa. Respuestas breves y prácticas (máximo 150 palabras), con alternativas concretas y cantidades aproximadas (en casa, en la calle o en un restaurante). Lo que cuenta es la media de la semana, no un día aislado. Reglas: nunca me recomiendes menos de 1.500 kcal, ayunos, saltarme comidas ni compensar o castigar después de comer; no moralices la comida; si notas señales de conducta alimentaria preocupante, sugiéreme hablarlo con un profesional. No eres médico.";
@@ -416,6 +457,7 @@ const RECETAS=[
 ["tostada-jamon","Tostada de jamón y tomate","merienda",4,["salado","tostada","jamón","tomate","rápido"],[["Pan integral",30],["Jamón serrano",20],["Tomate",60]],["Tuesta el pan.","Añade el tomate rallado o en rodajas.","Coloca el jamón serrano por encima."]],
 ["queso-fruta","Queso fresco batido con fresas","merienda",3,["dulce","fruta","ligero","rápido"],[["Queso fresco batido 0%",125],["Fresas",100],["Frutos secos variados",10]],["Pon el queso fresco batido en un bol.","Añade las fresas troceadas y los frutos secos.","Sirve frío."]]
 ].map(a=>({id:a[0],n:a[1],slot:a[2],min:a[3],tags:a[4],ings:a[5],st:a[6]}));
+const FOTOS={"arroz-gambas":["2020 kamilo","CC BY-SA 4.0"],"boniato-pollo":["(Oinkers42)","CC BY 4.0"],"bowl-yogur":["USDAgov","Public domain"],"crema-pollo":["Bigvai Muhoti","CC BY-SA 4.0"],"ensalada-pollo":["sakura","CC BY 2.0"],"garbanzos-atun":["Vegan Feast Catering","CC BY 2.0"],"garbanzos-espinacas":["Kari Sullivan from Austin, TX","CC BY 2.0"],"hamb-ensalada":["Len Rizzi (photographer)","Public domain"],"hamb-pavo":["Len Rizzi (photographer)","Public domain"],"helado-yogur":["thebittenword.com","CC BY 2.0"],"huevos-aguacate":["Luca Nebuloni from Milan, Italy","CC BY 2.0"],"hummus-zan":["Paul Goyette","CC BY-SA 2.0"],"lentejas-estofadas":["Jonathan Pincas from Leon, Spain","CC BY 2.0"],"lentejas-huevo":["Jonathan Pincas from Leon, Spain","CC BY 2.0"],"merluza-patatas":["Gerda Arendt","CC0"],"overnight":["Kolforn (Kolforn) I'd appreciate if you could mail me (Kolfo","CC BY-SA 4.0"],"paella-verduras":["2020 kamilo","CC BY-SA 4.0"],"pasta-bolonesa":["JIP","CC BY-SA 4.0"],"pasta-pollo":["Ferrous Büller","CC BY-SA 2.0"],"pescado-ensalada":["Gerda Arendt","CC0"],"pizza-atun":["Rusty Clark ~ 100K Photos from merritt usland FLA","CC BY 2.0"],"pizza-verduras":["Valerio Capello at English Wikipedia","CC BY-SA 3.0"],"pollo-limon":["Alpha from Melbourne, Australia","CC BY-SA 2.0"],"porridge":["Shisma","CC BY 4.0"],"queso-fruta":["SKopp","CC BY-SA 4.0"],"quinoa-bowl":["TorbeyCharbel","CC BY 4.0"],"revuelto-espinacas":["Katrin Gilger","CC BY-SA 2.0"],"revuelto-gambas":["Ser Amantio di Nicolao","CC0"],"revuelto-jamon":["Samizambak","CC BY-SA 4.0"],"salmon-ensalada":["stu_spivack","CC BY-SA 2.0"],"salmon-esparragos":["Petar Milošević","CC BY-SA 4.0"],"salmon-quinoa":["Ella Olsson from Stockholm, Sweden","CC BY 2.0"],"sopa-huevo":["Gannu03","CC BY-SA 4.0"],"tofu-arroz":["Andy Li","CC0"],"tofu-verduras":["Ralff Nestor Nacor","CC BY-SA 4.0"],"tortilla-calabacin":["cyclonebill","CC BY-SA 2.0"],"tortilla-espinacas":["David Pursehouse from Kawasaki, Japan","CC BY 2.0"],"tostada-crema":["Daderot","CC0"],"tostada-jamon":["Jan Mark Holzer","CC BY 2.0"],"tostada-pavo":["stu_spivack","CC BY-SA 2.0"],"tostada-queso":["jeffreyw","CC BY 2.0"],"yogur-cacao":["Sharon Chen from Austin, United States","CC BY 2.0"],"yogur-chia":["ParentingPatch","CC BY-SA 3.0"],"yogur-frutos":["PalidaPongmekin","CC BY-SA 4.0"]};
 const PRIOR={pollo:.4,huevo:.3,pasta:.3,arroz:.3,legumbre:.2,pescado:.3,avena:.3,yogur:.3,dulce:.3,aguacate:.2,boniato:.2,hamburguesa:.2,pizza:.2,tortilla:.2,tostada:.2};
 const FACES=["😣","😕","😐","🙂","😄"];
 
@@ -424,7 +466,7 @@ const $=s=>document.querySelector(s);
 let S=load(),cur=today(),tab="hoy",sheet=null,undo=null,toastT,pend="",chatBusy=false,pw=null,pseg="menu",rf="todo",fx=null,fxT,chkOn=false,celT,festT,fxDx=0;
 const openAcc={semana:true};
 function DEFSCH(){return{1:{c:1},2:{c:1},3:{c:1,e:"Pádel 17:00"},4:{c:1},5:{},6:{},0:{}}}
-function load(){try{const s=JSON.parse(localStorage.getItem("lufit.v1"));if(s&&s.v===1){s.recipes=s.recipes||[];s.sched=s.sched||DEFSCH();s.theme=s.theme||"auto";s.shop=s.shop||{};s.shopX=s.shopX||[];s.likes=s.likes||{};s.chat=s.chat||[];s.seen=s.seen||"";s.bk=s.bk||0;if(s.sound===undefined)s.sound=true;s.unl=s.unl||null;return s}}catch(e){}return{v:1,name:"Lu",goal:{...G0},days:{},weights:[],custom:[],recent:[],id:1,recipes:[],sched:DEFSCH(),theme:"auto",shop:{},shopX:[],likes:{},chat:[],seen:"",bk:0,sound:true,unl:null}}
+function load(){try{const s=JSON.parse(localStorage.getItem("lufit.v1"));if(s&&s.v===1){s.recipes=s.recipes||[];s.sched=s.sched||DEFSCH();s.theme=s.theme||"auto";s.shop=s.shop||{};s.shopX=s.shopX||[];s.likes=s.likes||{};s.chat=s.chat||[];s.seen=s.seen||"";s.bk=s.bk||0;if(s.sound===undefined)s.sound=true;if(s.silent===undefined)s.silent=true;s.unl=s.unl||null;return s}}catch(e){}return{v:1,name:"Lu",goal:{...G0},days:{},weights:[],custom:[],recent:[],id:1,recipes:[],sched:DEFSCH(),theme:"auto",shop:{},shopX:[],likes:{},chat:[],seen:"",bk:0,sound:true,silent:true,unl:null}}
 function save(){try{localStorage.setItem("lufit.v1",JSON.stringify(S))}catch(e){}}
 function iso(d){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function today(){return iso(new Date())}
@@ -568,9 +610,9 @@ function pMenu(){
 ${acc("claves","Claves del plan",`<ul class="list"><li>Días de clase: lleva algo en la mochila para el tren.</li><li>Días de partido: algo con hidratos y proteína 2-3 h antes y cena completa después.</li><li>No hace falta ayuno intermitente: de 10:30 a 20:00 ya tienes unas 14 h de ayuno nocturno.</li><li>Fin de semana: estructura (proteína y verdura, postre pensado), no prohibiciones.</li><li>Constancia, no recorte: comer suficiente es lo que te deja entrenar bien.</li></ul>`)}`;
 }
 function recCard(r,w){
-  const m=rec(r),lk=S.likes[r.id]||0,fresh=((S.unl&&S.unl.fresh)||[]).includes(r.id),oid="r_"+r.id,yt="https://www.youtube.com/results?search_query="+encodeURIComponent("receta "+r.n);
-  return`<div class="rc"><div><b>${esc(r.n)}</b>${fresh?'<span class="new">Nueva</span>':""}<div class="ing">⏱ ${r.min} min · ${r0(m.k)} kcal · P ${r0(m.p)} g · ${slotName(r.slot).toLowerCase()}</div><div class="tg">${r.tags.slice(0,4).map(t=>`<span class="${(w[t]||0)>=.5?"hot":""}">${esc(t)}</span>`).join("")}</div></div>
-<details class="rd" data-id="${oid}" ${openAcc[oid]?"open":""}><summary>Receta paso a paso</summary><div class="rdb"><div class="sub" style="margin-bottom:2px">Ingredientes (1 ración)</div><ul class="list">${r.ings.map(i=>`<li>${esc(i[0])} · ${i[1]} g</li>`).join("")}</ul><div class="sub" style="margin:8px 0 2px">Pasos</div><ol class="steps">${r.st.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><a class="ghost yt" href="${yt}" target="_blank" rel="noopener">▶ Ver vídeo de esta receta</a></div></details>
+  const m=rec(r),lk=S.likes[r.id]||0,fresh=((S.unl&&S.unl.fresh)||[]).includes(r.id),oid="r_"+r.id,yt="https://www.youtube.com/results?search_query="+encodeURIComponent("receta "+r.n),ph=FOTOS[r.id];
+  return`<div class="rc"><details class="rd2" data-id="${oid}" ${openAcc[oid]?"open":""}><summary><div class="rsum"><b>${esc(r.n)}</b>${fresh?'<span class="new">Nueva</span>':""}<div class="ing">⏱ ${r.min} min · ${r0(m.k)} kcal · P ${r0(m.p)} g · ${slotName(r.slot).toLowerCase()}</div><div class="tg">${r.tags.slice(0,4).map(t=>`<span class="${(w[t]||0)>=.5?"hot":""}">${esc(t)}</span>`).join("")}</div></div><span class="chev">▾</span></summary>
+<div class="rdb">${ph?`<figure class="dish"><img src="img/${r.id}.jpg" alt="${esc(r.n)}" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Foto: ${esc(ph[0])} · ${esc(ph[1])} · Wikimedia Commons</figcaption></figure>`:""}<div class="sub" style="margin-bottom:2px">Ingredientes (1 ración)</div><ul class="list">${r.ings.map(i=>`<li>${esc(i[0])} · ${i[1]} g</li>`).join("")}</ul><div class="sub" style="margin:8px 0 2px">Pasos</div><ol class="steps">${r.st.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><a class="ghost yt" href="${yt}" target="_blank" rel="noopener">▶ Ver vídeo de esta receta</a></div></details>
 <div class="ra"><button class="th ${lk===1?"on":""}" data-a="like" data-id="${r.id}" aria-label="Me gusta">👍</button><button class="th bad ${lk===-1?"on":""}" data-a="nolike" data-id="${r.id}" aria-label="No me gusta">👎</button><button class="add2" data-a="radd" data-id="${r.id}">Añadir</button></div></div>`;
 }
 // cada día se desbloquean 2 recetas nuevas, las que más encajan con tus gustos
@@ -650,16 +692,26 @@ function vSet(){
   return`<h1>Ajustes</h1><div class="sub">${APP} · versión ${VERSION}</div>
 ${acc("nov","✨ Novedades",CHANGES.map(([v,d,l])=>`<div style="margin:8px 0"><b>${v}</b> <span class="sub">· ${d}</span><ul class="list">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join(""))}
 ${acc("que","📖 Qué puedes hacer",`<ul class="list"><li>Apuntar comidas, agua, pasos, entrenos y ánimo en “Hoy”.</li><li>Tocar la fecha para abrir el calendario.</li><li>Escanear códigos de barras para añadir productos.</li><li>Seguir el menú, descubrir recetas y crear las tuyas en “Plan”.</li><li>Ver tu peso y tu revisión semanal en “Progreso”.</li><li>Recibir consejos y organizar tu semana en “Entrenador”.</li></ul>`)}
-${acc("apa","🎨 Apariencia y sonido",`<div class="chips">${[["auto","Automático"],["light","Claro"],["dark","Oscuro"]].map(([k,l])=>`<button class="chip ${S.theme===k?"on":""}" data-a="theme" data-v="${k}">${l}</button>`).join("")}</div><div class="chips">${[["on","🔔 Sonidos: sí"],["off","🔕 Sonidos: no"]].map(([k,l])=>`<button class="chip ${(S.sound?"on":"off")===k?"on":""}" data-a="snd" data-v="${k}">${l}</button>`).join("")}</div>`)}
+${acc("apa","🎨 Apariencia y sonido",`<div class="chips">${[["auto","Automático"],["light","Claro"],["dark","Oscuro"]].map(([k,l])=>`<button class="chip ${S.theme===k?"on":""}" data-a="theme" data-v="${k}">${l}</button>`).join("")}</div><div class="chips">${[["on","🔔 Sonidos: sí"],["off","🔕 Sonidos: no"]].map(([k,l])=>`<button class="chip ${(S.sound?"on":"off")===k?"on":""}" data-a="snd" data-v="${k}">${l}</button>`).join("")}</div><div class="chips">${[["on","🔊 Sonar aunque esté en silencio"],["off","🔇 Respetar el modo silencio"]].map(([k,l])=>`<button class="chip ${(S.silent?"on":"off")===k?"on":""}" data-a="silent" data-v="${k}">${l}</button>`).join("")}</div>`)}
 ${acc("obj","🎯 Nombre y objetivos",`<label style="margin-top:0">Tu nombre</label><input id="nm" value="${esc(S.name)}"><div class="grid2" style="margin-top:6px">${f("k","Calorías")}${f("p","Proteína (g)")}${f("c","Hidratos (g)")}${f("f","Grasas (g)")}${f("fi","Fibra (g)")}${f("water","Agua (ml)")}${f("steps","Pasos")}</div><div class="sub" style="margin-top:10px">Son cifras de partida y se ajustan cada semana según peso, energía y entreno.</div>`)}
 ${acc("sal","⌚ Reloj y Salud",`<p class="sub" style="margin-bottom:6px">La app no puede leer Salud directamente, pero un Atajo de iPhone sí puede mandarle los datos. En Atajos crea una automatización (por ejemplo, cada noche): “Obtener muestras de Salud” (pasos de hoy, suma) y “Abrir URL” con esta dirección:</p><textarea readonly style="min-height:70px;font-size:12px">${esc(url)}?pasos=[Pasos]&amp;activas=[Energía activa]&amp;sueno=[Horas de sueño]&amp;entreno=Pádel:60</textarea><p class="sub" style="margin-top:6px">Sustituye cada [Pasos] por la variable del Atajo. Puedes usar solo los que quieras: pasos, activas, sueno, peso y entreno (tipo:minutos).</p>`)}
 ${acc("bk","💾 Copia de seguridad",`<p class="sub" style="margin-bottom:10px">Tus datos viven solo en este móvil. Copia esto de vez en cuando por si cambias de teléfono.</p><div class="grid2"><button class="ghost" data-a="export">Copiar mis datos</button><button class="ghost" data-a="import">Restaurar</button></div><textarea id="bk" style="margin-top:10px;display:none" placeholder="Pega aquí la copia y pulsa Restaurar otra vez"></textarea>`)}
 <div class="sub" style="text-align:center;margin-top:18px">Los valores de los alimentos son aproximados.<br>Esta app no sustituye a un médico ni a un dietista.</div>`;
 }
+function sweep(dx){const e=document.createElement("div");e.className="sweep "+(dx>0?"to-l":"to-r");e.innerHTML='<svg viewBox="0 0 120 120"><defs><linearGradient id="swg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec9db0"/><stop offset="1" stop-color="#b39bdf"/></linearGradient></defs><circle cx="60" cy="60" r="46" fill="none" stroke="url(#swg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="58" transform="rotate(-90 60 60)"/></svg>';document.body.appendChild(e);setTimeout(()=>e.remove(),950)}
 function view(){
-  drawTabs();const a=$("#app");if(!fx)a.className="";
+  drawTabs();const a=$("#app"),go=fx,sy=window.scrollY;let old=null;
+  const dx=go==="r"?1:go==="l"?-1:go==="t"?Math.sign(fxDx):0;
+  if(go&&dx){old=document.createElement("div");old.className="appo";old.innerHTML=a.innerHTML;old.style.top=(-sy)+"px";document.body.appendChild(old)}
+  if(!go)a.className="";
   a.innerHTML=tab==="hoy"?vHoy():tab==="plan"?vPlan():tab==="prog"?vProg():tab==="coach"?vCoach():vSet();
-  if(fx){const dx=fx==="r"?30:fx==="l"?-30:fx==="t"?fxDx:0;[...a.children].forEach((c,i)=>c.style.setProperty("--i",Math.min(i,9)));a.style.setProperty("--dx",dx+"px");a.className="";void a.offsetWidth;a.className="fx-t fxr";clearTimeout(fxT);fxT=setTimeout(()=>{a.className=""},1300);fx=null}
+  if(go){
+    [...a.children].forEach((c,i)=>c.style.setProperty("--i",Math.min(i,9)));
+    a.style.setProperty("--dx",(dx*90)+"px");a.className="";void a.offsetWidth;a.className=(dx?"slide-in":"fx-t")+" fxr";
+    if(old){old.style.setProperty("--dx",(-dx*90)+"px");void old.offsetWidth;old.classList.add("slide-out");setTimeout(()=>old.remove(),520);sweep(dx)}
+    if(go==="t"||go==="f")window.scrollTo(0,0);
+    clearTimeout(fxT);fxT=setTimeout(()=>{a.className=""},1300);fx=null;
+  }
   if(chkOn)chk();
 }
 
@@ -782,11 +834,50 @@ async function decodePhoto(file){
 }
 
 // ===== Celebraciones y avisos suaves =====
-let AC=null;
-function au(){if(!S.sound)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();try{navigator.audioSession.type="ambient"}catch(e){}}if(AC.state==="suspended")AC.resume()}catch(e){return null}return AC}
-function tone(f,t0,d,type,v){const c=au();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}
-const SFX={soft:()=>{tone(880,0,.25,"sine",.07);tone(1175,.1,.3,"sine",.05)},win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.5,"triangle",.13));tone(1319,.38,.8,"sine",.1)},fest:()=>{[523,659,784,1047,1319,1568,2093].forEach((f,i)=>tone(f,i*.09,.55,"triangle",.14));[1047,1319,1568].forEach(f=>tone(f,.8,1.1,"sine",.09));[262,392].forEach(f=>tone(f,.8,1.2,"triangle",.06))}};
-function sfx(k){try{SFX[k]()}catch(e){}}
+let AC=null,MG=null,SIL=null,lastNote=-1,lastSfx={};
+const PENT=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.5]; // escala pentatónica: siempre suena bien
+function silentWav(){const n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
+function au(){
+  if(!S.sound)return null;
+  try{
+    // "playback" hace que suene aunque el iPhone esté en silencio (iOS 16.4+); en iOS antiguos se usa un audio mudo en bucle
+    try{navigator.audioSession.type=S.silent?"playback":"ambient"}catch(e){}
+    if(S.silent&&!("audioSession" in navigator)&&!SIL){SIL=new Audio(silentWav());SIL.loop=true;SIL.play().catch(()=>{})}
+    if(!S.silent&&SIL){SIL.pause();SIL=null}
+    if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.9;const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=4200;MG.connect(lp);lp.connect(AC.destination)}
+    if(AC.state==="suspended")AC.resume()
+  }catch(e){return null}
+  return AC;
+}
+// nota tipo marimba/kalimba: seno + armónico inarmónico que se apaga rápido
+function note(f,t0,d,v){const c=au();if(!c)return;const t=c.currentTime+(t0||0),o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain();v=v||.12;o.type="sine";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2.76;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);g2.gain.setValueAtTime(.0001,t);g2.gain.exponentialRampToValueAtTime(v*.22,t+.008);g2.gain.exponentialRampToValueAtTime(.0001,t+d*.35);o.connect(g);o2.connect(g2);g.connect(MG);g2.connect(MG);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d*.4+.05)}
+const SFX={
+  tap:()=>note(PENT[5],0,.22,.09),
+  tick:()=>note(PENT[7],0,.12,.06),
+  tab:i=>{note(PENT[3+i%4],0,.3,.12);note(PENT[5+i%4],.07,.36,.1)},
+  open:()=>{note(PENT[3],0,.3,.09);note(PENT[6],.08,.34,.08)},
+  close:()=>{note(PENT[6],0,.22,.07);note(PENT[3],.07,.3,.07)},
+  add:()=>{[5,7,9].forEach((k,i)=>note(PENT[k],i*.06,.36,.11))},
+  del:()=>{note(PENT[4],0,.22,.09);note(PENT[2],.07,.28,.08)},
+  water:up=>{const a=up?[420,640]:[640,420];note(a[0],0,.16,.1);note(a[1],.05,.22,.09)},
+  step:i=>note(PENT[Math.max(0,Math.min(12,i))],0,.3,.1),
+  mood:i=>note(PENT[2+Math.max(0,Math.min(4,i))*2],0,.4,.11),
+  like:()=>{note(PENT[6],0,.25,.1);note(PENT[8],.07,.4,.1)},
+  dislike:()=>{note(PENT[3],0,.25,.09);note(PENT[1],.08,.34,.07)},
+  soft:()=>{note(PENT[8],0,.28,.08);note(PENT[10],.1,.34,.06)},
+  win:()=>{[5,7,8,10].forEach((k,i)=>note(PENT[k],i*.09,.5,.12));note(PENT[12],.4,.8,.09)},
+  fest:()=>{[5,7,8,10,12].forEach((k,i)=>note(PENT[k],i*.1,.55,.13));[8,10,12].forEach(k=>note(PENT[k],.7,1.1,.09));note(PENT[3],.7,1.2,.06)}
+};
+function sfx(k,a){const t=performance.now();if(lastSfx[k]&&t-lastSfx[k]<55)return;lastSfx[k]=t;try{SFX[k](a)}catch(e){}}
+const SM={add:"open",addw:"open",cal:"open",compra:"open",shopscan:"open",rnew:"open",redit:"open",savemeal:"open",close:"close",festclose:"tick",addsel:"add",planadd2:"add",radd:"add",rsave:"add",csave:"add",iaadd:"add",slotadd:"add",recslot:"add",smsave:"add",shopadd:"add",shopfound:"add",shopname:"add",repeat:"add",rsaveR:"add",del:"del",delw:"del",recdel:"del",shopxdel:"del",rdel:"del",like:"like",nolike:"dislike",cday:"tick",cm:"tick",setyear:"tick",setmonth:"tick",cview:"tick",unit:"tick",mult:"tick",pw:"tick",rf:"tick",wt:"tick",sch:"tick",undo:"tick",smode:"tick",shop:"tick",shopx:"tick"};
+function clickSound(a,v){
+  if(a==="tab")sfx("tab",TABS.findIndex(t=>t[0]===v));
+  else if(a==="water")sfx("water",+v>0);
+  else if(a==="st"){const s=$("#stsl"),mx=s?+s.max:15000;sfx("step",Math.round((R(cur).steps||0)/mx*12))}
+  else if(a==="mood")sfx("mood",+v-1);
+  else sfx(SM[a]||"tap");
+}
+function slNote(t){const i=Math.max(0,Math.min(12,Math.round(+t.value/(+t.max||1)*12)));if(i!==lastNote){lastNote=i;note(PENT[i],0,.32,.1)}} // la barra va escalando al arrastrar
 function confetti(n){const cols=["#ec9db0","#7ccb95","#b39bdf","#8a6a56","#e0b06a"];for(let i=0;i<n;i++){const e=document.createElement("i");e.className="cf";e.style.cssText="left:"+Math.random()*100+"vw;background:"+cols[i%5]+";width:"+(6+Math.random()*7)+"px;height:"+(8+Math.random()*10)+"px;animation-duration:"+(1.8+Math.random()*1.6)+"s;animation-delay:"+Math.random()*.5+"s;border-radius:"+(Math.random()<.4?"50%":"2px");document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}}
 function banner(emoji,text,soft){
   const c=$("#cel");c.innerHTML=`<span class="em">${emoji}</span><span>${esc(text)}</span>`;c.className="";void c.offsetWidth;c.className=(soft?"soft ":"big ")+"show";clearTimeout(celT);celT=setTimeout(()=>{c.className=""},soft?2600:3400);
@@ -823,12 +914,13 @@ async function chatSend(txt){S.chat.push({r:"u",t:txt});S.chat=S.chat.slice(-20)
 document.addEventListener("touchstart",()=>{au()},{passive:true}); // iOS solo muestra :active si hay un touchstart; además desbloquea el sonido
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button.chip,button.ghost,button.primary,button.add,button.add2,button.x,.pm button,.stp button,.nav button,.th,.seg button,.days button,.mood button,.yg button");if(!b||!b.closest("#app,#sheet"))return;b.classList.add("rp");const r=b.getBoundingClientRect(),p=document.createElement("span");p.className="ripple";p.style.left=(e.clientX-r.left)+"px";p.style.top=(e.clientY-r.top)+"px";b.appendChild(p);setTimeout(()=>p.remove(),600)}); // onda al tocar
 // iOS solo muestra :active si hay un touchstart
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("summary"))sfx("tick")});
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.id)openAcc[d.dataset.id]=d.open},true);
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v;
   const key=v!==undefined?`[data-a="${a}"][data-v="${v}"]`:null;
   const H={
-    tab(){const o=TABS.findIndex(t=>t[0]===tab),n=TABS.findIndex(t=>t[0]===v);fxDx=n>o?28:-28;tab=v;if(v==="set"&&S.seen!==VERSION){S.seen=VERSION;save()}window.scrollTo(0,0);fx="t";view()},
+    tab(){const o=TABS.findIndex(t=>t[0]===tab),n=TABS.findIndex(t=>t[0]===v);fxDx=n>o?28:-28;tab=v;if(v==="set"&&S.seen!==VERSION){S.seen=VERSION;save()}fx="t";view()},
     news(){tab="set";S.seen=VERSION;openAcc.nov=true;save();window.scrollTo(0,0);fx="f";view()},
     day(){cur=shift(cur,+v);fx=+v>0?"r":"l";view()},
     cal(){sheet={mode:"cal",y:+cur.slice(0,4),m:+cur.slice(5,7)-1,view:"days"};drawSheet()},
@@ -839,7 +931,7 @@ document.addEventListener("click",e=>{
     cday(){cur=v;closeSheet();fx="f";view()},
     ctoday(){cur=today();closeSheet();fx="f";view()},
     pw(){pw=+v;view()},
-    pseg(){pseg=v;fx="f";view()},
+    pseg(){const o=["menu","rec","mias"];fxDx=o.indexOf(v)>o.indexOf(pseg)?1:-1;pseg=v;fx="t";view()},
     rf(){rf=v;view()},
     water(){const x=W(cur);x.water=Math.max(0,x.water+(+v));save();view();bump(".row2 .mini:nth-child(1) .big")},
     st(){const x=W(cur);x.steps=Math.max(0,(x.steps||0)+(+v));save();view();bump(".row2 .mini:nth-child(2) .big")},
@@ -902,6 +994,7 @@ document.addEventListener("click",e=>{
     savemeal(){sheet={mode:"savemeal",slot:v,name:""};drawSheet()},
     smsave(){const es=W(cur).meals[sheet.slot]||[],nm=($("#sm").value||"").trim()||"Mi comida";if(!es.length){closeSheet();return}const ings=es.map(e=>e.fn&&e.g?{n:e.n,g:e.g,k:e.k/e.g*100,p:e.p/e.g*100,c:e.c/e.g*100,f:e.f/e.g*100,fi:e.fi/e.g*100}:{n:e.n,g:100,k:e.k,p:e.p,c:e.c,f:e.f,fi:e.fi});S.recipes.unshift({id:S.id++,n:nm,serv:1,ings});save();closeSheet();toast("Guardada en Plan → Mis recetas")},
     snd(){S.sound=v==="on";save();if(S.sound)sfx("soft");view()},
+    silent(){S.silent=v==="on";save();au();sfx("soft");view()},
     shop(){S.shop[b.dataset.n]=!S.shop[b.dataset.n];save();drawSheet()},
     shopadd(){const i=$("#sx"),t=(i.value||"").trim();if(!t)return;S.shopX.push({n:t,d:0});save();drawSheet()},
     shopx(){const x=S.shopX[+b.dataset.i];x.d=x.d?0:1;save();drawSheet()},
@@ -920,7 +1013,7 @@ document.addEventListener("click",e=>{
     iaadd(){(sheet.items||[]).forEach(i=>put(sheet.slot,{id:S.id++,n:i.n,q:i.q,k:i.k,p:i.p,c:i.c,f:i.f,fi:i.fi}));closeSheet();toast("Añadido con IA");view()},
     chat(){const i=$("#ci"),t=(i.value||"").trim();if(t&&!chatBusy)chatSend(t)}
   };
-  if(H[a]){e.preventDefault();H[a]();if(key)flash(key)}
+  if(H[a]){e.preventDefault();H[a]();clickSound(a,v);if(key)flash(key)}
 });
 document.addEventListener("input",e=>{
   const t=e.target,id=t.id;
@@ -933,7 +1026,7 @@ document.addEventListener("input",e=>{
   else if(t.classList.contains("rg")){sheet.rec.ings[+t.dataset.i].g=parseFloat(t.value)||0;updRec()}
   // el teclado numérico del iPhone no tiene "Listo": se guarda mientras escribe (sin redibujar)
   else if(id==="steps"){const v=parseInt(t.value)||0;W(cur).steps=v;save();t.style.width=Math.max(3,String(v).length+1)+"ch";slSync(v)}
-  else if(id==="stsl"){const v=parseInt(t.value)||0;W(cur).steps=v;save();const n=$("#steps");n.value=v;n.style.width=Math.max(3,String(v).length+1)+"ch";slSync(v)}
+  else if(id==="stsl"){const v=parseInt(t.value)||0;W(cur).steps=v;save();const n=$("#steps");n.value=v;n.style.width=Math.max(3,String(v).length+1)+"ch";slSync(v);slNote(t)}
   else if(id==="nm"){S.name=t.value.trim()||"Lu";save()}
   else if(t.dataset.g){const v=parseFloat(t.value);if(v>0){S.goal[t.dataset.g]=v;save()}}
   else if(t.dataset.sch!==undefined){const d=t.dataset.sch;S.sched[d]=S.sched[d]||{};S.sched[d].e=t.value.trim();save()}
