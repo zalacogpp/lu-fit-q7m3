@@ -150,6 +150,7 @@ textarea{width:100%;min-height:90px;background:var(--be3);color:var(--text);bord
 .chat div{padding:9px 12px;border-radius:16px;font-size:14.5px;max-width:88%}
 .chat .u{align-self:flex-end;background:var(--pk);color:#4a3629}
 .chat .a{align-self:flex-start;background:var(--be3)}
+a.ghost{display:block;text-decoration:none;color:inherit;margin-top:8px}
 .sch{display:grid;grid-template-columns:34px 1fr;gap:6px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .sch b{font-size:14px}
 .sch .chips{margin:0}
@@ -209,8 +210,9 @@ const POSTRES=[["Yogur con cacao",[["Yogur natural",125],["Cacao en polvo",5]]],
 const WORK=["Pádel","Partido","Gimnasio","Cardio","Paseo largo","Otro"];
 
 // ===== Versión y novedades =====
-const VERSION="1.2";
+const VERSION="1.3";
 const CHANGES=[
+["1.3","29 nov",["Preguntar a Claude: copia tu día, tus horarios y tu plan con instrucciones y abre Claude (gasta tu suscripción, no cuesta aparte)"]],
 ["1.2","29 nov",["Modo oscuro (Ajustes)","Calendario al tocar la fecha, con puntitos de color por comida","Pasos con − / + y barra; también se pueden escribir","Fibra en todas las comidas","Crear tus recetas con cálculo en directo","Comer fuera: raciones típicas","Repetir ayer y editar cantidades","Lista de la compra del plan","Tu semana: clases, entrenos y comidas fuera","Ánimo del día y conexión con Salud (Atajos)"]],
 ["1.1","29 nov",["Nueva paleta: beige, rosa, verde, moka y lila"]],
 ["1.0","29 nov",["Primera versión: diario, plan, progreso y entrenador"]]];
@@ -218,6 +220,9 @@ const AI_URL=""; // ponytail: pega aquí la URL de tu Worker de Cloudflare (ver 
 const SLOTC={desayuno:"var(--d1)",comida:"var(--d2)",merienda:"var(--d3)",cena:"var(--d4)",extras:"var(--d5)"};
 const MESES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const FUERA=[["Menú del día (2 platos y postre)",950,35,95,45,8],["Tapas variadas (3-4)",600,25,45,32,3],["Hamburguesa con patatas",950,35,85,50,6],["Media pizza",750,30,90,28,5],["Kebab",850,38,80,40,6],["Sushi (10 piezas)",500,22,75,12,3],["Bocadillo (tortilla o jamón)",550,22,55,24,3],["Ensalada grande con proteína",450,30,25,25,6],["Pasta de restaurante",800,28,100,30,5],["Arroz o paella (ración)",700,30,95,20,4],["Carne o pescado a la plancha con guarnición",650,45,40,30,5],["Café con leche y tostada",300,10,35,12,2],["Helado (2 bolas)",300,5,38,15,1]].map(a=>({n:a[0],k:a[1],p:a[2],c:a[3],f:a[4],fi:a[5],fuera:1}));
+
+const ASKS=[["Como fuera","Hoy como fuera de casa. ¿Cómo cuadro el resto del día y qué puedo pedir?"],["Qué ceno","¿Qué ceno hoy para llegar a mi objetivo, con lo que llevo?"],["Cómo voy","¿Cómo voy esta semana y qué ajustarías?"],["Antojo dulce","Tengo antojo de dulce. ¿Qué hago sin pasarme ni sentirme mal?"],["Con Gon","Voy a comer con Gon y no sé qué pedir. Dame opciones en casa y en la calle."]];
+const CLAUDE_INSTR="Actúa como mi entrenador personal y nutricionista de seguimiento. Háblame en español de España, cercano, claro y sin culpa. Respuestas breves y prácticas (máximo 150 palabras), con alternativas concretas y cantidades aproximadas (en casa, en la calle o en un restaurante). Lo que cuenta es la media de la semana, no un día aislado. Reglas: nunca me recomiendes menos de 1.500 kcal, ayunos, saltarme comidas ni compensar o castigar después de comer; no moralices la comida; si notas señales de conducta alimentaria preocupante, sugiéreme hablarlo con un profesional. No eres médico.";
 
 // ===== Estado =====
 const $=s=>document.querySelector(s);
@@ -372,7 +377,13 @@ function vCoach(){
 ${chat}
 <h2>Tu semana</h2><div class="card">${week}<button class="add alt" style="width:100%" data-a="tab" data-v="set">Editar mi semana</button></div>
 <div class="card"><b>🏋️ Gimnasio</b><p class="sub" style="margin-top:6px">${jan?"Aquí irá tu rutina completa.":"La rutina completa llega a principios de enero: 4-5 días por semana con prioridad en glúteo, pierna y espalda, más cardio suave. Hasta entonces, pádel y a mantener los pasos."}</p></div>
-<div class="card"><b>📋 Resumen para Claude</b><p class="sub" style="margin:6px 0 10px">Copia el resumen de ${dayLabel(cur).toLowerCase()} y pégalo en tu chat con Claude para que te ajuste el plan.</p><button class="primary" style="margin-top:0" data-a="copy">Copiar resumen</button><textarea id="sum" readonly style="margin-top:10px;display:none"></textarea></div>`;
+<div class="card"><b>💬 Pregúntale a Claude</b><p class="sub" style="margin:6px 0 8px">Usa tu propia suscripción de Claude, sin coste aparte. Escribe tu duda, copia y pégala en Claude: ya lleva tu día, tus horarios y tu plan.</p><div class="chips">${ASKS.map((q,i)=>`<button class="chip" data-a="ask" data-v="${i}">${esc(q[0])}</button>`).join("")}</div><textarea id="aq" placeholder="Ej. Hoy como con Gon, ¿cómo cuadro la cena?"></textarea><button class="primary" data-a="askcopy">Copiar para Claude</button><a class="ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a><textarea id="asksum" readonly style="margin-top:10px;display:none;min-height:140px;font-size:12px"></textarea></div>`;
+}
+function claudePrompt(q){
+  const g=S.goal,t=tot(cur),x=R(cur),st=weekStats(cur),ws=S.weights.slice().sort((a,b)=>a.d<b.d?-1:1),w=dow(cur),now=new Date();
+  const sch=[1,2,3,4,5,6,0].map(d=>{const s=S.sched[d]||{},l=[s.c?"clase":"",s.e||"",s.fl?"come fuera":"",s.fc?"cena fuera":""].filter(Boolean);return DAYS[d]+": "+(l.join(", ")||"libre")}).join("; ");
+  const com=MEALS.map(([k,n])=>{const es=x.meals[k]||[];return es.length?"- "+n+": "+es.map(e=>e.n+" ("+e.q+", "+r0(e.k)+" kcal)").join(", "):""}).filter(Boolean).join("\n")||"- Aún no he apuntado nada.";
+  return[CLAUDE_INSTR,"","SOBRE MÍ: soy "+S.name+", estudio Filología Inglesa y juego al pádel. Objetivo: perder grasa despacio (0,3-0,5 kg/semana) y mantener músculo.","MI SEMANA: "+sch,"MIS OBJETIVOS DIARIOS: "+g.k+" kcal, "+g.p+" g proteína, "+g.c+" g hidratos, "+g.f+" g grasas, "+g.fi+" g fibra, "+g.water+" ml de agua, "+g.steps+" pasos.","","HOY ("+DAYS[w]+" "+cur+", son las "+now.getHours()+":"+pad(now.getMinutes())+"):","Llevo "+r0(t.k)+" kcal · P "+r0(t.p)+" g · C "+r0(t.c)+" g · G "+r0(t.f)+" g · fibra "+r0(t.fi)+" g. Agua "+x.water+" ml. Pasos "+(x.steps||0)+"."+(x.mood?" Ánimo "+x.mood+"/5.":""),"Comidas de hoy:",com,"Menú previsto hoy: "+PLAN[w].comida[0]+" / "+PLAN[w].cena[0],"","ÚLTIMOS 7 DÍAS: media "+r0(st.av(a=>a.t.k))+" kcal y "+r0(st.av(a=>a.t.p))+" g de proteína; "+r0(st.av(a=>a.x.steps))+" pasos de media."+(ws.length?" Últimos pesos: "+ws.slice(-5).map(p=>p.kg+" kg ("+p.d.slice(5)+")").join(", ")+".":""),"","MI PREGUNTA: "+(q||"¿Cómo ves mi día y qué me recomiendas?")].join("\n");
 }
 function summary(){
   const t=tot(cur),x=R(cur),g=S.goal,L=[`Resumen ${dateLabel(cur)} (${S.name})`,`Total: ${r0(t.k)}/${g.k} kcal · P ${r0(t.p)}/${g.p} g · C ${r0(t.c)}/${g.c} g · G ${r0(t.f)}/${g.f} g · fibra ${r0(t.fi)}/${g.fi} g`,`Agua: ${x.water} ml · Pasos: ${x.steps||0}`+(x.mood?` · Ánimo: ${x.mood}/5`:"")];
@@ -538,6 +549,8 @@ document.addEventListener("click",e=>{
     // ajustes
     theme(){S.theme=v;save();applyTheme();view()},
     sch(){const d=b.dataset.d,k=b.dataset.k;S.sched[d]=S.sched[d]||{};S.sched[d][k]=S.sched[d][k]?0:1;save();view()},
+    ask(){const i=+v,ta=$("#aq");ta.value=ASKS[i][1];ta.focus()},
+    askcopy(){const t=claudePrompt(($("#aq").value||"").trim()),ta=$("#asksum");ta.value=t;ta.style.display="block";let ok=false;try{ok=navigator.clipboard&&navigator.clipboard.writeText(t)}catch(x){}ta.select();try{if(!ok)document.execCommand("copy")}catch(x){}toast("Copiado. Abre Claude y pégalo.")},
     copy(){const t=summary(),ta=$("#sum");ta.value=t;ta.style.display="block";ta.select();let ok=false;try{ok=navigator.clipboard&&navigator.clipboard.writeText(t)}catch(x){}try{if(!ok)document.execCommand("copy")}catch(x){}toast("Resumen copiado. Pégalo en tu chat con Claude.")},
     export(){const ta=$("#bk");ta.style.display="block";ta.value=JSON.stringify(S);ta.select();try{navigator.clipboard.writeText(ta.value)}catch(x){}S.bk=Date.now();save();toast("Copia lista: pégala donde la quieras guardar")},
     import(){const ta=$("#bk");if(ta.style.display==="none"){ta.style.display="block";ta.value="";ta.focus();return}try{const s=JSON.parse(ta.value);if(s&&s.v===1){S=s;save();applyTheme();view();toast("Datos restaurados")}else throw 0}catch(x){toast("Eso no parece una copia válida")}},
