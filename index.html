@@ -2427,6 +2427,8 @@ function pMenu(){
   if(plq.trim())return menuSearch(plq.trim());
   const order=[1,2,3,4,5,6,0],ab=["L","M","X","J","V","S","D"];
   return`<div class="sub" style="margin-top:10px">Se repite cada semana. “Añadir” va al día que estés viendo (${dayLabel(cur).toLowerCase()}).</div>
+${menuGenCard()}
+${nevCard()}
 <button class="add alt" style="width:100%" data-a="compra">🛒 La compra de la semana</button>
 <div class="days">${order.map((w,i)=>`<button data-a="pw" data-v="${w}" class="${pw===w?"on":""}">${ab[i]}</button>`).join("")}</div>
 <div class="card"><b style="font-size:18px">${DAYS[pw]}</b>${planBlock(pw)}
@@ -2596,6 +2598,7 @@ function vSet(){
   const url=location.origin+location.pathname;
   return`<h1>Ajustes</h1><div class="sub">${APP} · versión ${VERSION}</div>
 ${installCard()}
+${cloudCard()}
 <div class="card"><b>Personalizar</b><div class="sub" style="margin:4px 0 10px">Colores, comidas que te gustan y tus rutinas de ejercicio.</div><button class="primary" style="margin:0" data-a="personaliza">Abrir personalización</button></div>
 ${acc("nov","✨ Novedades",CHANGES.map(([v,d,l])=>`<div style="margin:8px 0"><b>${v}</b> <span class="sub">· ${d}</span><ul class="list">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join(""))}
 ${acc("que","📖 Qué puedes hacer",`<ul class="list"><li>Apuntar comidas, agua, pasos, entrenos y ánimo en “Hoy”.</li><li>Tocar la fecha para abrir el calendario.</li><li>Escanear códigos de barras para añadir productos.</li><li>Seguir el menú, descubrir recetas y crear las tuyas en “Plan”.</li><li>Ver tu peso y tu revisión semanal en “Progreso”.</li><li>Recibir consejos y organizar tu semana en “Entrenador”.</li></ul>`)}
@@ -2954,6 +2957,8 @@ function drawSheet0(){
   else if(md==="notifs")h=shNotifs();
   else if(md==="wiz")h=shWiz();
   else if(md==="socset")h=shSocSet();
+  else if(md==="cloudcode")h=shCloudCode();
+  else if(md==="nevera")h=shNevera();
   else if(md==="plist")h=shPList();
   else if(md==="mrec")h=shMRec();
   else if(md==="pview")h=shPView();
@@ -5365,6 +5370,153 @@ Object.assign(XH,{
   hideshare(b){const c=b.closest(".shcard");S.soc.hideShare=1;save();if(c){c.classList.add("fly")}document.querySelectorAll(".gear").forEach(x=>x.classList.add("ping"));setTimeout(()=>{if(c)c.remove();document.querySelectorAll(".gear").forEach(x=>x.classList.remove("ping"))},700);toast("Lo tienes en Ajustes de Social (la rueda de arriba)")}
 });
 document.addEventListener("input",e=>{const t=e.target;if(!t||t.id!=="iq")return;soc.iq=t.value;const r=$("#ires");if(r)r.innerHTML=inboxList();const c=document.querySelector(".srch .x");if(c)c.style.display=t.value?"":"none";clearTimeout(soc.sqt);const q=t.value.trim();soc.sqt=setTimeout(async()=>{if(q.length<2){soc.smsg=[];return}try{soc.smsg=(await rpc("search_msgs",{p_q:q}))||[]}catch(x){soc.smsg=[]}if(soc.iq.trim()===q&&sheet&&sheet.mode==="inbox"){const r2=$("#ires");if(r2)r2.innerHTML=inboxList()}},350)});
+// ===== Copia en la nube, cifrada en el móvil (el servidor solo ve texto ilegible) =====
+// Tu código de recuperación (XXXX-XXXX-XXXX-XXXX) nunca sale del móvil: de él salen la clave de cifrado y el "nombre" de la copia.
+// Con el código, en otro móvil: Ajustes → Copia en la nube → Restaurar.
+const CL_ALPHA="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const clCode=()=>{const a=crypto.getRandomValues(new Uint8Array(16));return[...a].map(x=>CL_ALPHA[x%32]).join("").replace(/(.{4})(?=.)/g,"$1-")};
+const clNorm=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const clB64=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const clUn=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function clHash(code){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("amidi-backup:"+clNorm(code)));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function clKey(code,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(clNorm(code)),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:120000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function clPack(bytes,fmt,mode){if(typeof CompressionStream==="undefined")return bytes;const s=new Blob([bytes]).stream().pipeThrough(new (mode==="c"?CompressionStream:DecompressionStream)("gzip"));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function clEnc(code,text){
+  const raw=new TextEncoder().encode(text),z=typeof CompressionStream!=="undefined",pl=z?await clPack(raw,"gzip","c"):raw,salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},await clKey(code,salt),pl));
+  return JSON.stringify({v:1,z:z?1:0,s:clB64(salt),i:clB64(iv),c:clB64(ct)});
+}
+async function clDec(code,blob){
+  const o=JSON.parse(blob),pl=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:clUn(o.i)},await clKey(code,clUn(o.s)),clUn(o.c)));
+  return new TextDecoder().decode(o.z?await clPack(pl,"gzip","d"):pl);
+}
+const clFp=()=>{const j=JSON.stringify(S);return j.length+":"+j.slice(-60)};
+async function cloudBackup(code){
+  const d=JSON.parse(JSON.stringify(S));delete d.soc;   // el perfil de Social se vuelve a activar en el móvil nuevo
+  const r=await rpc("backup_put",{p_h:await clHash(code),p_data:await clEnc(code,JSON.stringify(d))});
+  if(!r||r.ok===false)throw new Error((r&&r.err)||"No se pudo guardar");
+  S.cloud.last=Date.now();S.cloud.fp=clFp();save();return r;
+}
+async function cloudRestore(code){
+  const r=await rpc("backup_get",{p_h:await clHash(code)});
+  if(!r||!r.data)throw new Error("No hay ninguna copia con ese código");
+  let txt;try{txt=await clDec(code,r.data)}catch(e){throw new Error("El código no abre esa copia")}
+  const d=JSON.parse(txt);if(!d||d.v!==1)throw new Error("La copia no es válida");
+  d.soc={on:0,share:1,prefs:(d.soc&&d.soc.prefs)||undefined};d.cloud={on:1,code:clNorm(code),last:Date.now()};
+  localStorage.setItem(VAR.storage||"lufit.v1",JSON.stringify(d));
+}
+const clShow=c=>clNorm(c).replace(/(.{4})(?=.)/g,"$1-");
+function cloudCard(){
+  if(!SOC)return"";
+  const c=S.cloud||{};
+  if(!c.on)return`<div class="card"><b>Copia en la nube</b><div class="sub" style="margin:4px 0 10px">Guarda todo (peso, historial, recetas…) cifrado con un código que solo tienes tú. Si pierdes o cambias de móvil, lo recuperas con él.</div><button class="primary" style="margin:0" data-a="cloudon">Activar copia en la nube</button><div class="sub" style="margin:14px 0 6px">¿Ya tienes un código de otro móvil?</div><input id="cr-code" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" maxlength="19"><button class="ghost" style="width:100%;margin-top:8px" data-a="cloudrest">Restaurar mi copia</button></div>`;
+  return`<div class="card"><b>Copia en la nube</b><div class="sub" style="margin:4px 0 10px">Activada. Última copia: ${c.last?ago(new Date(c.last).toISOString()):"todavía no"}. Se actualiza sola.</div><div class="two"><button class="ghost" style="flex:1;margin:0" data-a="cloudnow">Copiar ahora</button><button class="ghost" style="flex:1;margin:0" data-a="cloudshow">Ver mi código</button></div><button class="ghost" style="width:100%;margin-top:8px;color:#c0392b" data-a="cloudoff">Desactivar y borrar la copia</button></div>`;
+}
+Object.assign(XH,{
+  cloudon(){S.cloud={on:1,code:clCode(),last:0};save();toast("Guardando la copia…");cloudBackup(S.cloud.code).then(()=>{view();sheet={mode:"cloudcode",slot:"comida"};drawSheet()}).catch(e=>{S.cloud={};save();view();toast("No se ha podido: "+e.message)})},
+  cloudnow(){toast("Guardando…");cloudBackup(S.cloud.code).then(()=>{view();toast("Copia guardada")}).catch(e=>toast("No se ha podido: "+e.message))},
+  cloudshow(){sheet={mode:"cloudcode",slot:"comida"};drawSheet()},
+  cloudcopy(){try{navigator.clipboard.writeText(clShow(S.cloud.code))}catch(e){}toast("Código copiado")},
+  cloudoff(){if(!confirm("¿Borrar la copia de la nube? Tus datos del móvil no se tocan."))return;clHash(S.cloud.code).then(h=>rpc("backup_del",{p_h:h})).catch(()=>{}).finally(()=>{S.cloud={};save();view();toast("Copia borrada")})},
+  cloudrest(){const c=clNorm(($("#cr-code")||{}).value);if(c.length!==16){toast("El código tiene 16 letras y números");return}if(!confirm("Esto sustituye lo que hay ahora en este móvil por la copia. ¿Seguimos?"))return;toast("Buscando tu copia…");cloudRestore(c).then(()=>{toast("Copia restaurada");setTimeout(()=>location.reload(),600)}).catch(e=>toast(e.message))}
+});
+function shCloudCode(){const c=clShow((S.cloud||{}).code);return shHead("Tu código de recuperación")+`<div class="card" style="text-align:center"><div class="code" style="font-size:24px;letter-spacing:.08em">${esc(c)}</div><div class="sub">Guárdalo en un sitio seguro (notas, gestor de contraseñas). <b>Sin este código nadie puede abrir la copia, ni siquiera yo.</b></div></div><div class="two"><button class="ghost" data-a="cloudcopy">Copiar</button><button class="ghost" data-a="close">Hecho</button></div>`}
+async function cloudTick(force){
+  const c=S.cloud;if(!c||!c.on||!SOC||document.hidden&&!force)return;
+  const age=Date.now()-(c.last||0);if(age<(force?20:180)*60000)return;
+  if(clFp()===c.fp)return;
+  try{await cloudBackup(c.code)}catch(e){}
+}
+setInterval(()=>cloudTick(),10*60000);setTimeout(()=>cloudTick(),20000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)cloudTick(true)});
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="cr-code"){const v=clNorm(t.value).slice(0,16);t.value=clShow(v)}});
+// ===== Menú de la semana automático: elige comidas y cenas variadas según tus gustos, escaladas a tus calorías; la compra se actualiza sola =====
+const KCAT=r=>{const t=r.tags;return t.includes("pescado")||t.includes("marisco")?"pescado":t.includes("legumbres")?"legumbre":t.includes("pollo")||t.includes("pavo")?"ave":t.includes("ternera")||t.includes("cerdo")||t.includes("carne")?"carne":t.includes("huevo")?"huevo":t.includes("pasta")?"pasta":t.includes("arroz")?"arroz":"otro"};
+const KCAP={pescado:3,legumbre:3,ave:3,carne:2,huevo:2,pasta:2,arroz:3,otro:3};
+function applyPlanGen(){
+  const g=S.planGen;if(!g)return;
+  for(const d in g){if(!PLAN0[d])continue;for(const k of["comida","cena"]){const x=g[d][k];if(!x)continue;PLAN0[d][k]=[x[0],x[1].map(a=>[a[0],a[1]])];PLAN[d][k][0]=x[0];if(x[2])MENU_REC[x[0]]=x[2]}}
+  rescalePlan();
+}
+function genMenu(){
+  const w=tagW(),sgn=sg(),good=r=>r.ings.every(i=>FD[i[0]])&&S.likes[r.id]!==-1;
+  const aff=r=>r.tags.reduce((a,t)=>a+(w[t]||0)+(sgn.t[t]||0),0)/Math.max(1,r.tags.length)*2+(S.likes[r.id]===1?1.5:0)-Math.min(2,r.ings.reduce((a,i)=>a+Math.min(2,(sgn.rm&&sgn.rm[i[0]])||0)*.4,0));
+  const pool={comida:RECETAS.filter(r=>r.slot==="comida"&&good(r)),cena:RECETAS.filter(r=>r.slot==="cena"&&good(r))};
+  if(pool.comida.length<5)pool.comida=pool.comida.concat(RECETAS.filter(r=>r.slot!=="comida"&&r.slot!=="desayuno"&&good(r)));
+  if(pool.cena.length<5)pool.cena=pool.cena.concat(RECETAS.filter(r=>r.slot!=="cena"&&r.slot!=="desayuno"&&good(r)));
+  const used=new Set(),cnt={},days={},order=[1,2,3,4,5,6,0];
+  const pick=(slot,today_)=>{
+    let best=null;
+    for(const r of pool[slot]){if(used.has(r.id))continue;const c=KCAT(r);
+      let s=aff(r)+Math.random()*1.6;
+      if((cnt[c]||0)>=(KCAP[c]||3))s-=3;
+      if(c===today_)s-=2;                                // no dos platos iguales el mismo día
+      if(c==="pescado"&&(cnt.pescado||0)<2)s+=1.2;       // al menos 2 de pescado y 2 de legumbres a la semana
+      if(c==="legumbre"&&(cnt.legumbre||0)<2)s+=1.2;
+      if(!best||s>best.s)best={s,r,c}}
+    if(!best)return null;used.add(best.r.id);cnt[best.c]=(cnt[best.c]||0)+1;return best;
+  };
+  for(const d of order){
+    const a=pick("comida",""),b=pick("cena",a&&a.c);
+    days[d]={};if(a)days[d].comida=[a.r.n,a.r.ings.map(i=>[i[0],i[1]]),a.r.id];if(b)days[d].cena=[b.r.n,b.r.ings.map(i=>[i[0],i[1]]),b.r.id];
+  }
+  return days;
+}
+function menuGenCard(){
+  const on=!!S.planGen;
+  return`<div class="card" style="margin-top:10px"><b>Menú de la semana</b><div class="sub" style="margin:4px 0 10px">${on?"Ahora usas un menú hecho a tu medida (variado, con pescado y legumbres, y ajustado a tus calorías).":"Te preparo comidas y cenas variadas con tus gustos y tus calorías, y la compra se actualiza sola."}</div><div class="two"><button class="primary" style="margin:0;flex:2" data-a="menugen">${on?"Generar otro menú":"Generar mi menú"}</button>${on?`<button class="ghost" style="margin:0;flex:1" data-a="menuorig">El original</button>`:""}</div></div>`;
+}
+Object.assign(XH,{
+  menugen(){S.planGen=genMenu();save();applyPlanGen();const el=$("#plres");if(el)el.innerHTML=planBody();else view();toast("Menú nuevo listo. Mira la compra de la semana.")},
+  menuorig(){delete S.planGen;for(const d in PLAN){PLAN0[d]=JSON.parse(JSON.stringify(PLAN_ORIG[d]));PLAN[d].comida[0]=PLAN_ORIG[d].comida[0];PLAN[d].cena[0]=PLAN_ORIG[d].cena[0]}save();rescalePlan();const el=$("#plres");if(el)el.innerHTML=planBody();else view();toast("Vuelve el menú original")}
+});
+const PLAN_ORIG=JSON.parse(JSON.stringify(PLAN0));
+// cada plato del menú generado se ajusta a su propia ración de calorías (la comida un poco más que la cena), no al factor general de la semana
+const _rs0=rescalePlan;
+rescalePlan=function(){_rs0();if(!S.planGen)return;
+  const fix=Math.round(kcalOf(DESAYUNOS[0][1])+kcalOf(MERIENDAS[0][1])),tot_=Math.max(600,((S.goal&&S.goal.k)||G0.k)-fix),tg={comida:tot_*.56,cena:tot_*.44};
+  for(const d in S.planGen)for(const k of["comida","cena"]){if(!S.planGen[d][k]||!PLAN[d])continue;const ings=S.planGen[d][k][1],base=kcalOf(ings)||1,f=Math.max(.55,Math.min(2.2,tg[k]/base));PLAN[d][k][1]=ings.map(([n,g])=>[n,Math.max(5,Math.round(g*f/5)*5)])}
+};
+applyPlanGen();
+// ===== Qué cocino con lo que tengo: escribes ingredientes y salen las recetas que mejor encajan =====
+const NEV_BASE=["aceite","sal","agua","pimienta","vinagre","limón"];   // lo que se da por sabido
+const nv={q:""};
+const nvWords=()=>S.nev||[];
+function nvHas(ing,w){const n=norm(ing),x=norm(w);return n.includes(x)||(x.length>3&&x.includes(n))}
+function nvRank(){
+  const ws=nvWords();if(!ws.length)return[];
+  return RECETAS.filter(r=>r.ings.length).map(r=>{
+    const real=r.ings.filter(i=>!NEV_BASE.some(b=>norm(i[0]).includes(b))),have=real.filter(i=>ws.some(w=>nvHas(i[0],w))),miss=real.filter(i=>!have.includes(i));
+    const wUsed=ws.filter(w=>real.some(i=>nvHas(i[0],w))).length;
+    return{r,have:have.length,total:real.length,miss,s:(real.length?have.length/real.length:0)*10+wUsed*1.2-miss.length*.4+(S.likes[r.id]===1?.8:0)-(S.likes[r.id]===-1?3:0)};
+  }).filter(x=>x.have>0).sort((a,b)=>b.s-a.s).slice(0,14);
+}
+function nvSug(){
+  const q=norm(nv.q.trim());if(q.length<2)return"";
+  const seen=new Set(nvWords().map(norm));
+  const names=[...new Set(allFoods().map(f=>f.n))].filter(n=>norm(n).includes(q)).slice(0,6);
+  return names.map(n=>`<button data-a="nvadd" data-n="${esc(n.replace(/\s*\(.*\)$/,""))}"><div class="n"><b>${esc(n)}</b></div><span class="ok">+</span></button>`).join("")+(seen.has(q)?"":`<button data-a="nvadd" data-n="${esc(nv.q.trim())}"><div class="n"><b>Usar «${esc(nv.q.trim())}»</b></div><span class="ok">+</span></button>`);
+}
+function nvList(){
+  const rk=nvRank();
+  if(!nvWords().length)return'<div class="sub" style="margin:14px 2px">Añade lo que tienes en casa (pollo, arroz, huevos…) y te digo qué puedes cocinar.</div>';
+  if(!rk.length)return'<div class="sub" style="margin:14px 2px">Con eso no encuentro nada. Prueba a añadir algún ingrediente más.</div>';
+  return`<div class="clist">${rk.map(x=>`<button class="crow" data-a="nvopen" data-id="${x.r.id}"><div class="n"><div class="l1"><b>${esc(x.r.n)}</b><span class="tm2">${x.have} de ${x.total}</span></div><span class="l2">${x.miss.length?"Te falta: "+esc(x.miss.slice(0,3).map(i=>i[0].replace(/\s*\(.*\)$/,"")).join(", "))+(x.miss.length>3?"…":""):"Lo tienes todo"}</span></div></button>`).join("")}</div>`;
+}
+function shNevera(){
+  return shHead("Qué cocino")+`<div class="srch">${ic("search",18)}<input id="nvq" type="search" placeholder="Un ingrediente que tengas" value="${esc(nv.q)}" autocomplete="off"></div><div class="res" id="nvsug">${nvSug()}</div><div class="tagc" id="nvchips">${nvWords().map(w=>`<button class="chip on" data-a="nvdel" data-n="${esc(w)}">${esc(w)} ✕</button>`).join("")}</div><div id="nvres">${nvList()}</div>${nvWords().length?`<button class="ghost" style="width:100%;margin-top:10px" data-a="nvclr">Vaciar la lista</button>`:""}`;
+}
+function nvRedraw(){const a=$("#nvsug"),b=$("#nvchips"),c=$("#nvres");if(!c)return;if(a)a.innerHTML=nvSug();if(b)b.innerHTML=nvWords().map(w=>`<button class="chip on" data-a="nvdel" data-n="${esc(w)}">${esc(w)} ✕</button>`).join("");c.innerHTML=nvList()}
+function nevCard(){return`<div class="card" style="margin-top:10px"><b>Qué cocino con lo que tengo</b><div class="sub" style="margin:4px 0 10px">Dime qué tienes en casa y te propongo recetas.</div><button class="ghost" style="width:100%;margin:0" data-a="nevopen">Abrir</button></div>`}
+Object.assign(XH,{
+  nevopen(){nv.q="";sheet={mode:"nevera",slot:"comida"};drawSheet()},
+  nvadd(b){const n=b.dataset.n.trim();if(!n)return;S.nev=S.nev||[];if(!S.nev.some(x=>norm(x)===norm(n)))S.nev.push(n);save();nv.q="";const i=$("#nvq");if(i)i.value="";nvRedraw()},
+  nvdel(b){S.nev=(S.nev||[]).filter(x=>x!==b.dataset.n);save();nvRedraw()},
+  nvclr(){S.nev=[];save();drawSheet()},
+  nvopen(b){sheet={mode:"rview",rid:b.dataset.id,slot:"comida"};drawSheet()}
+});
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="nvq"){nv.q=t.value;const a=$("#nvsug");if(a)a.innerHTML=nvSug()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="nvq"){e.preventDefault();const v=e.target.value.trim();if(v)XH.nvadd({dataset:{n:v}})}});
 // ===== Eventos =====
 document.addEventListener("touchstart",()=>{au()},{passive:true}); // iOS solo muestra :active si hay un touchstart; además desbloquea el sonido (Android: solo lo segundo)
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button.chip,button.ghost,button.primary,button.add,button.add2,button.x,.pm button,.stp button,.nav button,.th,.seg button,.days button,.mood button,.yg button");if(!b||!b.closest("#app,#sheet"))return;b.classList.add("rp");const r=b.getBoundingClientRect(),p=document.createElement("span");p.className="ripple";p.style.left=(e.clientX-r.left)+"px";p.style.top=(e.clientY-r.top)+"px";b.appendChild(p);setTimeout(()=>p.remove(),600)}); // onda al tocar
