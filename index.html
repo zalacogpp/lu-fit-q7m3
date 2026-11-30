@@ -232,7 +232,7 @@ input.sl::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;bo
 input.sl::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--card);border:3px solid var(--gr-d)}
 /* pestañas con indicador deslizante */
 .tb nav{position:relative}
-.pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:18px;background:var(--pk);transition:transform .42s cubic-bezier(.3,1.35,.5,1);z-index:0;pointer-events:none}
+.pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/6);border-radius:18px;background:var(--pk);transition:transform .42s cubic-bezier(.3,1.35,.5,1);z-index:0;pointer-events:none}
 .tb button{position:relative;z-index:1}
 .tb button.on{background:transparent;color:#4a3629}
 .tb .dot{display:none}
@@ -458,6 +458,88 @@ details.tip2 p{font-size:13.5px;margin:6px 0}
 #splash .sp-name{font-size:58px}
 #splash .sp-name span{text-shadow:-1px 0 var(--sp-ol,#8a6a56),1px 0 var(--sp-ol,#8a6a56),0 -1px var(--sp-ol,#8a6a56),0 1px var(--sp-ol,#8a6a56),0 3px 0 var(--sp-ol,#8a6a56),0 9px 16px rgba(80,55,40,.22)}
 #splash .sp-sub{letter-spacing:.2em;font-weight:700;opacity:.9}
+/* amigos */
+.tb button{font-size:10px}
+.codec{text-align:center}.code{font-size:38px;font-weight:900;letter-spacing:.18em;color:var(--mo);margin:4px 0 10px}
+.fr .frh{display:flex;align-items:center;gap:10px}.fr .frn{flex:1;display:grid}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.frs{display:flex;align-items:center;gap:2px;font-weight:800;color:var(--mo)}
+.frst{margin-top:8px;font-weight:700;font-size:13.5px;color:var(--mute)}.frst.ok{color:var(--gr-d)}.frst.all{color:var(--mo)}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto;padding:6px 2px;margin:8px 0}
+.bub{align-self:flex-start;max-width:82%;background:var(--be3);border-radius:18px 18px 18px 6px;padding:9px 13px;font-size:14.5px;word-break:break-word}
+.bub.me{align-self:flex-end;background:var(--pk);color:var(--cp);border-radius:18px 18px 6px 18px}
+.cin{display:flex;align-items:center;gap:8px;margin-top:8px}.cin input{flex:1;min-width:0}
+/* social: perfil, feed, publicaciones, mensajes */
+.soch{display:flex;align-items:center;justify-content:space-between}
+.seg4 button{font-size:12.5px;padding:9px 2px}
+.msgb{position:relative;width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:18px;text-align:center}
+.bd{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:#e63946;color:#fff;font:700 11px/18px system-ui;text-align:center;font-style:normal}
+.av{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.av.sm{width:34px;height:34px;font-size:15px}.av.lg{width:86px;height:86px;font-size:34px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:24px;margin-top:14px;overflow:hidden;position:relative;box-shadow:0 8px 22px rgba(138,106,86,.1)}
+.poh{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.poi{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--be3)}
+.poi.ph{display:grid;place-items:center}.poi.ph span{font-size:64px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
+.pa{display:flex;align-items:center;gap:6px;padding:8px 10px 2px}.pa .sp{flex:1}
+.lk{padding:6px 10px;border-radius:14px;background:transparent;font-size:20px}.lk.on{background:var(--c1)}.lk b{font-size:14px;color:var(--mo)}
+.pc{padding:4px 14px 14px;font-size:14.5px}
+.nw{position:absolute;top:10px;left:10px}
+.more{cursor:pointer;color:var(--mo);font-weight:700;font-size:13.5px;margin-top:6px}
+.pf .pfh,.pfh{display:flex;align-items:center;gap:16px}.pfs{flex:1;display:flex;justify-content:space-around;text-align:center}.pfs b{display:block;font-size:20px;color:var(--mo)}.pfs span{font-size:12px;color:var(--mute)}
+.avb{position:relative;padding:0;background:none;border-radius:50%}.avb i{position:absolute;right:-2px;bottom:-2px;background:var(--card);border:1px solid var(--line);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:13px;font-style:normal}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}.gt{position:relative;padding:0;border-radius:12px;overflow:hidden;aspect-ratio:1}.gt img{width:100%;height:100%;object-fit:cover;display:block}.gt i{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.45);color:#fff;border-radius:99px;font:600 11px/1 system-ui;padding:3px 6px;font-style:normal}
+.qrbox{display:grid;place-items:center;padding:14px;background:#fff;border-radius:22px;margin:8px 0;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.scanbox{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:1;display:grid;place-items:center}.scanbox video{width:100%;height:100%;object-fit:cover}
+.poh .frn{display:grid;flex:1;min-width:0}
+.fr .frn b,.poh .frn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ===== Social v3 (estilo limpio, iconos de línea) ===== */
+.ic{display:block;flex:none}
+.sobar{display:flex;gap:8px}
+.msgb{display:grid;place-items:center;color:var(--mo)}
+.tb .tbn{position:absolute;top:3px;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#e63946;color:#fff;font:700 10px/17px system-ui;font-style:normal;display:none;justify-content:center;border:2px solid var(--card);box-sizing:content-box}
+button.mini{width:auto;margin:0;padding:7px 12px;font-size:13px;border-radius:11px}
+.primary.mini{display:inline-block}
+.subseg{display:flex;gap:8px;margin:12px 0 10px;overflow-x:auto}
+.subseg button{padding:7px 14px;border-radius:99px;background:var(--be3);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--mute);white-space:nowrap}
+.subseg button.on{background:var(--pk);border-color:var(--pk2);color:#4a3629}
+.reels{height:calc(100dvh - 330px);min-height:420px;max-height:640px;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:26px;box-shadow:0 10px 26px rgba(138,106,86,.18);scrollbar-width:none;overscroll-behavior:contain}
+.reels::-webkit-scrollbar{display:none}
+.rl{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;color:#fff}
+.rlb{position:absolute;inset:0;background:linear-gradient(160deg,var(--c),#5b4636)}
+.rlb img{width:100%;height:100%;object-fit:cover;display:block}
+.rlg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.72))}
+.rlt{position:absolute;left:16px;right:78px;bottom:16px}
+.rlt h3{margin:0 0 4px;font-size:24px;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.rlm{font-size:13.5px;opacity:.92}
+.rlg2{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rlg2 span{font-size:11.5px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.2);backdrop-filter:blur(4px)}
+.rlf{display:flex;align-items:center;gap:5px;font-size:12.5px;margin-bottom:8px;color:#ffd5df}
+.rlv{padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.92);color:#4a3629;font-weight:700;font-size:13.5px}
+.rl .new{position:absolute;top:-34px;left:0;margin:0}
+.rls{position:absolute;right:10px;bottom:16px;display:flex;flex-direction:column;gap:12px}
+.rb{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.rb.on{background:#fff;color:#e63946}
+.nbn{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:45;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.18);font-weight:600;transform:translateY(-130%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1)}
+.nbn.on{transform:none}.nbn span{flex:1}
+#toast .tx{width:24px;height:24px;border-radius:50%;padding:0;text-decoration:none;opacity:.7;font-weight:600}
+.prow{display:flex;align-items:center;gap:10px;padding:9px 4px}.prow+.prow{border-top:1px solid var(--line)}
+.prow .frn{flex:1;min-width:0;display:grid;font-size:14.5px}.prow .frn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plist{padding:6px 12px}.card.plist{padding:6px 12px}
+.prow.unr{background:linear-gradient(90deg,rgba(236,157,176,.18),transparent);border-radius:12px}
+.nic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--be3);color:var(--mo);flex:none}
+.lkic{display:inline-flex;vertical-align:-2px;color:var(--mute)}
+.frs{display:flex;align-items:center;gap:3px;color:var(--mo);font-size:14px}
+.okt{color:var(--gr-d)}
+.pfn{margin-top:10px}
+.swrow{display:flex;align-items:center;gap:12px;padding:10px 0}.swrow>div{flex:1}.swrow+.swrow{border-top:1px solid var(--line)}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--be3);border:1px solid var(--line);position:relative;flex:none;transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .2s}
+.sw.on{background:var(--gr-d);border-color:var(--gr-d)}.sw.on i{transform:translateX(20px)}
+.grid3t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid3t input{padding:9px 6px;font-size:15px}
+.grid2{display:grid;gap:8px}
+.res .av{margin-right:2px}
+.avb i svg{display:block}
+.card.empty{text-align:center}
+.ghost .ic,.primary .ic{display:inline-block;vertical-align:-4px;margin-right:4px}
 </style>
 </head>
 <body>
@@ -468,14 +550,17 @@ details.tip2 p{font-size:13.5px;margin:6px 0}
 <div id="sheet" class="sheet"></div>
 <div id="toast"></div>
 <input type="file" id="ph" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="pf" accept="image/*" style="display:none">
+<input type="file" id="af" accept="image/*" style="display:none">
 <input type="file" id="bc" accept="image/*" capture="environment" style="display:none">
 <div id="cel"></div>
 <div id="fest"></div>
 
 <script>
+const SOCIAL=null;
 // ===== Variante LuDi (iPhone de Lu): ajustes, datos y textos propios. El código general está en core/. =====
 const VAR={
-  app:"LuDi",version:"1.2",platform:"ios",name:"Lu",storage:"lufit.v1",
+  app:"LuDi",version:"1.3",platform:"ios",name:"Lu",storage:"lufit.v1",
   goals:{k:1700,p:100,c:200,f:55,fi:28,water:2000,steps:9000},   // plan del PDF luuhscious
   gain:0,goalTxt:"perder grasa despacio",dayAll:"full",setup:false,
   place:{name:"Puerto Real",viewbox:"-6.32,36.62,-6.07,36.44"},
@@ -593,6 +678,7 @@ VAR.usual=[
   ["☕","Café con leche"],["🌾","Café con leche de avena"],["🫖","Té negro"],["🥛","Té negro con leche"],["🍵","Té a secas","Té a secas o infusión"],
   ["🥣","Yogur griego con avena y fruta"],["🥑","Tostadas con huevo y aguacate","Tostadas integrales con huevo y aguacate"],["🍎","Fruta y frutos secos"],["🍊","Zumo de naranja"],["💧","Agua"]
 ];
+CHANGES.unshift(["1.3","30 nov",[]]);CHANGES[0][2].push("Pestaña Social estilo Instagram: feed, perfil con foto y descripción, cuenta privada y publicaciones con foto", "Recetas en formato reels: para ti, las que te gustan y las que les gustan a tus amigos; aprende de tus gustos", "Buscar personas, seguir con QR o código, solicitudes y mensajes privados", "Notificaciones con corazón, número en la pestaña y avisos al móvil; recordatorios de comida y de recetas nuevas, silenciables", "Los avisos y mensajes se cierran con ✕");
 CHANGES[0][2].push("Buscador en Plan, “Hoy podrías comer…” y tu “Lo de siempre”","Más comidas y 15 recetas nuevas: bowls, wraps, boniato relleno, overnight oats…");
 
 DESAYUNOS.push(
@@ -1514,7 +1600,7 @@ function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1000;return h
 function rec(r){return combo(r.n,ingsFor("r:"+r.id,r.ings),isMod("r:"+r.id))}
 
 // ===== Racha y logros secretos =====
-function ensure(){S.rmod=S.rmod||{};S.ach=S.ach||{};S.gym=S.gym||{};S.gym.log=S.gym.log||[];S.gym.last=S.gym.last||{}}
+function ensure(){S.soc=S.soc||{on:0,share:1};S.rmod=S.rmod||{};S.ach=S.ach||{};S.gym=S.gym||{};S.gym.log=S.gym.log||[];S.gym.last=S.gym.last||{}}
 const FLAMES=[[0,"#b8a99b","#d8ccc0"],[1,"#ff9f2e","#ffd65c"],[3,"#ff7a1a","#ffc23d"],[7,"#ff4d4d","#ff9a3c"],[14,"#ff4f8b","#ffa24d"],[30,"#b05cff","#ff7ab8"],[60,"#3aa0ff","#8be0ff"],[100,"#22d6c4","#e6fffb"]];
 const flameTier=n=>FLAMES.reduce((a,f,j)=>n>=f[0]?j:a,0);
 function runs(fn){ // días seguidos que cumplen fn, acabando hoy (o ayer, si hoy aún no cuenta); y la mejor racha
@@ -1573,7 +1659,7 @@ let achT=0;
 function achCheck(){
   ensure();const c=achCtx(),fresh=[];
   for(const a of ACH)if(!S.ach[a[0]]&&a[4](c)){S.ach[a[0]]=today();fresh.push(a)}
-  if(!fresh.length)return;save();
+  if(!fresh.length)return;save();socAch(fresh);
   const show=()=>{if($("#fest").className==="on"||sheet){achT=setTimeout(show,1500);return}
     fest("🏆","Logro secreto"+(fresh.length>1?"s":"")+" desbloqueado"+(fresh.length>1?"s":""),fresh.length===1?fresh[0][1]+" "+fresh[0][2]+" · "+fresh[0][3]:fresh.map(a=>a[1]+" "+a[2]).join(" · "))};
   clearTimeout(achT);achT=setTimeout(show,3600);
@@ -1658,15 +1744,15 @@ function moodInsights(){
 }
 
 // ===== Vistas =====
-const ICON={hoy:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',prog:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',coach:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',set:'<path d="M5 8h14M5 16h14"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/>'};
-const TABS=[["hoy","Hoy"],["plan","Plan"],["prog","Progreso"],["coach","Entrenador"],["set","Ajustes"]];
+const ICON={social:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6-.3 4.8 1.4 4.8 4.3"/>',hoy:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',prog:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',coach:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',set:'<path d="M5 8h14M5 16h14"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/>'};
+const TABS=[["hoy","Hoy"],["plan","Plan"],["prog","Progreso"],["coach","Entrenador"],["social","Social"],["set","Ajustes"]];
 let tabsBuilt=false;
 function drawTabs(){
   const nav=$("#tb");
-  if(!tabsBuilt){nav.innerHTML='<i class="pill"></i>'+TABS.map(([k,l])=>`<button data-a="tab" data-v="${k}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}<i class="dot"></i></button>`).join("");tabsBuilt=true}
+  if(!tabsBuilt){nav.innerHTML='<i class="pill"></i>'+TABS.map(([k,l])=>`<button data-a="tab" data-v="${k}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}<i class="dot"></i><i class="tbn"></i></button>`).join("");tabsBuilt=true}
   const i=TABS.findIndex(t=>t[0]===tab);
   nav.querySelector(".pill").style.transform="translateX("+i*100+"%)";
-  nav.querySelectorAll("button").forEach((b,j)=>{b.classList.toggle("on",j===i);const d=b.querySelector(".dot");if(d)d.style.display=(TABS[j][0]==="set"&&S.seen!==VERSION)?"block":"none"});
+  nav.querySelectorAll("button").forEach((b,j)=>{b.classList.toggle("on",j===i);const d=b.querySelector(".dot");if(d)d.style.display=((TABS[j][0]==="set"&&S.seen!==VERSION))?"block":"none";const q=b.querySelector(".tbn");if(q){const n=TABS[j][0]==="social"?socBadge():0;q.textContent=n>9?"9+":n;q.style.display=n?"flex":"none"}});
 }
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function bar(v,max,col,id){return`<div class="bar"><i ${id?`id="${id}" `:""}style="width:${Math.min(100,max?v/max*100:0)}%;background:${col}"></i></div>`}
@@ -1708,8 +1794,8 @@ function vHoy(){
   const wk=(x.work||[]).map((w,i)=>`<div class="it"><div class="n"><b>${esc(w.t)}</b><span>${w.m} min</span></div><button class="x" data-a="delw" data-i="${i}" aria-label="Quitar">✕</button></div>`).join("");
   const st=x.steps||0,smax=Math.max(Math.round(g.steps*1.6/500)*500,Math.ceil(st/500)*500),sp=Math.min(100,st/smax*100);
   const extra=[x.act?"🔥 "+x.act+" kcal activas":"",x.sleep?"😴 "+x.sleep+" h de sueño":""].filter(Boolean).join(" · ");
-  return`${cur===today()?`<div class="hi">${greet()}</div>`:""}<div class="top"><button class="tt" data-a="cal" aria-label="Abrir calendario"><span class="h1">${dayLabel(cur)}<span class="caret">▾</span></span><span class="sub">${dateLabel(cur)}${dayAll(cur)?'<span class="okb">✓ día completo</span>':h.k?'<span class="okb soft">✓ calorías</span>':""}</span></button><div class="topr"><button class="streak ${sk.n?"":"off"}" data-a="racha" aria-label="Tu racha: ${sk.n} días">${flameSvg(sk.n)}<b>${sk.n}</b></button><div class="nav"><button data-a="day" data-v="-1" aria-label="Día anterior">‹</button><button data-a="day" data-v="1" aria-label="Día siguiente">›</button></div></div></div>
-${S.seen!==VERSION?`<button class="card news" data-a="news">✨ Novedades de la versión ${VERSION}: toca para verlas</button>`:""}
+  return`${cur===today()?`<div class="hi">${greet()}</div>`:""}<div class="top"><button class="tt" data-a="cal" aria-label="Abrir calendario"><span class="h1">${dayLabel(cur)}<span class="caret">▾</span></span><span class="sub">${dateLabel(cur)}${dayAll(cur)?'<span class="okb">✓ día completo</span>':h.k?'<span class="okb soft">✓ calorías</span>':""}</span></button><div class="topr">${msgBtn()}<button class="streak ${sk.n?"":"off"}" data-a="racha" aria-label="Tu racha: ${sk.n} días">${flameSvg(sk.n)}<b>${sk.n}</b></button><div class="nav"><button data-a="day" data-v="-1" aria-label="Día anterior">‹</button><button data-a="day" data-v="1" aria-label="Día siguiente">›</button></div></div></div>
+${S.seen!==VERSION?`<div style="position:relative"><button class="card news" data-a="news">✨ Novedades de la versión ${VERSION}: toca para verlas</button><button class="xdis" data-a="newsx" aria-label="Cerrar">✕</button></div>`:""}
 ${sec("Qué toca hoy")}
 ${coachCard(c)}
 ${S.gain?threeMeals(x):""}
@@ -1763,7 +1849,7 @@ function menuSearch(q){
   const body=(wk?`<h2>En la semana</h2>${wk}`:"")+sec("Desayunos",DESAYUNOS.concat(CAFES),"desayuno")+sec("Meriendas",MERIENDAS,"merienda")+sec("Postres y extras",POSTRES,"extras")+(()=>{const r=IDEAS.filter(i=>hit(q,i[0],ingTxt(i[1]))).map(i=>menuRow(i[0],i[1],i[2])).join("");return r?`<h2>Más ideas</h2>`+r:""})();
   return body?`<div class="card" style="margin-top:10px">${body}</div>`:`<div class="sub" style="margin:14px 4px">No encuentro nada con “${esc(q)}” en el menú. Prueba con otra palabra (pollo, pasta, yogur…).</div>`;
 }
-function planBody(){return pseg==="menu"?pMenu():pseg==="rec"?pRec():pMias()}
+function planBody(){return pseg==="menu"?pMenu():pMias()}
 function pMenu(){
   if(pw===null)pw=dow(cur);
   if(plq.trim())return menuSearch(plq.trim());
@@ -1793,19 +1879,6 @@ function unlockSync(){
   const fresh=[];for(let i=0;i<days*((VAR.unlock||{perDay:2}).perDay);i++){const lock=RECETAS.filter(r=>!S.unl.ids.includes(r.id)).sort((a,b)=>score(b)-score(a));if(!lock.length)break;S.unl.ids.push(lock[0].id);fresh.push(lock[0].id)}
   S.unl.d=t0;S.unl.fresh=fresh;save();
 }
-function pRec(){
-  if(plq.trim()){const q=plq.trim(),w0=tagW(),ids0=(S.unl&&S.unl.ids)||[],l=RECETAS.filter(r=>ids0.includes(r.id)&&hit(q,r.n,r.tags.join(" "),ingTxt(r.ings)));return l.length?l.map(r=>recCard(r,w0)).join(""):`<div class="sub" style="margin:14px 4px">No encuentro recetas con “${esc(q)}”. Cada día se desbloquean nuevas según tus gustos.</div>`}
-  const w=tagW(),jit=r=>hash(r.id+today())*.4,sc=r=>r.tags.reduce((s,t)=>s+(w[t]||0),0)+jit(r)+(["comida","cena"].includes(r.slot)&&rec(r).p>=28?.3:0);
-  const ids=(S.unl&&S.unl.ids)||[],fresh=(S.unl&&S.unl.fresh)||[],vis=RECETAS.filter(r=>ids.includes(r.id)),left=RECETAS.length-vis.length;
-  const ok=vis.filter(r=>S.likes[r.id]!==-1&&(rf==="todo"||(rf==="nuevas"?fresh.includes(r.id):r.slot===rf))).sort((a,b)=>sc(b)-sc(a)),no=vis.filter(r=>S.likes[r.id]===-1);
-  const net={};for(const [id,v] of Object.entries(S.likes)){const r=RECETAS.find(x=>x.id===id);if(r)r.tags.forEach(t=>{net[t]=(net[t]||0)+v})}
-  const like=Object.entries(net).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,4).map(a=>a[0]),dis=Object.entries(net).filter(([,v])=>v<0).sort((a,b)=>a[1]-b[1]).slice(0,3).map(a=>a[0]);
-  const chips=[["todo","Todo"],["nuevas","✨ Nuevas"+(fresh.length?" ("+fresh.length+")":"")],["desayuno","Desayuno"],["comida","Comida"],["cena","Cena"],["merienda","Merienda"]];
-  return`<div class="card" style="margin-top:10px"><b>🧠 Tus gustos</b><p class="sub" style="margin-top:4px">${like.length||dis.length?(like.length?"Te gustan: "+like.join(", ")+". ":"")+(dis.length?"Evito: "+dis.join(", ")+".":""):"Dale 👍 o 👎 a las recetas y las sugerencias se irán ajustando a ti."}</p><p class="sub" style="margin-top:6px">${TX.unlockText}${left?" Quedan "+left+" por descubrir.":" Ya has descubierto todas por ahora."}</p></div>
-<div class="chips" style="margin-top:12px">${chips.map(([k,l])=>`<button class="chip ${rf===k?"on":""}" data-a="rf" data-v="${k}">${l}</button>`).join("")}</div>
-${ok.slice(0,40).map(r=>recCard(r,w)).join("")||'<div class="sub">No hay recetas en esta categoría por ahora.</div>'}
-${no.length?acc("noqt","No me gustan ("+no.length+")",no.map(r=>`<div class="pl"><div class="h"><div><b>${esc(r.n)}</b></div><button class="add2" data-a="like" data-id="${r.id}">Recuperar</button></div></div>`).join("")):""}`;
-}
 function pMias(){
   const qq=plq.trim(),mine=qq?S.recipes.filter(r=>hit(qq,r.n,ingTxt(r.ings||[]))):S.recipes;
   const rc=mine.map(r=>{const t=recTot(r),s=r.serv||1;return`<div class="pl"><div class="h"><div><b>${esc(r.n)}</b><div class="ing">${r0(t.k/s)} kcal · P ${r0(t.p/s)} · C ${r0(t.c/s)} · G ${r0(t.f/s)} · Fib ${r1(t.fi/s)} por ración</div></div><div class="acts"><button class="add2" data-a="recadd" data-id="${r.id}">Añadir</button><button class="x" data-a="shrec" data-mid="${r.id}" aria-label="Pasar a un amigo">📤</button><button class="x" data-a="redit" data-id="${r.id}" aria-label="Editar">✎</button><button class="x" data-a="recdel" data-id="${r.id}" aria-label="Borrar">✕</button></div></div></div>`}).join("");
@@ -1813,7 +1886,7 @@ function pMias(){
 }
 function coachCard(c){const k=today()+"|"+c[1];if(S.dis&&S.dis[k])return"";return`<div class="card coach dz"><button class="xdis" data-a="dis" data-k="${esc(k)}" aria-label="Cerrar">✕</button><div class="em">${c[0]}</div><div><b>${esc(c[1])}</b><p>${esc(c[2])}</p></div></div>`}
 function planMsg(){const k=today()+"|plan";if(S.dis&&S.dis[k])return"";const p=PLAN[(dow(today())+1)%7];return`<div class="card coach dz"><button class="xdis" data-a="dis" data-k="${k}" aria-label="Cerrar">✕</button><div class="em">🗓️</div><div><b>Mañana: ${esc(p.comida[0])}</b><p>Cena: ${esc(p.cena[0])}.${TX.planTip?" "+esc(TX.planTip):""}</p></div></div>`}
-function vPlan(){return`<h1>Plan</h1>${planMsg()}<div class="seg">${[["menu","Menú"],["rec","Para ti"],["mias","Mis recetas"]].map(([k,l])=>`<button data-a="pseg" data-v="${k}" class="${pseg===k?"on":""}">${l}</button>`).join("")}</div>
+function vPlan(){return`<h1>Plan</h1>${planMsg()}<div class="seg">${[["menu","Menú"],["mias","Mis recetas"]].map(([k,l])=>`<button data-a="pseg" data-v="${k}" class="${pseg===k?"on":""}">${l}</button>`).join("")}</div>
 <div class="srch"><span aria-hidden="true">🔍</span><input id="plq" type="search" enterkeyhint="search" autocomplete="off" placeholder="${pseg==="menu"?"Buscar en el menú (pollo, pasta, yogur…)":pseg==="rec"?"Buscar recetas…":"Buscar en mis recetas…"}" value="${esc(plq)}"><button class="x" data-a="plqclr" aria-label="Borrar búsqueda" style="${plq?"":"display:none"}">✕</button></div><div id="plres">${planBody()}</div>`}
 
 function measCard(){
@@ -1962,7 +2035,7 @@ function view(){
   const dx=go==="r"?1:go==="l"?-1:go==="t"?Math.sign(fxDx):0;
   if(go&&dx){old=document.createElement("div");old.className="appo";old.innerHTML=a.innerHTML;old.style.top=(-sy)+"px";document.body.appendChild(old)}
   if(!go)a.className="";
-  a.innerHTML=tab==="hoy"?vHoy():tab==="plan"?vPlan():tab==="prog"?vProg():tab==="coach"?vCoach():vSet();
+  a.innerHTML=tab==="hoy"?vHoy():tab==="plan"?vPlan():tab==="prog"?vProg():tab==="coach"?vCoach():tab==="social"?vSocial():vSet();
   if(go){
     [...a.children].forEach((c,i)=>c.style.setProperty("--i",Math.min(i,9)));
     a.style.setProperty("--dx",(dx*90)+"px");a.className="";void a.offsetWidth;a.className=(dx?"slide-in":"fx-t")+" fxr";
@@ -1971,6 +2044,8 @@ function view(){
     clearTimeout(fxT);fxT=setTimeout(()=>{a.className=""},1300);fx=null;
   }
   if(chkOn){chk();achCheck()}
+  if(socOn())socSync().catch(()=>{});
+  if(tab==="social"){if(soc.seg==="recetas")reelsWatch();if(Date.now()-(soc.lastSeg||0)>20000){soc.lastSeg=Date.now();segLoad(soc.seg)}}
 }
 
 // ===== Hojas (añadir, calendario, recetas, compra, escáner…) =====
@@ -2037,6 +2112,15 @@ function drawSheet0(){
   else if(md==="setup")h=shSetup();
   else if(md==="rem")h=shRem();
   else if(md==="importr")h=shHead("📥 Receta de un amigo")+`<div class="sub">Pega aquí el mensaje que te han pasado (el que acaba en un código largo entre ~).</div><textarea id="irt" placeholder="Pega aquí…" style="min-height:140px;margin-top:8px"></textarea><button class="primary" data-a="importgo">Guardar receta</button><button class="ghost" style="width:100%;margin-top:8px" data-a="close">Cancelar</button>`;
+  else if(md==="chat")h=shChat();
+  else if(md==="inbox")h=shInbox();
+  else if(md==="notifs")h=shNotifs();
+  else if(md==="notifset")h=shNotifSet();
+  else if(md==="editprof")h=shEditProf();
+  else if(md==="prof")h=shProf();
+  else if(md==="myqr")h=shMyQr();
+  else if(md==="qrscan")h=shQrScan();
+  else if(md==="newpost")h=shNewPost();
   else if(md==="scan")h=shScan();
   else if(md==="ipick")h=shHead("Añadir ingrediente")+`<input id="rq" placeholder="Busca un alimento…" autocomplete="off" value="${esc(sheet.rq||"")}"><div class="res" id="rres"></div><button class="ghost" style="width:100%;margin-top:10px" data-a="close">Cancelar</button>`;
   else if(md==="rpick")h=shHead("Añadir ingrediente")+`<input id="rq" placeholder="Busca un alimento…" autocomplete="off" value="${esc(sheet.rq||"")}"><div class="res" id="rres"></div><button class="ghost" style="width:100%;margin-top:10px" data-a="rcreate">No está: crear alimento</button><button class="ghost" style="width:100%;margin-top:8px" data-a="rback">Volver a la receta</button>`;
@@ -2057,6 +2141,7 @@ function drawSheet0(){
   if(md==="rpick")drawRes("rq","rres","rpickfood");
   if(md==="ipick")drawRes("rq","rres","ipickfood");
   if(md==="receta")updRec();
+  if(md==="qrscan")qrStart();
   if(sheet.sel&&!["receta","scan"].includes(md))prev();
 }
 // "Lo de siempre": la variante pone lo que cada persona toma (emoji, nombre que se ve, y el alimento/plato al que apunta); además se aprenden los hábitos.
@@ -2075,7 +2160,7 @@ function prev(){const f=sheet.sel,p=$("#prev");if(!p)return;const q0=$("#qtr");i
 function updRec(){const r=sheet.rec;if(!r)return;const t=recTot(r),s=parseFloat(r.serv)||1;r.ings.forEach((i,j)=>{const e=$("#rm"+j);if(e)e.textContent=r0(i.k*i.g/100)+" kcal · P "+r0(i.p*i.g/100)+" · C "+r0(i.c*i.g/100)+" · G "+r0(i.f*i.g/100)});const p=$("#rtot");if(p)p.innerHTML=[["kcal",t.k/s],["proteína",t.p/s],["hidratos",t.c/s],["grasas",t.f/s],["fibra",t.fi/s]].map(([l,v])=>`<div><b>${l==="fibra"?r1(v):r0(v)}</b><span>${l}</span></div>`).join("")}
 
 function put(slot,e){const m=W(cur).meals;(m[slot]||(m[slot]=[])).push(e);save()}
-function toast(msg,fn){const t=$("#toast");undo=fn||null;t.innerHTML=esc(msg)+(fn?'<button data-a="undo">Deshacer</button>':"");t.className="on";clearTimeout(toastT);toastT=setTimeout(()=>{t.className="";undo=null},4500)}
+function toast(msg,fn){const t=$("#toast");undo=fn||null;t.innerHTML="<span>"+esc(msg)+"</span>"+(fn?'<button data-a="undo">Deshacer</button>':"")+'<button class="tx" data-a="tclose" aria-label="Cerrar">✕</button>';t.className="on";clearTimeout(toastT);toastT=setTimeout(()=>{t.className="";undo=null},4500)}
 function planFind(n){const all=[].concat(Object.values(PLAN).flatMap(p=>[p.comida,p.cena]),DESAYUNOS,CAFES,MERIENDAS,POSTRES,IDEAS.map(i=>[i[0],i[1]]));return all.find(a=>a[0]===n)}
 function ingOf(f,g){return{n:f.n,g,k:f.k,p:f.p,c:f.c,f:f.f,fi:f.fi}}
 
@@ -2270,7 +2355,7 @@ function startSplash(){
   }
   splashT=setTimeout(closeSplash,played?3100:2300);
 }
-const SM={shrec:"tick",shday:"tick",importgo:"add",importr:"open",clrmeals:"del",clrw:"del",clrs:"del",dis:"tick",add:"open",addw:"open",cal:"open",compra:"open",shopscan:"open",rnew:"open",redit:"open",savemeal:"open",close:"close",festclose:"tick",addsel:"add",planadd2:"add",radd:"add",rsave:"add",csave:"add",iaadd:"add",slotadd:"add",recslot:"add",smsave:"add",shopadd:"add",shopfound:"add",shopname:"add",repeat:"add",rsaveR:"add",ing2shop:"add",placesave:"add",placeremote:"add",placenew:"add",msave:"add",shareweek:"add",del:"del",delw:"del",recdel:"del",shopxdel:"del",rdel:"del",like:"like",nolike:"dislike",placeopen:"open",placescan:"open",placeback:"close",placeitem:"tick",cday:"tick",cm:"tick",setyear:"tick",setmonth:"tick",cview:"tick",unit:"tick",mult:"tick",pw:"tick",rf:"tick",wt:"tick",sch:"tick",undo:"tick",smode:"tick",shop:"tick",shopx:"tick"};
+const SM={socjoin:"open",socadd:"add",socsend:"add",socsendrec:"add",socsave:"add",soccopy:"tick",socopen:"open",socshare:"tick",msgs:"open",sseg:"tick",postlike:"like",postsend:"add",postnew:"open",myqr:"open",qrscan:"open",socprof:"open",shrec:"tick",shday:"tick",importgo:"add",importr:"open",clrmeals:"del",clrw:"del",clrs:"del",dis:"tick",add:"open",addw:"open",cal:"open",compra:"open",shopscan:"open",rnew:"open",redit:"open",savemeal:"open",close:"close",festclose:"tick",addsel:"add",planadd2:"add",radd:"add",rsave:"add",csave:"add",iaadd:"add",slotadd:"add",recslot:"add",smsave:"add",shopadd:"add",shopfound:"add",shopname:"add",repeat:"add",rsaveR:"add",ing2shop:"add",placesave:"add",placeremote:"add",placenew:"add",msave:"add",shareweek:"add",del:"del",delw:"del",recdel:"del",shopxdel:"del",rdel:"del",like:"like",nolike:"dislike",placeopen:"open",placescan:"open",placeback:"close",placeitem:"tick",cday:"tick",cm:"tick",setyear:"tick",setmonth:"tick",cview:"tick",unit:"tick",mult:"tick",pw:"tick",rf:"tick",wt:"tick",sch:"tick",undo:"tick",smode:"tick",shop:"tick",shopx:"tick"};
 function clickSound(a,v){
   if(a==="tab")sfx("tab",{i:TABS.findIndex(t=>t[0]===v),d:Math.sign(fxDx)||1});
   else if(a==="day")sfx("slide",+v);
@@ -2313,6 +2398,326 @@ function shrink(file,max){return shrinkImg(file,max).then(cv=>cv.toDataURL("imag
 async function iaCalc(){const s=sheet;if(s.busy)return;s.busy=true;s.err="";drawSheet();try{const r=await ai({mode:"log",text:s.text||"",image:s.img?{media_type:"image/jpeg",data:s.img}:null,context:aiCtx()});s.items=(r.items||[]).map(i=>({n:String(i.n||"Comida"),q:String(i.q||"IA"),k:+i.k||0,p:+i.p||0,c:+i.c||0,f:+i.f||0,fi:+i.fi||0}));s.note=r.note||"";if(!s.items.length)s.err="No he podido calcular nada. Prueba a describirlo con más detalle."}catch(e){s.err="No he podido conectar. Inténtalo en un rato."}s.busy=false;if(sheet===s)drawSheet()}
 async function chatSend(txt){S.chat.push({r:"u",t:txt});S.chat=S.chat.slice(-20);save();chatBusy=true;view();try{const r=await ai({mode:"chat",messages:S.chat.slice(-10).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t})),context:aiCtx()});S.chat.push({r:"a",t:r.text||"…"})}catch(e){S.chat.push({r:"a",t:"No he podido conectar ahora mismo. Prueba en un rato."})}chatBusy=false;save();if(tab==="coach")view()}
 
+// ===== Generador de QR mínimo (versiones 1-3, corrección L, modo byte, máscara 0) para el código de amigo =====
+const QR=(()=>{
+  const EXP=new Array(512),LOG=new Array(256);let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11d}for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+  const mul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+  function rs(data,n){let g=[1];for(let i=0;i<n;i++){const ng=new Array(g.length+1).fill(0);for(let j=0;j<g.length;j++){ng[j]^=g[j];ng[j+1]^=mul(g[j],EXP[i])}g=ng}
+    const res=new Array(n).fill(0);for(const d of data){const f=d^res[0];res.shift();res.push(0);if(f)for(let j=0;j<n;j++)res[j]^=mul(g[j+1],f)}return res}
+  const VER=[null,{n:21,d:19,e:7,al:[]},{n:25,d:34,e:10,al:[6,18]},{n:29,d:55,e:15,al:[6,22]}];
+  function bits(text){const b=[...new TextEncoder().encode(text)];let v=1;while(v<3&&b.length>[0,17,32,53][v])v++;if(b.length>[0,17,32,53][v])return null;
+    const V=VER[v],out=[];const put=(val,len)=>{for(let i=len-1;i>=0;i--)out.push((val>>i)&1)};
+    put(4,4);put(b.length,8);b.forEach(c=>put(c,8));const cap=V.d*8;for(let i=0;i<4&&out.length<cap;i++)out.push(0);while(out.length%8)out.push(0);
+    const data=[];for(let i=0;i<out.length;i+=8){let c=0;for(let j=0;j<8;j++)c=(c<<1)|out[i+j];data.push(c)}
+    for(let p=0;data.length<V.d;p++)data.push(p%2?0x11:0xEC);
+    return{v,V,cw:data.concat(rs(data,V.e))}}
+  const fmt=m=>{const d=(1<<3)|m;let r=d<<10;for(let i=14;i>=10;i--)if(r&(1<<i))r^=0x537<<(i-10);return((d<<10)|r)^0x5412};
+  function matrix(text){
+    const q=bits(text);if(!q)return null;const n=q.V.n,M=Array.from({length:n},()=>new Array(n).fill(null));
+    const probe=(r,c)=>{for(let i=-1;i<=7;i++)for(let j=-1;j<=7;j++){if(r+i<0||r+i>=n||c+j<0||c+j>=n)continue;M[r+i][c+j]=(i>=0&&i<=6&&(j===0||j===6))||(j>=0&&j<=6&&(i===0||i===6))||(i>=2&&i<=4&&j>=2&&j<=4)}};
+    probe(0,0);probe(n-7,0);probe(0,n-7);
+    const al=q.V.al;for(const r of al)for(const c of al){if(M[r][c]!==null)continue;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)M[r+i][c+j]=Math.max(Math.abs(i),Math.abs(j))!==1}
+    for(let i=8;i<n-8;i++){if(M[i][6]===null)M[i][6]=i%2===0;if(M[6][i]===null)M[6][i]=i%2===0}
+    const f=fmt(0);for(let i=0;i<15;i++){const m=((f>>i)&1)===1;
+      if(i<6)M[i][8]=m;else if(i<8)M[i+1][8]=m;else M[n-15+i][8]=m;
+      if(i<8)M[8][n-i-1]=m;else if(i<9)M[8][15-i-1+1]=m;else M[8][15-i-1]=m}
+    M[n-8][8]=true;
+    let inc=-1,row=n-1,bit=7,by=0;
+    for(let col=n-1;col>0;col-=2){if(col===6)col--;
+      for(;;){for(let c=0;c<2;c++){if(M[row][col-c]===null){let d=false;if(by<q.cw.length)d=((q.cw[by]>>>bit)&1)===1;if((row+col-c)%2===0)d=!d;M[row][col-c]=d;bit--;if(bit===-1){by++;bit=7}}}
+        row+=inc;if(row<0||n<=row){row-=inc;inc=-inc;break}}}
+    return M}
+  function svg(text,px){const M=matrix(text);if(!M)return"";const n=M.length,z=4;let p="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(M[r][c])p+="M"+(c+z)+" "+(r+z)+"h1v1h-1z";
+    return'<svg viewBox="0 0 '+(n+2*z)+" "+(n+2*z)+'" width="'+(px||200)+'" height="'+(px||200)+'" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#1e1612"/></svg>'}
+  return{matrix,svg}
+})();
+// ===== Social: feed, personas (seguir, cuentas privadas, QR), perfil, mensajes privados =====
+// Necesita un servidor Supabase (ver social/SOCIAL_SETUP.md). SOCIAL ({url,key,vapid}) lo pone build.py desde social.config.json.
+// Sin servidor funciona la pestaña "Recetas" (descubrir recetas); lo demás explica cómo activarlo.
+const SOC=(typeof SOCIAL!=="undefined"&&SOCIAL&&SOCIAL.url&&SOCIAL.key)?SOCIAL:null;
+const SOCK="lufit.soc";
+const soc={ses:null,me:null,following:[],followers:[],requests:[],inbox:[],feed:[],mine:[],prof:null,people:[],pq:"",notifs:[],msgs:[],open:null,lastId:0,err:"",busy:false,last:0,poll:0,pick:false,seg:"feed",draft:null,qrErr:"",loaded:{}};
+try{soc.ses=JSON.parse(localStorage.getItem(SOCK)||"null")}catch(e){}
+const socSave=()=>{try{localStorage.setItem(SOCK,JSON.stringify(soc.ses))}catch(e){}};
+async function socFetch(path,opt){
+  const r=await fetch(SOC.url+path,opt),t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}
+  if(!r.ok)throw new Error((j&&(j.msg||j.message||j.error_description||j.error))||("Error "+r.status));
+  return j;
+}
+const socSes=j=>{soc.ses={at:j.access_token,rt:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+3000,uid:j.user&&j.user.id};socSave();return soc.ses};
+async function socAuth(){
+  const s=soc.ses,H={apikey:SOC.key,"content-type":"application/json"};
+  if(s&&s.exp>Date.now()/1000+60)return s;
+  if(s&&s.rt){try{return socSes(await socFetch("/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:H,body:JSON.stringify({refresh_token:s.rt})}))}catch(e){}}
+  return socSes(await socFetch("/auth/v1/signup",{method:"POST",headers:H,body:JSON.stringify({data:{}})}));
+}
+async function rpc(fn,args){const s=await socAuth();return socFetch("/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SOC.key,authorization:"Bearer "+s.at,"content-type":"application/json"},body:JSON.stringify(args||{})})}
+const socOn=()=>!!(SOC&&S.soc&&S.soc.on);
+const PF=()=>Object.assign({msg:true,follow:true,like:true,ach:true,rec:true,meal:true,times:{desayuno:"08:30",comida:"14:30",cena:"21:00"}},(S.soc&&S.soc.prefs)||{});
+function socDay(){const g=S.goal,d=today(),t=tot(d),x=R(d),sk=runs(dayDone);return{p_day:d,p_kcal:r0(t.k),p_goal:r0(g.k),p_steps:x.steps||0,p_water:x.water||0,p_done:!!dayDone(d),p_alldone:!!dayAll(d),p_streak:sk.n,p_share:!!S.soc.share}}
+async function socSync(force){if(!socOn())return soc.me;const now=Date.now();if(!force&&now-soc.last<40000)return soc.me;soc.last=now;const j=await rpc("me_sync",Object.assign({p_name:S.name||"Anónimo",p_app:APP},socDay()));soc.me=Object.assign(soc.me||{},j);return soc.me}
+// Contador de la pestaña Social: mensajes, solicitudes, notificaciones y recetas nuevas (cada tipo se puede silenciar en Notificaciones)
+function socBadge(){const p=PF(),m=soc.me||{};return(p.msg?+m.unread_msgs||0:0)+(p.follow?+m.requests||0:0)+((p.like||p.ach)?+m.unread_notifs||0:0)+(p.rec?localUnread():0)}
+const bellN=()=>(socOn()?(+((soc.me||{}).unread_notifs)||0)+(+((soc.me||{}).requests)||0):0)+(PF().rec?localUnread():0);
+function badgeSync(){document.querySelectorAll(".msgb .bd").forEach(e=>e.remove());const put=(sel,n)=>{if(n)document.querySelectorAll(sel).forEach(b=>b.insertAdjacentHTML("beforeend",'<i class="bd">'+n+"</i>"))};put('[data-a="msgs"]',PF().msg&&soc.me?+soc.me.unread_msgs||0:0);put('[data-a="notifs"]',bellN());drawTabs()}
+async function socLoad(){if(!socOn())return;const me=await rpc("my_profile");if(me)soc.me=Object.assign(soc.me||{},me);badgeSync()}
+async function socFeed(){if(!socOn())return;soc.feed=(await rpc("feed",{p_before:null}))||[]}
+async function socMine(){if(!socOn()||!soc.me)return;const p=await rpc("profile_of",{p_id:soc.me.id});soc.mine=(p&&p.posts)||[]}
+async function socPeople(){if(!socOn())return;const d=today(),[a,b,c]=await Promise.all([rpc("people_list",{p_kind:"following",p_day:d}),rpc("people_list",{p_kind:"followers",p_day:d}),rpc("people_list",{p_kind:"requests",p_day:d})]);soc.following=a||[];soc.followers=b||[];soc.requests=c||[]}
+const redraw=()=>{const el=$("#socres");if(el&&tab==="social"){const ps=document.activeElement&&document.activeElement.id==="ps";if(ps&&soc.seg==="buscar"){const r=$("#pres");if(r){r.innerHTML=peopleHtml();return}}el.innerHTML=socBody();if(soc.seg==="recetas")reelsWatch()}else if(tab==="social")view()};
+function segLoad(v){
+  if(v==="recetas"){reelsOpen();return}
+  if(!socOn())return;
+  (v==="feed"?socFeed():v==="buscar"?socPeople():v==="perfil"?Promise.all([socMine(),socLoad()]):socLoad()).then(redraw).catch(e=>{soc.err=e.message})
+}
+async function peopleSearch(){const q=soc.pq.trim();if(q.length<2){soc.people=[];redraw();return}try{soc.people=(await rpc("search_people",{p_q:q}))||[]}catch(e){soc.people=[]}if(soc.pq.trim()===q)redraw()}
+// cambia el estado de seguimiento de alguien en todas las listas y en su perfil abierto
+function relSet(id,rel){
+  const st=rel==="ok"?"ok":rel==="pending"?"pending":"none";
+  soc.people.forEach(p=>{if(p.id===id)p.rel=st});if(soc.prof&&soc.prof.id===id)soc.prof.rel=st;
+  return Promise.all([socLoad(),socPeople()]).then(()=>{if(sheet&&sheet.mode==="prof")drawSheet();else redraw()})
+}
+function reqDone(id){soc.requests=soc.requests.filter(p=>p.id!==id);soc.notifs.forEach(n=>{if(n.actor===id&&n.kind==="request")n.req="gone"});return Promise.all([socLoad(),socPeople()]).then(()=>{if(sheet&&sheet.mode==="notifs")drawSheet();else redraw()})}
+async function socTick(){if(!socOn()||soc.busy||document.hidden)return;soc.busy=true;try{await socSync();await socLoad();if(tab==="social"&&!sheet){if(soc.seg==="feed")await socFeed();else if(soc.seg==="buscar")await socPeople();redraw()}}catch(e){soc.err=e.message}soc.busy=false}
+setInterval(socTick,30000);
+const ago=t=>{if(!t)return"";const m=Math.round((Date.now()-new Date(t).getTime())/60000);return m<1?"ahora":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"hace "+Math.round(m/1440)+" d"};
+const COLS=["#ec9db0","#7ccb95","#b39bdf","#f0b995","#6cc4d9","#e8788f"];
+const colOf=s=>COLS[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLS.length];
+const avHtml=(a,name,sz)=>a?`<img class="av ${sz||""}" src="${a}" alt="">`:`<span class="av ${sz||""}" style="background:${colOf(name||"?")}">${esc((name||"?")[0].toUpperCase())}</span>`;
+// iconos de línea (sin emojis)
+const IC={heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',send:'<path d="M21 4L3 11l7 3 3 7z"/><path d="M10 14L21 4"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+ user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3M20 14v6h-3M14 20h.01"/>',
+ camera:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6"/>',
+ book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 20a3 3 0 0 1-3-3"/>',trash:'<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+ trend:'<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>',back:'<path d="M15 5l-7 7 7 7"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
+const ic=(k,s,f)=>`<svg class="ic" viewBox="0 0 24 24" width="${s||22}" height="${s||22}" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const msgBtn=()=>`<button class="msgb" data-a="msgs" aria-label="Mensajes">${ic("send",21)}${PF().msg&&soc.me&&+soc.me.unread_msgs?`<i class="bd">${soc.me.unread_msgs}</i>`:""}</button>`;
+
+// ---------- pestaña Social ----------
+function vSocial(){
+  const segs=[["feed","Feed"],["recetas","Recetas"],["buscar","Buscar"],["perfil","Perfil"]],nb=bellN();
+  return`<div class="soch"><h1>Social</h1><div class="sobar">${socOn()?`<button class="msgb" data-a="postnew" aria-label="Publicar">${ic("plus",21)}</button>`:""}<button class="msgb" data-a="notifs" aria-label="Notificaciones">${ic("heart",21)}${nb?`<i class="bd">${nb}</i>`:""}</button>${msgBtn()}</div></div><div class="seg seg4">${segs.map(([k,l])=>`<button data-a="sseg" data-v="${k}" class="${soc.seg===k?"on":""}">${l}</button>`).join("")}</div><div id="socres">${socBody()}</div>`;
+}
+const socBody=()=>soc.seg==="recetas"?recReels():!SOC?socOff():!socOn()?socJoin():soc.seg==="feed"?feedHtml():soc.seg==="buscar"?buscarHtml():perfilHtml();
+const socOff=()=>`<div class="card"><b>Social</b><p class="sub" style="margin-top:6px">Aquí podrás tener tu perfil con foto, subir lo que cocines, seguir a tus amigos, ver sus publicaciones, darles like y escribirles. Todavía no está activado: hace falta un servidor gratuito (se crea una sola vez; instrucciones en <b>social/SOCIAL_SETUP.md</b>).</p></div><div class="card"><b>Mientras tanto</b><p class="sub" style="margin:6px 0 10px">Puedes pasarte tu día o una receta por el chat que uséis.</p><button class="ghost" style="width:100%" data-a="shday">Compartir mi día</button><button class="ghost" style="width:100%;margin-top:8px" data-a="importr">Pegar receta de un amigo</button></div>`;
+const socJoin=()=>`<div class="card"><b>Activa Social</b><p class="sub" style="margin:6px 0 10px">Tendrás perfil, feed y mensajes con tus amigos. Se comparte solo tu nombre, tu foto, tu descripción, lo que publiques y cómo va tu día (calorías, agua, pasos y racha). Nada de peso, altura ni comidas apuntadas. Puedes hacer tu cuenta privada y dejar de compartir cuando quieras.</p><label>Tu nombre</label><input id="sn2" value="${esc(S.name||"")}" autocomplete="off" maxlength="30"><button class="primary" data-a="socjoin">Activar</button>${soc.err?`<div class="sub warn" style="margin-top:8px">${esc(soc.err)}</div>`:""}</div>`;
+
+// ---------- Feed ----------
+function postHtml(p){
+  const mine=soc.me&&p.user_id===soc.me.id;
+  return`<article class="post"><div class="poh"><button class="avb" data-a="socprof" data-id="${p.user_id}">${avHtml(p.avatar,p.name,"sm")}</button><div class="frn"><b>${esc(p.handle||p.name||"")}</b><span class="sub">${ago(p.at)}</span></div>${mine?`<button class="x" data-a="postdel" data-id="${p.id}" aria-label="Borrar">${ic("trash",16)}</button>`:""}</div>
+<img class="poi" src="${p.img}" alt="">
+<div class="pa"><button class="lk ${p.liked?"on":""}" data-a="postlike" data-id="${p.id}" aria-label="Me gusta">${ic("heart",24,p.liked)}</button>${mine?"":`<button class="lk" data-a="socopen" data-id="${p.user_id}" aria-label="Escribir">${ic("send",23)}</button>`}<span class="sp"></span>${p.recipe?`<button class="ghost mini" data-a="postrec" data-id="${p.id}">Guardar receta</button>`:""}</div>
+<div class="pc"><b>${(+p.likes||0)} Me gusta</b>${p.caption?`<div><b>${esc(p.handle||p.name||"")}</b> ${esc(p.caption)}</div>`:""}${p.recipe?`<div class="sub">Receta: ${esc(p.recipe.n)} · ${p.recipe.i.length} ingredientes</div>`:""}</div></article>`;
+}
+const feedHtml=()=>soc.feed.length?soc.feed.map(postHtml).join(""):`<div class="card empty"><b>Tu feed está vacío</b><p class="sub" style="margin:6px 0 10px">Aquí salen tus publicaciones y las de la gente que sigues. Sube una foto de lo que cocines o busca a tus amigos.</p><div class="two"><button class="ghost" data-a="postnew">Publicar una foto</button><button class="ghost" data-a="sseg" data-v="buscar">Buscar personas</button></div></div>`;
+
+// ---------- Buscar personas, QR y código ----------
+const relBtn=(p)=>p.rel==="me"?'<span class="sub">Tú</span>':p.rel==="ok"?`<button class="ghost mini" data-a="unfollow" data-id="${p.id}">Siguiendo</button>`:p.rel==="pending"?`<button class="ghost mini" data-a="unfollow" data-id="${p.id}">Solicitado</button>`:`<button class="primary mini" data-a="follow" data-id="${p.id}">Seguir</button>`;
+const personRow=(p,extra)=>`<div class="prow"><button class="avb" data-a="socprof" data-id="${p.id}">${avHtml(p.avatar,p.name,"sm")}</button><div class="frn"><b>${esc(p.handle?p.handle:p.name)}${p.is_private?` <span class="lkic">${ic("lock",13)}</span>`:""}</b><span class="sub">${esc(p.name||"")}</span></div>${extra||relBtn(p)}</div>`;
+function dayRow(f){const st=f.shared===false?"No comparte su día":f.alldone?"Día completo":f.done?"Calorías cumplidas":"En camino";return`<div class="prow"><button class="avb" data-a="socprof" data-id="${f.id}">${avHtml(f.avatar,f.name,"sm")}</button><div class="frn"><b>${esc(f.handle||f.name)}</b><span class="sub ${f.alldone||f.done?"okt":""}">${st}${f.shared===false?"":" · "+(f.kcal||0)+"/"+(f.goal||0)+" kcal"}</span></div>${f.shared===false?"":`<span class="frs">${flameSvg(f.streak||0)}<b>${f.streak||0}</b></span>`}<button class="lk" data-a="socopen" data-id="${f.id}" aria-label="Escribir">${ic("send",21)}</button></div>`}
+function buscarHtml(){
+  const q=soc.pq.trim();
+  return`<div class="srch">${ic("search",18)}<input id="ps" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" placeholder="Buscar personas por nombre o usuario" value="${esc(soc.pq)}"><button class="x" data-a="psclr" aria-label="Borrar" style="${q?"":"display:none"}">${ic("x",14)}</button></div><div id="pres">${peopleHtml()}</div>`;
+}
+function peopleHtml(){
+  const q=soc.pq.trim();
+  if(q.length>=2)return soc.people.length?`<div class="card plist">${soc.people.map(p=>personRow(p)).join("")}</div>`:'<div class="sub" style="margin:14px 4px">No encuentro a nadie con ese nombre. Prueba con su código o su QR.</div>';
+  return`<div class="card"><b>Añadir con código o QR</b><div class="grid2" style="grid-template-columns:1fr auto;margin-top:8px"><input id="fcode" placeholder="Código de tu amigo" autocomplete="off" autocapitalize="characters" maxlength="8"><button class="ghost" data-a="socadd">Añadir</button></div><div class="two" style="margin-top:8px"><button class="ghost" style="flex:1;margin:0" data-a="qrscan">${ic("camera",18)} Escanear QR</button><button class="ghost" style="flex:1;margin:0" data-a="myqr">${ic("qr",18)} Mi QR</button></div></div>
+${soc.requests.length?`<h2>Solicitudes</h2><div class="card plist">${soc.requests.map(p=>personRow(p,`<div class="two" style="margin:0"><button class="primary mini" data-a="reqok" data-id="${p.id}">Aceptar</button><button class="ghost mini" data-a="reqno" data-id="${p.id}">Rechazar</button></div>`)).join("")}</div>`:""}
+<h2>Siguiendo (${soc.following.length})</h2>${soc.following.length?`<div class="card plist">${soc.following.map(dayRow).join("")}</div>`:'<div class="sub" style="margin:6px 4px">Aún no sigues a nadie. Busca a tus amigos arriba, o escanea su QR.</div>'}
+${soc.followers.length?`<h2>Seguidores (${soc.followers.length})</h2><div class="card plist">${soc.followers.map(p=>personRow(p,p.rel==="ok"?'<span class="sub">Os seguís</span>':`<button class="primary mini" data-a="follow" data-id="${p.id}">Seguir también</button>`)).join("")}</div>`:""}`;
+}
+
+// ---------- Perfil ----------
+function perfilHtml(){
+  const sp=S.soc||{},m=soc.me||{},sk=runs(dayDone);
+  return`<div class="pfh">${avHtml(sp.av,S.name,"lg")}<div class="pfs"><div><b>${+m.nposts||0}</b><span>publicaciones</span></div><div><b>${+m.followers||0}</b><span>seguidores</span></div><div><b>${+m.following||0}</b><span>siguiendo</span></div></div></div>
+<div class="pfn"><b>${esc(S.name||"")}</b>${m.is_private?` <span class="lkic">${ic("lock",14)}</span>`:""}<div class="sub">@${esc(m.handle||"")}</div>${sp.bio?`<div style="margin-top:4px;font-size:14.5px">${esc(sp.bio)}</div>`:""}<div class="sub" style="margin-top:4px">Racha de ${sk.n} ${sk.n===1?"día":"días"}</div></div>
+<div class="two" style="margin:12px 0"><button class="ghost" data-a="editprof" style="flex:2;margin:0">Editar perfil</button><button class="ghost" data-a="myqr" style="flex:1;margin:0" aria-label="Mi QR">${ic("qr",18)}</button><button class="ghost" data-a="notifset" style="flex:1;margin:0" aria-label="Ajustes de avisos">${ic("bell",18)}</button></div>
+<div class="grid3">${soc.mine.length?soc.mine.map(p=>`<button class="gt" data-a="postview" data-id="${p.id}"><img src="${p.img}" alt=""><i>${ic("heart",11,1)} ${p.likes||0}</i></button>`).join(""):""}</div>${soc.mine.length?"":'<div class="sub" style="text-align:center;margin:16px 0">Aún no has publicado nada.</div>'}
+<div class="card"><div class="chips">${[["on","Compartir mi día"],["off","No compartir mi día"]].map(([k,l])=>`<button class="chip ${(sp.share?"on":"off")===k?"on":""}" data-a="socshare" data-v="${k}">${l}</button>`).join("")}</div><div class="sub" style="margin-top:6px">Tus seguidores ven calorías, agua, pasos y racha del día.</div><button class="ghost" style="width:100%;margin-top:10px" data-a="socleave">Salir de Social (borra mi perfil del servidor)</button></div>`;
+}
+function shEditProf(){
+  const sp=S.soc||{},m=soc.me||{};
+  return shHead("Editar perfil")+`<div style="text-align:center"><button class="avb" data-a="avpick" aria-label="Cambiar foto">${avHtml(sp.av,S.name,"lg")}<i>${ic("camera",14)}</i></button><div><button class="ghost mini" data-a="avpick">Cambiar foto de perfil</button></div></div><label>Nombre</label><input id="pn" value="${esc(S.name||"")}" maxlength="30" autocomplete="off"><label>Usuario</label><input id="ph2" value="${esc(m.handle||"")}" maxlength="20" autocomplete="off" autocapitalize="none"><label>Descripción</label><textarea id="pb" maxlength="160" placeholder="Cuéntales algo: qué te gusta cocinar, tu objetivo…" style="min-height:70px">${esc(sp.bio||"")}</textarea>
+<div class="swrow"><div><b>Cuenta privada</b><div class="sub">Solo quien tú aceptes verá tus publicaciones y tu día. Los demás verán tu foto y tu nombre.</div></div><button class="sw ${m.is_private?"on":""}" data-a="privtoggle" role="switch" aria-checked="${!!m.is_private}"><i></i></button></div><button class="primary" data-a="profsave">Guardar</button>`;
+}
+
+// ---------- hojas: mensajes, chat, perfil de alguien, QR, publicar ----------
+function shInbox(){
+  const l=soc.inbox;
+  return shHead("Mensajes")+(l.length?`<div class="res">${l.map(f=>`<button data-a="socopen" data-id="${f.id}">${avHtml(f.avatar,f.name,"sm")}<div class="n"><b>${esc(f.handle||f.name)}</b><span>${f.last?(f.last.mine?"Tú: ":"")+esc((f.last.kind==="recipe"?"Receta · ":"")+f.last.body.slice(0,40)):"Escríbele algo"}</span></div>${+f.unread?`<span class="new">${f.unread}</span>`:'<span class="ok">›</span>'}</button>`).join("")}</div>`:'<div class="sub" style="margin:14px 2px">Todavía no tienes conversaciones. Puedes escribir a quien sigues o a quien te sigue.</div>')+`<button class="ghost" style="width:100%;margin-top:10px" data-a="gosearch">Buscar personas</button>`;
+}
+function msgHtml(m,i){
+  if(m.kind==="recipe"&&m.payload)return`<div class="bub ${m.mine?"me":""}"><b>${esc(m.payload.n)}</b><div class="sub">Receta · ${m.payload.i.length} ingredientes</div>${m.mine?"":`<button class="ghost mini" style="margin-top:6px" data-a="socsave" data-i="${i}">Guardar en Mis recetas</button>`}</div>`;
+  return`<div class="bub ${m.mine?"me":""}">${esc(m.body)}</div>`;
+}
+function shChat(){
+  const f=soc.inbox.find(x=>x.id===soc.open)||soc.following.find(x=>x.id===soc.open)||{name:"Chat"};
+  return shHead(esc(f.handle||f.name))+`<div class="msgs" id="msgs">${soc.msgs.map(msgHtml).join("")||'<div class="sub" style="text-align:center;margin:20px">Aún no hay mensajes. ¡Saluda!</div>'}</div>${soc.pick?`<div class="res" style="max-height:200px;overflow:auto">${S.recipes.map(r=>`<button data-a="socsendrec" data-id="${r.id}"><div class="n"><b>${esc(r.n)}</b><span>${r.ings.length} ingredientes</span></div><span class="ok">›</span></button>`).join("")||'<div class="sub">Aún no tienes recetas propias: créalas en Plan, Mis recetas.</div>'}</div>`:""}<div class="cin"><input id="cm" placeholder="Escribe un mensaje…" autocomplete="off" maxlength="500"><button class="x" data-a="socrecpick" aria-label="Pasar una receta">${ic("book",18)}</button><button class="primary" style="margin:0;width:auto;padding:12px 16px" data-a="socsend">Enviar</button></div>`;
+}
+function chatDraw(){const el=$("#msgs");if(!el)return;const bottom=el.scrollTop+el.clientHeight>=el.scrollHeight-40;el.innerHTML=soc.msgs.map(msgHtml).join("")||'<div class="sub" style="text-align:center;margin:20px">Aún no hay mensajes. ¡Saluda!</div>';if(bottom||soc.msgs.length<2)el.scrollTop=el.scrollHeight}
+async function chatPoll(){
+  if(!sheet||sheet.mode!=="chat"||!soc.open){clearInterval(soc.poll);return}
+  try{const r=await rpc("get_msgs",{p_with:soc.open,p_after:soc.lastId})||[];if(r.length){soc.msgs.push(...r);soc.lastId=r[r.length-1].id;chatDraw()}}catch(e){}
+}
+function chatOpen(id){soc.open=id;soc.msgs=[];soc.lastId=0;soc.pick=false;sheet={mode:"chat",slot:"comida"};drawSheet();clearInterval(soc.poll);chatPoll().then(()=>{const el=$("#msgs");if(el)el.scrollTop=el.scrollHeight;socLoad()});soc.poll=setInterval(chatPoll,5000)}
+async function socSendMsg(kind,body,payload){if(!soc.open)return;try{const r=await rpc("send_msg",{p_to:soc.open,p_kind:kind,p_body:body,p_payload:payload||null});if(r&&r.ok===false)toast(r.err||"No se ha podido enviar");await chatPoll()}catch(e){toast("Sin conexión: "+e.message)}}
+function shProf(){
+  const p=soc.prof;if(!p)return shHead("Perfil")+'<div class="sub">Cargando…</div>';
+  const rb=p.rel==="me"?"":p.rel==="ok"?`<button class="ghost" style="flex:1;margin:0" data-a="unfollow" data-id="${p.id}">Siguiendo</button>`:p.rel==="pending"?`<button class="ghost" style="flex:1;margin:0" data-a="unfollow" data-id="${p.id}">Solicitado</button>`:`<button class="primary" style="flex:1;margin:0" data-a="follow" data-id="${p.id}">Seguir</button>`;
+  return shHead("@"+esc(p.handle||""))+`<div class="pfh">${avHtml(p.avatar,p.name,"lg")}<div class="pfs"><div><b>${(p.posts||[]).length}</b><span>publicaciones</span></div><div><b>${p.followers||0}</b><span>seguidores</span></div><div><b>${p.following||0}</b><span>siguiendo</span></div></div></div><div class="pfn"><b>${esc(p.name||"")}</b>${p.is_private?` <span class="lkic">${ic("lock",14)}</span>`:""}${p.bio?`<div style="margin-top:4px;font-size:14.5px">${esc(p.bio)}</div>`:""}</div>${p.rel==="me"?"":`<div class="two" style="margin:12px 0">${rb}${p.rel==="ok"?`<button class="ghost" style="flex:1;margin:0" data-a="socopen" data-id="${p.id}">Mensaje</button>`:""}</div>`}${p.locked?`<div class="card" style="text-align:center">${ic("lock",26)}<div style="margin-top:6px"><b>Esta cuenta es privada</b></div><div class="sub">Síguela para ver sus publicaciones.</div></div>`:(p.posts||[]).map(x=>postHtml(Object.assign({user_id:p.id,name:p.name,handle:p.handle,avatar:p.avatar,app:p.app},x))).join("")||'<div class="sub" style="text-align:center;margin:16px">Aún no ha publicado nada.</div>'}`;
+}
+function shMyQr(){
+  const code=soc.me&&soc.me.code||"";
+  return shHead("Mi QR")+`<div class="qrbox">${QR.svg("AMIGO:"+code,230)}</div><div class="codec" style="text-align:center"><span class="sub">o dile este código</span><div class="code">${esc(code)}</div></div><div class="two"><button class="ghost" data-a="soccopy">Copiar código</button><button class="ghost" data-a="socsharecode">Mandar</button></div><button class="primary" data-a="qrscan">Escanear el QR de otra persona</button>`;
+}
+const shQrScan=()=>shHead("Escanear QR")+`<div class="scanbox"><video id="qv" playsinline muted></video></div><div class="sub" id="qmsg" style="text-align:center;margin:8px">${soc.qrErr?esc(soc.qrErr):"Apunta al QR de tu amigo (en Social, Perfil, Mi QR)"}</div><div class="sub" style="text-align:center">¿No va la cámara? Cierra y escribe su código en Buscar.</div>`;
+async function qrStart(){
+  const v=$("#qv");if(!v)return;soc.qrErr="";let bd=null;
+  try{if("BarcodeDetector" in window){const f=await BarcodeDetector.getSupportedFormats();if(f.includes("qr_code"))bd=new BarcodeDetector({formats:["qr_code"]})}}catch(e){}
+  const done=t=>{if(scan.busy)return;scan.busy=true;stopScan();qrFound(t)};
+  try{
+    if(bd){scan.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}}});if(!sheet||sheet.mode!=="qrscan"){stopScan();return}v.srcObject=scan.stream;await v.play().catch(()=>{});
+      scan.timer=setInterval(async()=>{if(scan.busy||v.readyState<2)return;try{const r=await bd.detect(v);if(r.length)done(r[0].rawValue)}catch(e){}},250)}
+    else{await loadZX();if(!sheet||sheet.mode!=="qrscan")return;const rd=new ZXing.BrowserQRCodeReader(undefined,300);scan.reader=rd;await rd.decodeFromConstraints({video:{facingMode:"environment"}},v,r=>{if(r)done(r.getText())})}
+  }catch(e){stopScan();soc.qrErr="No puedo usar la cámara. Revisa el permiso, o escribe su código a mano.";if(sheet&&sheet.mode==="qrscan"){const m=$("#qmsg");if(m)m.textContent=soc.qrErr}}
+}
+async function qrFound(t){
+  const m=/AMIGO:([A-Za-z0-9]{4,10})/.exec(String(t||""));if(!m){toast("Ese QR no es de la app");return}
+  try{const r=await rpc("follow_user",{p_id:null,p_code:m[1]});toast(r.ok?"Ahora sigues a "+(r.name||"esa persona"):r.err);await Promise.all([socLoad(),socPeople()]);closeSheet();soc.seg="buscar";if(tab!=="social"){tab="social";fx="t";fxDx=28}view()}catch(e){toast("Sin conexión: "+e.message)}
+}
+function shNewPost(){
+  const d=soc.draft||{};
+  return shHead("Nueva publicación")+(d.img?`<img class="poi" src="${d.img}" alt="" style="border-radius:16px">`:`<div class="poi ph" style="background:var(--be3);border-radius:16px;color:var(--mute)">${ic("camera",40)}</div>`)+`<button class="ghost" style="width:100%;margin-top:8px" data-a="postpick">${d.img?"Cambiar foto":"Elegir una foto"}</button><label>Texto (opcional)</label><textarea id="pcap" maxlength="400" placeholder="¿Qué has cocinado?" style="min-height:70px">${esc(d.caption||"")}</textarea>${S.recipes.length?`<label>Adjuntar una de mis recetas (opcional)</label><select id="prc"><option value="">Ninguna</option>${S.recipes.map(r=>`<option value="${r.id}" ${String(d.rid)===String(r.id)?"selected":""}>${esc(r.n)}</option>`).join("")}</select>`:""}<button class="primary" data-a="postsend">Publicar</button>`;
+}
+// ---------- imágenes (foto de perfil y publicaciones) ----------
+document.addEventListener("change",async e=>{
+  const t=e.target;if(!t||!t.files||!t.files[0])return;
+  if(t.id==="pf"){try{const cv=await shrinkImg(t.files[0],720);soc.draft=soc.draft||{};soc.draft.img=cv.toDataURL("image/jpeg",.72)}catch(x){toast("No he podido leer la foto")}t.value="";if(sheet&&sheet.mode==="newpost")drawSheet()}
+  else if(t.id==="af"){try{const cv=await shrinkImg(t.files[0],176);S.soc.av=cv.toDataURL("image/jpeg",.8);save();if(socOn())rpc("set_profile",{p_name:null,p_bio:null,p_avatar:S.soc.av,p_handle:null,p_private:null}).catch(()=>{})}catch(x){toast("No he podido leer la foto")}t.value="";if(sheet&&sheet.mode==="editprof")drawSheet();else if(tab==="social")redraw()}
+});
+function saveRecipe(r){const ings=[];let miss=0;for(const [a,g] of r.i){const f=foodOf(a);if(f)ings.push(ingOf(f,g));else miss++}if(!ings.length){toast("Esa receta usa alimentos que no tengo");return false}S.recipes.unshift({id:S.id++,n:r.n,serv:r.s||1,ings});save();toast("Receta guardada"+(miss?" (faltan "+miss+" ingrediente"+(miss>1?"s":"")+")":""));return true}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="cm"){e.preventDefault();const t=e.target.value.trim();if(t){e.target.value="";socSendMsg("text",t)}}});
+setTimeout(()=>{if(socOn())socTick()},4000);
+// ===== Recetas estilo reels + recomendador que aprende de tus gustos =====
+// Señales: 👍/👎 (S.likes), recetas añadidas al día, recetas abiertas, veces mostrada (cansancio), hora del día y lo que les gusta a tus amigos.
+const rl={sub:"tu",list:[],fr:{},at:0,seen:{}};
+const sg=()=>{S.sig=S.sig||{a:{},v:{},i:{},t:{}};return S.sig};
+const slotNow=()=>{const h=new Date().getHours();return h<11?"desayuno":h<16?"comida":h<19?"merienda":"cena"};
+function unlocked(){unlockSync();const ids=new Set((S.unl&&S.unl.ids)||[]);return RECETAS.filter(r=>ids.has(r.id))}
+// aprende: sube (o baja) el peso de las etiquetas de esa receta
+function learn(r,k){const t=sg().t;r.tags.forEach(x=>{t[x]=Math.max(-3,Math.min(4,(t[x]||0)+k))})}
+function recScore(r){
+  const w=tagW(),g=sg(),n=Math.max(1,r.tags.length);
+  let s=r.tags.reduce((a,t)=>a+(w[t]||0)+(g.t[t]||0),0)/n*2;
+  s+=Math.min(2,(g.a[r.id]||0)*.5)+Math.min(1,(g.v[r.id]||0)*.2);
+  if(r.slot===slotNow())s+=1;
+  s-=Math.min(3,(g.i[r.id]||0)*.4);
+  s+=Math.min(2.4,(rl.fr[r.id]?rl.fr[r.id].n:0)*.8);
+  return s+hash(r.id+today())*.6;
+}
+function reelsBuild(){
+  const fr=rl.fr;let l;
+  if(rl.sub==="gus")l=RECETAS.filter(r=>S.likes[r.id]===1);
+  else if(rl.sub==="amg")l=RECETAS.filter(r=>fr[r.id]).sort((a,b)=>fr[b.id].n-fr[a.id].n);
+  else{
+    l=unlocked().filter(r=>S.likes[r.id]!==-1&&S.likes[r.id]!==1).sort((a,b)=>recScore(b)-recScore(a));
+    // ~15 % de exploración: cada 7ª tarjeta es una receta de la parte baja de la lista
+    const low=l.slice(Math.ceil(l.length/2));
+    for(let i=6;i<l.length&&low.length;i+=7){const p=low.splice(Math.floor(hash(today()+i)*low.length),1)[0],j=l.indexOf(p);if(j>i){l.splice(j,1);l.splice(i,0,p)}}
+  }
+  rl.list=l;rl.at=Date.now();
+}
+async function reelsOpen(){
+  unlockSync();if(S.unl)S.soc.recSeen=S.unl.d;save();badgeSync();
+  if(socOn()){try{rl.fr={};((await rpc("friend_recipes"))||[]).forEach(f=>{rl.fr[f.id]=f})}catch(e){}}
+  if(!rl.list.length||Date.now()-rl.at>6e5)reelsBuild();
+  redraw();
+}
+function localUnread(){const u=S.unl;return u&&(u.fresh||[]).length&&S.soc&&S.soc.recSeen!==u.d?u.fresh.length:0}
+const SUBS=[["tu","Para ti"],["gus","Te gustan"],["amg","Amigos"]];
+const whoTxt=f=>{const w=(f.who||[]).filter(Boolean);return w.length?(w.length>1?w.slice(0,-1).join(", ")+" y "+w[w.length-1]:w[0])+(f.n>w.length?" y "+(f.n-w.length)+" más":""):f.n+" amigos"};
+function reelCard(r){
+  const lk=S.likes[r.id]||0,f=rl.fr[r.id],fresh=((S.unl&&S.unl.fresh)||[]).includes(r.id),ph=FOTOS[r.id];
+  return`<section class="rl" data-id="${r.id}"><div class="rlb" style="--c:${colOf(r.id)}">${ph?`<img src="img/${r.id}.jpg" alt="" loading="lazy" onerror="this.remove()">`:""}</div><div class="rlg"></div>
+<div class="rlt">${fresh?'<span class="new">Nueva</span>':""}<h3>${esc(r.n)}</h3><div class="rlm">${r.min} min · ${macSpan("r:"+r.id,"r")} · ${slotName(r.slot).toLowerCase()}</div><div class="rlg2">${r.tags.slice(0,4).map(t=>`<span>${esc(t)}</span>`).join("")}</div>${f?`<div class="rlf">${ic("heart",13,1)} Les gusta a ${esc(whoTxt(f))}</div>`:""}<button class="rlv" data-a="rlview" data-id="${r.id}">Ver receta</button></div>
+<div class="rls"><button class="rb ${lk===1?"on":""}" data-a="rlike" data-id="${r.id}" aria-label="Me gusta">${ic("heart",26,lk===1)}</button><button class="rb ${lk===-1?"on":""}" data-a="rnope" data-id="${r.id}" aria-label="No me gusta">${ic("x",24)}</button><button class="rb" data-a="rladd" data-id="${r.id}" aria-label="Añadir a mi día">${ic("plus",26)}</button></div></section>`;
+}
+function recReels(){
+  const l=rl.list,empty={tu:"Ya has visto todo lo que te puedo sugerir ahora mismo. Cada día se desbloquean recetas nuevas.",gus:"Aún no has marcado ninguna receta con el corazón. Dale a los que te gusten y aquí quedarán guardadas.",amg:SOC?(socOn()?"Todavía a tus amigos no les ha gustado ninguna receta. Cuando marquen alguna, saldrá aquí.":"Activa Social y sigue a tus amigos para ver qué recetas les gustan."):"Aquí verás las recetas que les gustan a tus amigos cuando Social esté activado."}[rl.sub];
+  return`<div class="subseg">${SUBS.map(([k,t])=>`<button data-a="rsub" data-v="${k}" class="${rl.sub===k?"on":""}">${t}</button>`).join("")}</div>${l.length?`<div class="reels" id="reels">${l.map(reelCard).join("")}</div><div class="sub" style="text-align:center;margin:8px 0 0">Desliza hacia arriba. Cuanto más marques, mejor te las voy eligiendo.</div>`:`<div class="card empty"><p class="sub">${empty}</p></div>`}`;
+}
+// cuenta cuántas veces se ha mostrado cada receta (para no repetir siempre las mismas)
+function reelsWatch(){
+  const c=$("#reels");if(!c||!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.7){const id=e.target.dataset.id;if(!rl.seen[id]){rl.seen[id]=1;sg().i[id]=(sg().i[id]||0)+1;save()}}}),{root:c,threshold:.7});
+  c.querySelectorAll(".rl").forEach(s=>io.observe(s));
+}
+function rateSync(id){if(socOn())rpc("rate_recipe",{p_id:id,p_v:S.likes[id]||0}).catch(()=>{})}
+function reelBtns(id){const s=document.querySelector('.rl[data-id="'+id+'"]');if(!s)return;const lk=S.likes[id]||0,bs=s.querySelectorAll(".rb");
+  bs[0].classList.toggle("on",lk===1);bs[0].innerHTML=ic("heart",26,lk===1);bs[1].classList.toggle("on",lk===-1)}
+// ===== Avisos: centro de notificaciones (corazón), ajustes, avisos al móvil, recordatorios de comida =====
+const NKINDS=[["msg","Mensajes privados"],["follow","Seguidores y solicitudes"],["like","Me gusta en mis publicaciones"],["ach","Logros de mis amigos"],["rec","Recetas nuevas"],["meal","Recordatorios de comida"]];
+const nText=n=>{const a=`<b>${esc(n.handle||n.name||"Alguien")}</b>`,t=n.data&&n.data.title?esc(n.data.title):"";
+  return n.kind==="follow"?a+" ha empezado a seguirte":n.kind==="request"?a+" quiere seguirte":n.kind==="like"?"A "+a+" le ha gustado tu publicación":n.kind==="ach"?a+" ha conseguido un logro"+(t?": "+t:""):n.kind==="recipes"?"Tienes recetas nuevas para ti":t||"Novedades"};
+function shNotifs(){
+  const loc=localUnread(),l=soc.notifs;
+  const rows=(loc?[`<div class="prow"><span class="nic">${ic("book",18)}</span><div class="frn"><b>Tienes ${loc} receta${loc>1?"s":""} nueva${loc>1?"s":""}</b><span class="sub">Se desbloquean cada día</span></div><button class="ghost mini" data-a="gorecs">Verlas</button></div>`]:[]).concat(l.map(n=>{
+    const av=n.avatar||n.name?avHtml(n.avatar,n.name,"sm"):`<span class="nic">${ic(n.kind==="recipes"?"book":"bell",18)}</span>`;
+    const act=n.kind==="request"&&n.req==="pending"?`<div class="two" style="margin:0"><button class="primary mini" data-a="reqok" data-id="${n.actor}">Aceptar</button><button class="ghost mini" data-a="reqno" data-id="${n.actor}">Rechazar</button></div>`:"";
+    return`<div class="prow ${n.read?"":"unr"}">${n.actor?`<button class="avb" data-a="socprof" data-id="${n.actor}">${av}</button>`:av}<div class="frn"><span>${nText(n)}</span><span class="sub">${ago(n.at)}</span></div>${act}</div>`}));
+  return shHead("Notificaciones")+(rows.length?`<div class="plist">${rows.join("")}</div>`:'<div class="sub" style="margin:14px 2px">No hay novedades. Aquí aparecerán nuevos seguidores, solicitudes, logros de tus amigos y recetas nuevas.</div>')+`<button class="ghost" style="width:100%;margin-top:10px" data-a="notifset">${ic("gear",16)} Ajustes de avisos</button>`;
+}
+function shNotifSet(){
+  const p=PF(),ok="Notification" in window,perm=ok?Notification.permission:"denied",pushed=!!(S.soc&&S.soc.push);
+  const sw=(k,l)=>`<div class="swrow"><div><b>${l}</b></div><button class="sw ${p[k]?"on":""}" data-a="ntog" data-v="${k}" role="switch" aria-checked="${!!p[k]}"><i></i></button></div>`;
+  return shHead("Avisos")+`<div class="sub">Elige qué te avisa. Lo que silencies no suma en el número de la pestaña Social.</div><div class="card" style="margin-top:10px">${NKINDS.map(([k,l])=>sw(k,l)).join("")}</div>
+<div class="card"><b>Horas de comida</b><div class="sub" style="margin:2px 0 8px">Te aviso a estas horas si lo tienes activado.</div><div class="grid3t">${[["desayuno","Desayuno"],["comida","Comida"],["cena","Cena"]].map(([k,l])=>`<div><label>${l}</label><input type="time" class="ntm" data-k="${k}" value="${p.times[k]||""}"></div>`).join("")}</div></div>
+<div class="card"><b>Avisos en el móvil</b><div class="sub" style="margin:2px 0 8px">${pushed?"Activados en este dispositivo. Te llegarán aunque la app esté cerrada.":perm==="denied"&&ok?"Los avisos están bloqueados para esta app. Cámbialo en los ajustes del móvil.":!ok||!("PushManager" in window)?"Este navegador no admite avisos. En iPhone hay que añadir la app a la pantalla de inicio (iOS 16.4 o superior).":SOC&&SOC.vapid&&socOn()?"Recibe mensajes, solicitudes y recordatorios aunque la app esté cerrada.":"Necesitan Social activado y el servidor configurado."}</div>${pushed?`<button class="ghost" style="width:100%" data-a="pushoff">Desactivar en este móvil</button>`:`<button class="primary" style="margin:0" data-a="pushon">Activar avisos en el móvil</button>`}</div>`;
+}
+function savePrefs(){S.soc.prefs=PF();save();if(socOn())rpc("set_prefs",{p_notif:S.soc.prefs}).catch(()=>{})}
+const vapidKey=s=>{const r=atob((s+"=".repeat((4-s.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function pushOn(){
+  if(!(SOC&&SOC.vapid&&socOn())){toast("Los avisos al móvil necesitan Social activado y configurado");return}
+  if(!("serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window)){toast("Este móvil no admite avisos desde aquí. En iPhone: añade la app a la pantalla de inicio");return}
+  try{
+    if(await Notification.requestPermission()!=="granted"){toast("Sin permiso no puedo avisarte");drawSheet();return}
+    const reg=await navigator.serviceWorker.ready;
+    const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:vapidKey(SOC.vapid)});
+    const j=sub.toJSON();await rpc("save_push",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});
+    S.soc.push=1;savePrefs();toast("Avisos activados");
+  }catch(e){toast("No he podido activarlos: "+e.message)}
+  if(sheet&&sheet.mode==="notifset")drawSheet();
+}
+async function pushOff(){
+  try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await rpc("drop_push",{p_endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}}catch(e){}
+  S.soc.push=0;save();toast("Avisos desactivados en este móvil");if(sheet&&sheet.mode==="notifset")drawSheet();
+}
+// logros: se cuentan a quien te sigue (solo si compartes tu día)
+function socAch(fresh){if(socOn()&&S.soc.share)fresh.forEach(a=>rpc("report_ach",{p_title:a[2]}).catch(()=>{}))}
+// banner con ✕ (recordatorios y recetas nuevas)
+function banner(id,txt,btn,act){
+  if($("#nbn"))return;const d=document.createElement("div");d.id="nbn";d.className="nbn";
+  d.innerHTML=`<span>${txt}</span>${btn?`<button class="ghost mini" data-a="${act}">${btn}</button>`:""}<button class="x" data-a="nclose" aria-label="Cerrar">${ic("x",15)}</button>`;
+  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add("on"));setTimeout(()=>{d.classList.remove("on");setTimeout(()=>d.remove(),400)},20000);
+}
+function notifTick(){
+  if(!S.soc||document.hidden)return;
+  const p=PF(),n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"),d=today();
+  S.soc.rem=S.soc.rem||{};
+  if(p.meal&&!(S.soc.push&&socOn())){
+    for(const k of["desayuno","comida","cena"]){const t=p.times[k];
+      if(t&&hm>=t&&hm<=addMin(t,5)&&S.soc.rem[d+k]!==1&&!((R(d).meals||{})[k]||[]).length){S.soc.rem[d+k]=1;for(const o in S.soc.rem)if(o.slice(0,10)<d)delete S.soc.rem[o];save();banner("m"+k,k==="desayuno"?"Toca el desayuno":k==="comida"?"Toca comer":"Toca cenar","Apuntarlo","gotoday");return}}
+  }
+  const u=S.unl;
+  if(p.rec&&u&&(u.fresh||[]).length&&S.soc.recSeen!==u.d&&S.soc.recBan!==u.d&&!sheet){S.soc.recBan=u.d;save();banner("rec","Tienes "+u.fresh.length+" receta"+(u.fresh.length>1?"s":"")+" nueva"+(u.fresh.length>1?"s":""),"Verlas","gorecs")}
+}
+function addMin(t,m){const[h,mm]=t.split(":").map(Number),x=h*60+mm+m;return String(Math.floor(x/60)%24).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
+setInterval(notifTick,30000);setTimeout(notifTick,6000);
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("ntm")){const p=PF();p.times[t.dataset.k]=t.value;S.soc.prefs=p;S.soc.rem={};savePrefs()}});
 // ===== Eventos =====
 document.addEventListener("touchstart",()=>{au()},{passive:true}); // iOS solo muestra :active si hay un touchstart; además desbloquea el sonido (Android: solo lo segundo)
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button.chip,button.ghost,button.primary,button.add,button.add2,button.x,.pm button,.stp button,.nav button,.th,.seg button,.days button,.mood button,.yg button");if(!b||!b.closest("#app,#sheet"))return;b.classList.add("rp");const r=b.getBoundingClientRect(),p=document.createElement("span");p.className="ripple";p.style.left=(e.clientX-r.left)+"px";p.style.top=(e.clientY-r.top)+"px";b.appendChild(p);setTimeout(()=>p.remove(),600)}); // onda al tocar
@@ -2334,7 +2739,7 @@ document.addEventListener("click",e=>{
     cday(){cur=v;closeSheet();fx="f";view()},
     ctoday(){cur=today();closeSheet();fx="f";view()},
     pw(){pw=+v;view()},
-    pseg(){const o=["menu","rec","mias"];fxDx=o.indexOf(v)>o.indexOf(pseg)?1:-1;pseg=v;fx="t";view()},
+    pseg(){const o=["menu","mias"];fxDx=o.indexOf(v)>o.indexOf(pseg)?1:-1;pseg=v;fx="t";view()},
     rf(){rf=v;view()},
     water(){const x=W(cur);x.water=Math.max(0,x.water+(+v));save();view();bump(".row2 .mini:nth-child(1) .big")},
     st(){const x=W(cur);x.steps=Math.max(0,(x.steps||0)+(+v));save();view();bump(".row2 .mini:nth-child(2) .big")},
@@ -2388,8 +2793,8 @@ document.addEventListener("click",e=>{
     slotadd(){const r=S.recipes.find(r=>r.id==sheet.item);put(v,recEnt(r));closeSheet();toast("Añadido: "+r.n);view()},
     recdel(){const i=S.recipes.findIndex(r=>r.id==b.dataset.id),r=S.recipes.splice(i,1)[0];save();view();toast("Receta borrada",()=>{S.recipes.splice(i,0,r);save();view()})},
     // recetas recomendadas
-    like(){const id=b.dataset.id;if(S.likes[id]===1)delete S.likes[id];else S.likes[id]=1;save();if(sheet&&sheet.mode==="rview")drawSheet();view();toast(S.likes[id]===1?"Anotado: te gusta 👍":"Quitado")},
-    nolike(){const id=b.dataset.id;if(S.likes[id]===-1)delete S.likes[id];else S.likes[id]=-1;save();if(sheet&&sheet.mode==="rview")closeSheet();view();toast(S.likes[id]===-1?"Anotado: no te gusta 👎, te sugeriré menos así":"Quitado")},
+    like(){const id=b.dataset.id;if(S.likes[id]===1)delete S.likes[id];else S.likes[id]=1;save();rateSync(id);if(sheet&&sheet.mode==="rview")drawSheet();view();toast(S.likes[id]===1?"Anotado: te gusta 👍":"Quitado")},
+    nolike(){const id=b.dataset.id;if(S.likes[id]===-1)delete S.likes[id];else S.likes[id]=-1;save();rateSync(id);if(sheet&&sheet.mode==="rview")closeSheet();view();toast(S.likes[id]===-1?"Anotado: no te gusta 👎, te sugeriré menos así":"Quitado")},
     rview(){sheet={mode:"rview",rid:b.dataset.id,slot:"comida"};drawSheet()},
     radd(){const r=RECETAS.find(x=>x.id===b.dataset.id);put(r.slot,rec(r));if(sheet)closeSheet();toast("Añadido a "+slotName(r.slot).toLowerCase()+": "+r.n);view()},
     // compra
@@ -2448,13 +2853,63 @@ document.addEventListener("click",e=>{
     clrs(){const x=W(cur),o=x.steps;if(!o)return;x.steps=0;save();view();toast("Pasos borrados",()=>{x.steps=o;save();view()})},
     dis(){S.dis=S.dis||{};const t0=today();for(const k in S.dis)if(!k.startsWith(t0))delete S.dis[k];S.dis[b.dataset.k]=1;save();view()},
     plqclr(){plq="";view()},
+    // social
+    msgs(){if(!socOn()){soc.seg="feed";tab="social";fx="t";fxDx=28;view();return}sheet={mode:"inbox",slot:"comida"};drawSheet();rpc("inbox").then(l=>{soc.inbox=l||[];if(sheet&&sheet.mode==="inbox")drawSheet()}).catch(()=>{})},
+    gosearch(){closeSheet();soc.seg="buscar";tab="social";soc.lastSeg=0;fx="t";fxDx=28;view()},
+    gorecs(){const n=$("#nbn");if(n)n.remove();closeSheet();soc.seg="recetas";tab="social";soc.lastSeg=0;fx="t";fxDx=28;view()},
+    gotoday(){const n=$("#nbn");if(n)n.remove();tab="hoy";cur=today();fx="t";fxDx=-28;view()},
+    sseg(){soc.seg=v;soc.lastSeg=0;view()},
+    rsub(){rl.sub=v;reelsBuild();redraw()},
+    newsx(){S.seen=VERSION;save();view()},
+    nclose(){const n=$("#nbn");if(n)n.remove()},
+    tclose(){const t=$("#toast");t.className="";undo=null},
+    socjoin(){const n=($("#sn2").value||"").trim();if(n)S.name=n;S.soc=Object.assign({share:1,bio:"",av:""},S.soc,{on:1});save();soc.err="";view();socSync(true).then(()=>rpc("set_profile",{p_name:S.name,p_bio:S.soc.bio||null,p_avatar:S.soc.av||null,p_handle:null,p_private:null})).then(()=>{rpc("set_prefs",{p_notif:PF()}).catch(()=>{});return socLoad()}).then(()=>{soc.lastSeg=0;view()}).catch(e=>{soc.err=e.message;S.soc.on=0;save();view()})},
+    soccopy(){try{navigator.clipboard.writeText(soc.me.code)}catch(e){}toast("Código copiado")},
+    socsharecode(){shareText(APP,"Añádeme en "+APP+": mi código de amigo es "+soc.me.code)},
+    socadd(){const c=($("#fcode").value||"").trim();if(!c)return;rpc("follow_user",{p_id:null,p_code:c}).then(r=>{toast(r.ok?(r.status==="pending"?"Solicitud enviada a "+r.name:"Ahora sigues a "+r.name):r.err);return Promise.all([socLoad(),socPeople()])}).then(()=>redraw()).catch(e=>toast("Sin conexión: "+e.message))},
+    follow(){const id=b.dataset.id;rpc("follow_user",{p_id:id,p_code:null}).then(r=>{if(!r.ok){toast(r.err);return}toast(r.status==="pending"?"Solicitud enviada":"Ahora sigues a "+r.name);return relSet(id,r.status)}).catch(e=>toast("Sin conexión: "+e.message))},
+    unfollow(){const id=b.dataset.id;rpc("unfollow_user",{p_id:id}).then(()=>relSet(id,"none")).catch(e=>toast("Sin conexión: "+e.message))},
+    reqok(){const id=b.dataset.id;rpc("respond_request",{p_id:id,p_accept:true}).then(()=>{toast("Solicitud aceptada");return reqDone(id)}).catch(e=>toast("Sin conexión: "+e.message))},
+    reqno(){const id=b.dataset.id;rpc("respond_request",{p_id:id,p_accept:false}).then(()=>reqDone(id)).catch(e=>toast("Sin conexión: "+e.message))},
+    psclr(){soc.pq="";soc.people=[];redraw()},
+    notifs(){if(!socOn()){toast("Activa Social para recibir novedades");return}soc.notifs=[];sheet={mode:"notifs",slot:"comida"};drawSheet();rpc("notifs").then(l=>{soc.notifs=l||[];if(sheet&&sheet.mode==="notifs")drawSheet();return rpc("notifs_read")}).then(()=>{if(soc.me)soc.me.unread_notifs=0;badgeSync()}).catch(()=>{})},
+    notifset(){sheet={mode:"notifset",slot:"comida"};drawSheet()},
+    ntog(){const p=PF();p[v]=!p[v];S.soc.prefs=p;savePrefs();drawSheet();badgeSync()},
+    pushon(){pushOn()},
+    pushoff(){pushOff()},
+    socshare(){S.soc.share=v==="on";save();soc.last=0;socSync(true).then(()=>redraw()).catch(()=>redraw())},
+    socleave(){if(!confirm("¿Salir de Social? Se borra tu perfil, tus publicaciones y tus mensajes del servidor."))return;pushOff().catch(()=>{});rpc("delete_me").catch(()=>{}).finally(()=>{S.soc={on:0,share:1,bio:S.soc.bio,av:S.soc.av,prefs:S.soc.prefs};soc.me=null;soc.following=[];soc.followers=[];soc.requests=[];soc.feed=[];soc.mine=[];save();badgeSync();view()})},
+    socopen(){chatOpen(b.dataset.id)},
+    socsend(){const i=$("#cm"),t=(i.value||"").trim();if(!t)return;i.value="";socSendMsg("text",t)},
+    socrecpick(){soc.pick=!soc.pick;drawSheet()},
+    socsendrec(){const r=S.recipes.find(x=>x.id==b.dataset.id);soc.pick=false;drawSheet();socSendMsg("recipe",r.n,{n:r.n,s:r.serv||1,i:r.ings.map(i=>[i.n,Math.round(i.g)])})},
+    socsave(){saveRecipe(soc.msgs[+b.dataset.i].payload)},
+    socprof(){soc.prof=null;sheet={mode:"prof",slot:"comida"};drawSheet();rpc("profile_of",{p_id:b.dataset.id}).then(p=>{soc.prof=p;if(sheet&&sheet.mode==="prof")drawSheet()}).catch(()=>{})},
+    myqr(){sheet={mode:"myqr",slot:"comida"};drawSheet()},
+    qrscan(){soc.qrErr="";sheet={mode:"qrscan",slot:"comida"};drawSheet()},
+    avpick(){$("#af").click()},
+    editprof(){sheet={mode:"editprof",slot:"comida"};drawSheet()},
+    privtoggle(){const np=!(soc.me&&soc.me.is_private);rpc("set_profile",{p_name:null,p_bio:null,p_avatar:null,p_handle:null,p_private:np}).then(()=>{soc.me.is_private=np;toast(np?"Tu cuenta ahora es privada":"Tu cuenta ahora es pública");drawSheet()}).catch(e=>toast("Sin conexión: "+e.message))},
+    profsave(){const n=($("#pn").value||"").trim(),h=($("#ph2").value||"").trim();if(n)S.name=n;S.soc.bio=($("#pb").value||"").slice(0,160);save();
+      rpc("set_profile",{p_name:S.name,p_bio:S.soc.bio,p_avatar:null,p_handle:h||null,p_private:null}).then(r=>{if(r&&r.ok===false){toast(r.err);return}toast("Perfil guardado");soc.last=0;return socSync(true).then(()=>socLoad()).then(()=>{closeSheet();redraw()})}).catch(e=>toast("Sin conexión: "+e.message))},
+    postnew(){soc.draft={};sheet={mode:"newpost",slot:"comida"};drawSheet()},
+    postpick(){soc.draft=soc.draft||{};soc.draft.caption=($("#pcap")||{}).value||"";soc.draft.rid=($("#prc")||{}).value||"";$("#pf").click()},
+    postsend(){const d=soc.draft||{};if(!d.img){toast("Elige una foto primero");return}const cap=($("#pcap")||{}).value||"",rid=($("#prc")||{}).value,r=rid?S.recipes.find(x=>x.id==rid):null;
+      rpc("new_post",{p_img:d.img,p_caption:cap,p_recipe:r?{n:r.n,s:r.serv||1,i:r.ings.map(i=>[i.n,Math.round(i.g)])}:null}).then(x=>{if(x&&x.ok===false){toast(x.err);return}toast("Publicado");soc.draft=null;closeSheet();return Promise.all([socFeed(),socMine(),socLoad()]).then(()=>{if(soc.seg!=="perfil")soc.seg="feed";view()})}).catch(e=>toast("Sin conexión: "+e.message))},
+    postlike(){const id=+b.dataset.id,lists=[soc.feed,soc.mine,(soc.prof&&soc.prof.posts)||[]];if(!lists.some(l=>l.some(x=>x.id===id)))return;const lk=!(lists.map(l=>l.find(x=>x.id===id)).find(Boolean).liked);lists.forEach(l=>l.forEach(x=>{if(x.id===id){x.liked=lk;x.likes=Math.max(0,(+x.likes||0)+(lk?1:-1))}}));if(sheet&&sheet.mode==="prof")drawSheet();else redraw();rpc("like_post",{p_id:id,p_like:lk}).catch(()=>{})},
+    postdel(){if(!confirm("¿Borrar esta publicación?"))return;const id=+b.dataset.id;rpc("del_post",{p_id:id}).then(()=>{soc.feed=soc.feed.filter(x=>x.id!==id);soc.mine=soc.mine.filter(x=>x.id!==id);if(soc.prof&&soc.prof.posts)soc.prof.posts=soc.prof.posts.filter(x=>x.id!==id);return socLoad()}).then(()=>{if(sheet&&sheet.mode==="prof")drawSheet();else redraw()}).catch(e=>toast("Sin conexión: "+e.message))},
+    postrec(){const id=+b.dataset.id,p=soc.feed.find(x=>x.id===id)||soc.mine.find(x=>x.id===id)||((soc.prof&&soc.prof.posts)||[]).find(x=>x.id===id);if(p&&p.recipe)saveRecipe(p.recipe)},
+    postview(){soc.prof={id:soc.me.id,name:S.name,handle:soc.me.handle,bio:S.soc.bio,avatar:S.soc.av,app:APP,rel:"me",is_private:soc.me.is_private,followers:soc.me.followers,following:soc.me.following,posts:soc.mine};sheet={mode:"prof",slot:"comida"};drawSheet()},
+    // recetas (reels)
+    rlike(){const id=b.dataset.id,r=RECETAS.find(x=>x.id===id);if(S.likes[id]===1){delete S.likes[id];learn(r,-.5)}else{S.likes[id]=1;learn(r,1)}save();reelBtns(id);rateSync(id);},
+    rnope(){const id=b.dataset.id,r=RECETAS.find(x=>x.id===id);if(S.likes[id]===-1){delete S.likes[id];learn(r,.5)}else{S.likes[id]=-1;learn(r,-1);toast("Te sugeriré menos como esta")}save();reelBtns(id);rateSync(id)},
+    rladd(){const id=b.dataset.id,r=RECETAS.find(x=>x.id===id);put(r.slot,rec(r));sg().a[id]=(sg().a[id]||0)+1;learn(r,.5);save();toast("Añadido a "+slotName(r.slot).toLowerCase()+": "+r.n)},
+    rlview(){const id=b.dataset.id,r=RECETAS.find(x=>x.id===id);sg().v[id]=(sg().v[id]||0)+1;learn(r,.15);save();sheet={mode:"rview",rid:id,slot:"comida"};drawSheet()},
     shrec(){let n,ings;if(b.dataset.rid){const r=RECETAS.find(x=>x.id===b.dataset.rid);n=r.n;ings=ingsFor("r:"+r.id,r.ings)}else if(b.dataset.mid){const r=S.recipes.find(x=>x.id==b.dataset.mid);n=r.n;ings=r.ings.map(i=>[i.n,i.g])}else{const p=planFind(b.dataset.n);n=p[0];ings=ingsFor("m:"+n,p[1])}
       shareText("🍽️ "+n+" ("+APP+")",ings.map(([a,g])=>"• "+a+" · "+g+" g").join(NL)+NL+NL+"Para guardarla en tu app: Plan → Mis recetas → “Pegar receta de un amigo” y pega este mensaje."+NL+recCode(n,1,ings))},
     importr(){sheet={mode:"importr",slot:"comida"};drawSheet()},
     importgo(){const r=recFromText($("#irt").value);if(!r){toast("No encuentro el código de la receta en ese texto");return}
-      const ings=[];let miss=0;for(const [a,g] of r.i){const f=foodOf(a);if(f)ings.push(ingOf(f,g));else miss++}
-      if(!ings.length){toast("Esa receta usa alimentos que no tengo");return}
-      S.recipes.unshift({id:S.id++,n:r.n,serv:r.s||1,ings});save();closeSheet();view();toast("Receta guardada"+(miss?" (faltan "+miss+" ingrediente"+(miss>1?"s":"")+")":""))},
+      if(saveRecipe(r)){closeSheet();view()}},
     shday(){const g=S.goal,t=tot(cur),x=R(cur),sk=runs(dayDone);shareText(APP+" · mi día",(S.name||"Yo")+" · "+dateLabel(cur)+NL+r0(t.k)+" / "+g.k+" kcal"+(dayAll(cur)?" ✓ día completo":dayDone(cur)?" ✓ calorías cumplidas":"")+NL+"💧 "+x.water+" ml · 👟 "+(x.steps||0)+" pasos"+(sk.n?NL+"🔥 racha de "+sk.n+" día"+(sk.n>1?"s":""):""))},
     ideaslot(){ideaSlot=ideaSlot===v?"":v;const el=$("#plres");if(el)el.innerHTML=planBody();else view()},
     ideas(){tab="plan";pseg="menu";plq="";ideaSlot="comida";fx="t";fxDx=28;view()},
@@ -2492,6 +2947,8 @@ document.addEventListener("input",e=>{
   else if(t.classList.contains("rg")){sheet.rec.ings[+t.dataset.i].g=parseFloat(t.value)||0;updRec()}
   else if(id==="pq"){sheet.pq=t.value;clearTimeout(pTimer);drawPlaces();if(t.value.trim().length>=3)pTimer=setTimeout(()=>remoteSearch(t.value.trim()),650)}
   else if(id==="dn"){W(cur).note=t.value;save()}
+  else if(id==="ps"){soc.pq=t.value;clearTimeout(soc.pt);soc.pt=setTimeout(peopleSearch,300);const c=document.querySelector(".srch .x");if(c)c.style.display=t.value?"":"none"}
+  else if(id==="rq3"){soc.rq=t.value;const el=$("#recl");if(el)el.innerHTML=recList()}
   else if(t.classList.contains("ig")){const g=parseFloat(t.value)||0,i=+t.dataset.i;modIngs(t.dataset.k,l=>{l[i][1]=g});document.querySelectorAll(".mac").forEach(e=>{if(e.dataset.ik===t.dataset.k)e.textContent=macText(e.dataset.ik,e.dataset.f)})}
   else if(id==="plq"){plq=t.value;const el=$("#plres");if(el)el.innerHTML=planBody();const c=$(".srch .x");if(c)c.style.display=plq?"":"none"}
   else if(t.classList.contains("gw")){sheet.w[t.dataset.e]=parseFloat(t.value)||0}
