@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co https://world.openfoodfacts.org https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f5ecdf">
@@ -1754,7 +1755,7 @@ function drawTabs(){
   nav.querySelector(".pill").style.transform="translateX("+i*100+"%)";
   nav.querySelectorAll("button").forEach((b,j)=>{b.classList.toggle("on",j===i);const d=b.querySelector(".dot");if(d)d.style.display=((TABS[j][0]==="set"&&S.seen!==VERSION))?"block":"none";const q=b.querySelector(".tbn");if(q){const n=TABS[j][0]==="social"?socBadge():0;q.textContent=n>9?"9+":n;q.style.display=n?"flex":"none"}});
 }
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function bar(v,max,col,id){return`<div class="bar"><i ${id?`id="${id}" `:""}style="width:${Math.min(100,max?v/max*100:0)}%;background:${col}"></i></div>`}
 function mac(l,v,max,col,u){return`<div class="mac"><div class="l"><span>${l}</span><b>${r0(v)}${u||" g"} <span style="font-weight:400">/ ${max}</span></b></div>${bar(v,max,col)}</div>`}
 function ring(p,done){const C=2*Math.PI*64,q=Math.min(p,1),a=done?"--gr":"--pk2",b=done?"--gr-d":"--li2";return`<svg viewBox="0 0 150 150"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(${a})"/><stop offset="1" style="stop-color:var(${b})"/></linearGradient></defs><circle cx="75" cy="75" r="64" fill="none" style="stroke:var(--track)" stroke-width="13"/><circle cx="75" cy="75" r="64" fill="none" class="rfg" stroke="url(#rg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C*q} ${C}" transform="rotate(-90 75 75)"/></svg>`}
@@ -2461,8 +2462,8 @@ function socBadge(){const p=PF(),m=soc.me||{};return(p.msg?+m.unread_msgs||0:0)+
 const bellN=()=>(socOn()?(+((soc.me||{}).unread_notifs)||0)+(+((soc.me||{}).requests)||0):0)+(PF().rec?localUnread():0);
 function badgeSync(){document.querySelectorAll(".msgb .bd").forEach(e=>e.remove());const put=(sel,n)=>{if(n)document.querySelectorAll(sel).forEach(b=>b.insertAdjacentHTML("beforeend",'<i class="bd">'+n+"</i>"))};put('[data-a="msgs"]',PF().msg&&soc.me?+soc.me.unread_msgs||0:0);put('[data-a="notifs"]',bellN());drawTabs()}
 async function socLoad(){if(!socOn())return;const me=await rpc("my_profile");if(me)soc.me=Object.assign(soc.me||{},me);badgeSync()}
-async function socFeed(){if(!socOn())return;soc.feed=(await rpc("feed",{p_before:null}))||[]}
-async function socMine(){if(!socOn()||!soc.me)return;const p=await rpc("profile_of",{p_id:soc.me.id});soc.mine=(p&&p.posts)||[]}
+async function socFeed(){if(!socOn())return;soc.feed=((await rpc("feed",{p_before:null}))||[]).filter(p=>sImg(p.img))}
+async function socMine(){if(!socOn()||!soc.me)return;const p=await rpc("profile_of",{p_id:soc.me.id});soc.mine=((p&&p.posts)||[]).filter(x=>sImg(x.img))}
 async function socPeople(){if(!socOn())return;const d=today(),[a,b,c]=await Promise.all([rpc("people_list",{p_kind:"following",p_day:d}),rpc("people_list",{p_kind:"followers",p_day:d}),rpc("people_list",{p_kind:"requests",p_day:d})]);soc.following=a||[];soc.followers=b||[];soc.requests=c||[]}
 const redraw=()=>{const el=$("#socres");if(el&&tab==="social"){const ps=document.activeElement&&document.activeElement.id==="ps";if(ps&&soc.seg==="buscar"){const r=$("#pres");if(r){r.innerHTML=peopleHtml();return}}el.innerHTML=socBody();if(soc.seg==="recetas")reelsWatch()}else if(tab==="social")view()};
 function segLoad(v){
@@ -2481,9 +2482,12 @@ function reqDone(id){soc.requests=soc.requests.filter(p=>p.id!==id);soc.notifs.f
 async function socTick(){if(!socOn()||soc.busy||document.hidden)return;soc.busy=true;try{await socSync();await socLoad();if(tab==="social"&&!sheet){if(soc.seg==="feed")await socFeed();else if(soc.seg==="buscar")await socPeople();redraw()}}catch(e){soc.err=e.message}soc.busy=false}
 setInterval(socTick,30000);
 const ago=t=>{if(!t)return"";const m=Math.round((Date.now()-new Date(t).getTime())/60000);return m<1?"ahora":m<60?"hace "+m+" min":m<1440?"hace "+Math.round(m/60)+" h":"hace "+Math.round(m/1440)+" d"};
+// Defensa: lo que llega del servidor nunca se fía. Solo se muestran fotos incrustadas JPEG/PNG/WebP y recetas con forma correcta.
+const sImg=s=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s||"")?s:"";
+const okRec=r=>!!r&&typeof r==="object"&&typeof r.n==="string"&&Array.isArray(r.i)&&r.i.length<=80&&r.i.every(x=>Array.isArray(x)&&typeof x[0]==="string"&&isFinite(+x[1]));
 const COLS=["#ec9db0","#7ccb95","#b39bdf","#f0b995","#6cc4d9","#e8788f"];
 const colOf=s=>COLS[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLS.length];
-const avHtml=(a,name,sz)=>a?`<img class="av ${sz||""}" src="${a}" alt="">`:`<span class="av ${sz||""}" style="background:${colOf(name||"?")}">${esc((name||"?")[0].toUpperCase())}</span>`;
+const avHtml=(a,name,sz)=>sImg(a)?`<img class="av ${sz||""}" src="${sImg(a)}" alt="">`:`<span class="av ${sz||""}" style="background:${colOf(name||"?")}">${esc((name||"?")[0].toUpperCase())}</span>`;
 // iconos de línea (sin emojis)
 const IC={heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',send:'<path d="M21 4L3 11l7 3 3 7z"/><path d="M10 14L21 4"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
  user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',qr:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3M20 14v6h-3M14 20h.01"/>',
@@ -2507,9 +2511,9 @@ const socJoin=()=>`<div class="card"><b>Activa Social</b><p class="sub" style="m
 function postHtml(p){
   const mine=soc.me&&p.user_id===soc.me.id;
   return`<article class="post"><div class="poh"><button class="avb" data-a="socprof" data-id="${p.user_id}">${avHtml(p.avatar,p.name,"sm")}</button><div class="frn"><b>${esc(p.handle||p.name||"")}</b><span class="sub">${ago(p.at)}</span></div>${mine?`<button class="x" data-a="postdel" data-id="${p.id}" aria-label="Borrar">${ic("trash",16)}</button>`:""}</div>
-<img class="poi" src="${p.img}" alt="">
-<div class="pa"><button class="lk ${p.liked?"on":""}" data-a="postlike" data-id="${p.id}" aria-label="Me gusta">${ic("heart",24,p.liked)}</button>${mine?"":`<button class="lk" data-a="socopen" data-id="${p.user_id}" aria-label="Escribir">${ic("send",23)}</button>`}<span class="sp"></span>${p.recipe?`<button class="ghost mini" data-a="postrec" data-id="${p.id}">Guardar receta</button>`:""}</div>
-<div class="pc"><b>${(+p.likes||0)} Me gusta</b>${p.caption?`<div><b>${esc(p.handle||p.name||"")}</b> ${esc(p.caption)}</div>`:""}${p.recipe?`<div class="sub">Receta: ${esc(p.recipe.n)} · ${p.recipe.i.length} ingredientes</div>`:""}</div></article>`;
+<img class="poi" src="${sImg(p.img)}" alt="">
+<div class="pa"><button class="lk ${p.liked?"on":""}" data-a="postlike" data-id="${p.id}" aria-label="Me gusta">${ic("heart",24,p.liked)}</button>${mine?"":`<button class="lk" data-a="socopen" data-id="${p.user_id}" aria-label="Escribir">${ic("send",23)}</button>`}<span class="sp"></span>${okRec(p.recipe)?`<button class="ghost mini" data-a="postrec" data-id="${p.id}">Guardar receta</button>`:""}</div>
+<div class="pc"><b>${(+p.likes||0)} Me gusta</b>${p.caption?`<div><b>${esc(p.handle||p.name||"")}</b> ${esc(p.caption)}</div>`:""}${okRec(p.recipe)?`<div class="sub">Receta: ${esc(p.recipe.n)} · ${p.recipe.i.length} ingredientes</div>`:""}</div></article>`;
 }
 const feedHtml=()=>soc.feed.length?soc.feed.map(postHtml).join(""):`<div class="card empty"><b>Tu feed está vacío</b><p class="sub" style="margin:6px 0 10px">Aquí salen tus publicaciones y las de la gente que sigues. Sube una foto de lo que cocines o busca a tus amigos.</p><div class="two"><button class="ghost" data-a="postnew">Publicar una foto</button><button class="ghost" data-a="sseg" data-v="buscar">Buscar personas</button></div></div>`;
 
@@ -2536,7 +2540,7 @@ function perfilHtml(){
   return`<div class="pfh">${avHtml(sp.av,S.name,"lg")}<div class="pfs"><div><b>${+m.nposts||0}</b><span>publicaciones</span></div><div><b>${+m.followers||0}</b><span>seguidores</span></div><div><b>${+m.following||0}</b><span>siguiendo</span></div></div></div>
 <div class="pfn"><b>${esc(S.name||"")}</b>${m.is_private?` <span class="lkic">${ic("lock",14)}</span>`:""}<div class="sub">@${esc(m.handle||"")}</div>${sp.bio?`<div style="margin-top:4px;font-size:14.5px">${esc(sp.bio)}</div>`:""}<div class="sub" style="margin-top:4px">Racha de ${sk.n} ${sk.n===1?"día":"días"}</div></div>
 <div class="two" style="margin:12px 0"><button class="ghost" data-a="editprof" style="flex:2;margin:0">Editar perfil</button><button class="ghost" data-a="myqr" style="flex:1;margin:0" aria-label="Mi QR">${ic("qr",18)}</button><button class="ghost" data-a="notifset" style="flex:1;margin:0" aria-label="Ajustes de avisos">${ic("bell",18)}</button></div>
-<div class="grid3">${soc.mine.length?soc.mine.map(p=>`<button class="gt" data-a="postview" data-id="${p.id}"><img src="${p.img}" alt=""><i>${ic("heart",11,1)} ${p.likes||0}</i></button>`).join(""):""}</div>${soc.mine.length?"":'<div class="sub" style="text-align:center;margin:16px 0">Aún no has publicado nada.</div>'}
+<div class="grid3">${soc.mine.length?soc.mine.map(p=>`<button class="gt" data-a="postview" data-id="${p.id}"><img src="${sImg(p.img)}" alt=""><i>${ic("heart",11,1)} ${p.likes||0}</i></button>`).join(""):""}</div>${soc.mine.length?"":'<div class="sub" style="text-align:center;margin:16px 0">Aún no has publicado nada.</div>'}
 <div class="card"><div class="chips">${[["on","Compartir mi día"],["off","No compartir mi día"]].map(([k,l])=>`<button class="chip ${(sp.share?"on":"off")===k?"on":""}" data-a="socshare" data-v="${k}">${l}</button>`).join("")}</div><div class="sub" style="margin-top:6px">Tus seguidores ven calorías, agua, pasos y racha del día.</div><button class="ghost" style="width:100%;margin-top:10px" data-a="socleave">Salir de Social (borra mi perfil del servidor)</button></div>`;
 }
 function shEditProf(){
@@ -2551,7 +2555,7 @@ function shInbox(){
   return shHead("Mensajes")+(l.length?`<div class="res">${l.map(f=>`<button data-a="socopen" data-id="${f.id}">${avHtml(f.avatar,f.name,"sm")}<div class="n"><b>${esc(f.handle||f.name)}</b><span>${f.last?(f.last.mine?"Tú: ":"")+esc((f.last.kind==="recipe"?"Receta · ":"")+f.last.body.slice(0,40)):"Escríbele algo"}</span></div>${+f.unread?`<span class="new">${f.unread}</span>`:'<span class="ok">›</span>'}</button>`).join("")}</div>`:'<div class="sub" style="margin:14px 2px">Todavía no tienes conversaciones. Puedes escribir a quien sigues o a quien te sigue.</div>')+`<button class="ghost" style="width:100%;margin-top:10px" data-a="gosearch">Buscar personas</button>`;
 }
 function msgHtml(m,i){
-  if(m.kind==="recipe"&&m.payload)return`<div class="bub ${m.mine?"me":""}"><b>${esc(m.payload.n)}</b><div class="sub">Receta · ${m.payload.i.length} ingredientes</div>${m.mine?"":`<button class="ghost mini" style="margin-top:6px" data-a="socsave" data-i="${i}">Guardar en Mis recetas</button>`}</div>`;
+  if(m.kind==="recipe"&&okRec(m.payload))return`<div class="bub ${m.mine?"me":""}"><b>${esc(m.payload.n)}</b><div class="sub">Receta · ${m.payload.i.length} ingredientes</div>${m.mine?"":`<button class="ghost mini" style="margin-top:6px" data-a="socsave" data-i="${i}">Guardar en Mis recetas</button>`}</div>`;
   return`<div class="bub ${m.mine?"me":""}">${esc(m.body)}</div>`;
 }
 function shChat(){
@@ -2568,7 +2572,7 @@ async function socSendMsg(kind,body,payload){if(!soc.open)return;try{const r=awa
 function shProf(){
   const p=soc.prof;if(!p)return shHead("Perfil")+'<div class="sub">Cargando…</div>';
   const rb=p.rel==="me"?"":p.rel==="ok"?`<button class="ghost" style="flex:1;margin:0" data-a="unfollow" data-id="${p.id}">Siguiendo</button>`:p.rel==="pending"?`<button class="ghost" style="flex:1;margin:0" data-a="unfollow" data-id="${p.id}">Solicitado</button>`:`<button class="primary" style="flex:1;margin:0" data-a="follow" data-id="${p.id}">Seguir</button>`;
-  return shHead("@"+esc(p.handle||""))+`<div class="pfh">${avHtml(p.avatar,p.name,"lg")}<div class="pfs"><div><b>${(p.posts||[]).length}</b><span>publicaciones</span></div><div><b>${p.followers||0}</b><span>seguidores</span></div><div><b>${p.following||0}</b><span>siguiendo</span></div></div></div><div class="pfn"><b>${esc(p.name||"")}</b>${p.is_private?` <span class="lkic">${ic("lock",14)}</span>`:""}${p.bio?`<div style="margin-top:4px;font-size:14.5px">${esc(p.bio)}</div>`:""}</div>${p.rel==="me"?"":`<div class="two" style="margin:12px 0">${rb}${p.rel==="ok"?`<button class="ghost" style="flex:1;margin:0" data-a="socopen" data-id="${p.id}">Mensaje</button>`:""}</div>`}${p.locked?`<div class="card" style="text-align:center">${ic("lock",26)}<div style="margin-top:6px"><b>Esta cuenta es privada</b></div><div class="sub">Síguela para ver sus publicaciones.</div></div>`:(p.posts||[]).map(x=>postHtml(Object.assign({user_id:p.id,name:p.name,handle:p.handle,avatar:p.avatar,app:p.app},x))).join("")||'<div class="sub" style="text-align:center;margin:16px">Aún no ha publicado nada.</div>'}`;
+  return shHead("@"+esc(p.handle||""))+`<div class="pfh">${avHtml(p.avatar,p.name,"lg")}<div class="pfs"><div><b>${(p.posts||[]).length}</b><span>publicaciones</span></div><div><b>${p.followers||0}</b><span>seguidores</span></div><div><b>${p.following||0}</b><span>siguiendo</span></div></div></div><div class="pfn"><b>${esc(p.name||"")}</b>${p.is_private?` <span class="lkic">${ic("lock",14)}</span>`:""}${p.bio?`<div style="margin-top:4px;font-size:14.5px">${esc(p.bio)}</div>`:""}</div>${p.rel==="me"?"":`<div class="two" style="margin:12px 0">${rb}${p.rel==="ok"?`<button class="ghost" style="flex:1;margin:0" data-a="socopen" data-id="${p.id}">Mensaje</button>`:""}</div>`}${p.locked?`<div class="card" style="text-align:center">${ic("lock",26)}<div style="margin-top:6px"><b>Esta cuenta es privada</b></div><div class="sub">Síguela para ver sus publicaciones.</div></div>`:(p.posts||[]).filter(x=>sImg(x.img)).map(x=>postHtml(Object.assign({user_id:p.id,name:p.name,handle:p.handle,avatar:p.avatar,app:p.app},x))).join("")||'<div class="sub" style="text-align:center;margin:16px">Aún no ha publicado nada.</div>'}`;
 }
 function shMyQr(){
   const code=soc.me&&soc.me.code||"";
@@ -2599,7 +2603,7 @@ document.addEventListener("change",async e=>{
   if(t.id==="pf"){try{const cv=await shrinkImg(t.files[0],720);soc.draft=soc.draft||{};soc.draft.img=cv.toDataURL("image/jpeg",.72)}catch(x){toast("No he podido leer la foto")}t.value="";if(sheet&&sheet.mode==="newpost")drawSheet()}
   else if(t.id==="af"){try{const cv=await shrinkImg(t.files[0],176);S.soc.av=cv.toDataURL("image/jpeg",.8);save();if(socOn())rpc("set_profile",{p_name:null,p_bio:null,p_avatar:S.soc.av,p_handle:null,p_private:null}).catch(()=>{})}catch(x){toast("No he podido leer la foto")}t.value="";if(sheet&&sheet.mode==="editprof")drawSheet();else if(tab==="social")redraw()}
 });
-function saveRecipe(r){const ings=[];let miss=0;for(const [a,g] of r.i){const f=foodOf(a);if(f)ings.push(ingOf(f,g));else miss++}if(!ings.length){toast("Esa receta usa alimentos que no tengo");return false}S.recipes.unshift({id:S.id++,n:r.n,serv:r.s||1,ings});save();toast("Receta guardada"+(miss?" (faltan "+miss+" ingrediente"+(miss>1?"s":"")+")":""));return true}
+function saveRecipe(r){if(!okRec(r)){toast("Esa receta no es válida");return false}const ings=[];let miss=0;for(const [a,g] of r.i){const f=foodOf(a),gg=Math.min(5000,Math.max(1,Math.round(+g||0)));if(f)ings.push(ingOf(f,gg));else miss++}if(!ings.length){toast("Esa receta usa alimentos que no tengo");return false}S.recipes.unshift({id:S.id++,n:String(r.n).slice(0,80),serv:Math.min(50,Math.max(1,Math.round(+r.s||1))),ings});save();toast("Receta guardada"+(miss?" (faltan "+miss+" ingrediente"+(miss>1?"s":"")+")":""));return true}
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="cm"){e.preventDefault();const t=e.target.value.trim();if(t){e.target.value="";socSendMsg("text",t)}}});
 setTimeout(()=>{if(socOn())socTick()},4000);
 // ===== Recetas estilo reels + recomendador que aprende de tus gustos =====
@@ -2675,7 +2679,7 @@ function shNotifSet(){
   const p=PF(),ok="Notification" in window,perm=ok?Notification.permission:"denied",pushed=!!(S.soc&&S.soc.push);
   const sw=(k,l)=>`<div class="swrow"><div><b>${l}</b></div><button class="sw ${p[k]?"on":""}" data-a="ntog" data-v="${k}" role="switch" aria-checked="${!!p[k]}"><i></i></button></div>`;
   return shHead("Avisos")+`<div class="sub">Elige qué te avisa. Lo que silencies no suma en el número de la pestaña Social.</div><div class="card" style="margin-top:10px">${NKINDS.map(([k,l])=>sw(k,l)).join("")}</div>
-<div class="card"><b>Horas de comida</b><div class="sub" style="margin:2px 0 8px">Te aviso a estas horas si lo tienes activado.</div><div class="grid3t">${[["desayuno","Desayuno"],["comida","Comida"],["cena","Cena"]].map(([k,l])=>`<div><label>${l}</label><input type="time" class="ntm" data-k="${k}" value="${p.times[k]||""}"></div>`).join("")}</div></div>
+<div class="card"><b>Horas de comida</b><div class="sub" style="margin:2px 0 8px">Te aviso a estas horas si lo tienes activado.</div><div class="grid3t">${[["desayuno","Desayuno"],["comida","Comida"],["cena","Cena"]].map(([k,l])=>`<div><label>${l}</label><input type="time" class="ntm" data-k="${k}" value="${esc(p.times[k]||"")}"></div>`).join("")}</div></div>
 <div class="card"><b>Avisos en el móvil</b><div class="sub" style="margin:2px 0 8px">${pushed?"Activados en este dispositivo. Te llegarán aunque la app esté cerrada.":perm==="denied"&&ok?"Los avisos están bloqueados para esta app. Cámbialo en los ajustes del móvil.":!ok||!("PushManager" in window)?"Este navegador no admite avisos. En iPhone hay que añadir la app a la pantalla de inicio (iOS 16.4 o superior).":SOC&&SOC.vapid&&socOn()?"Recibe mensajes, solicitudes y recordatorios aunque la app esté cerrada.":"Necesitan Social activado y el servidor configurado."}</div>${pushed?`<button class="ghost" style="width:100%" data-a="pushoff">Desactivar en este móvil</button>`:`<button class="primary" style="margin:0" data-a="pushon">Activar avisos en el móvil</button>`}</div>`;
 }
 function savePrefs(){S.soc.prefs=PF();save();if(socOn())rpc("set_prefs",{p_notif:S.soc.prefs}).catch(()=>{})}
