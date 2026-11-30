@@ -451,7 +451,7 @@ details.tip2 p{font-size:13.5px;margin:6px 0}
 .ied{list-style:none;padding-left:0;margin:4px 0 8px}
 .ied li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
 .ied li:first-child{border-top:0}
-.ied .in{flex:1;min-width:0;font-size:14px}
+.ied .inm{flex:1;min-width:0;font-size:14px}
 .ied .ig{width:78px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--be);color:var(--text);font:inherit;font-size:14px;text-align:right}
 .ied .u{font-size:12px;color:var(--mute)}
 .ied .x{width:28px;height:28px;padding:0;border-radius:50%;background:var(--be3)}
@@ -1944,7 +1944,7 @@ const macText=(key,f)=>{const m=sumIngs(ingsFor(key,baseOf(key)));return f==="r"
 const macSpan=(key,f)=>`<span class="mac" data-ik="${esc(key)}" data-f="${f}">${macText(key,f)}</span>`;
 function ingEditor(key,base){
   const l=ingsFor(key,base),mod=isMod(key);
-  return`<div class="sub" style="margin-bottom:2px">Ingredientes (toca los gramos para cambiarlos)</div><ul class="list ied">${l.map(([n,g],i)=>`<li><span class="in">${esc(n)}</span><input class="ig" type="number" inputmode="decimal" data-k="${esc(key)}" data-i="${i}" value="${g}" aria-label="Gramos de ${esc(n)}"><span class="u">g</span><button class="x" data-a="igdel" data-k="${esc(key)}" data-i="${i}" aria-label="Quitar ${esc(n)}">✕</button></li>`).join("")}</ul><div class="two"><button class="ghost" style="flex:1" data-a="igadd" data-k="${esc(key)}">+ Ingrediente</button>${mod?`<button class="ghost" style="flex:1" data-a="igreset" data-k="${esc(key)}">↺ Original</button>`:""}</div>${mod?`<div class="sub" style="margin-top:6px">Es tu versión: lo que añadas al día usará estos ingredientes.</div>`:""}`}
+  return`<div class="sub" style="margin-bottom:2px">Ingredientes (toca los gramos para cambiarlos)</div><ul class="list ied">${l.map(([n,g],i)=>`<li><span class="inm">${esc(n)}</span><input class="ig" type="number" inputmode="decimal" data-k="${esc(key)}" data-i="${i}" value="${g}" aria-label="Gramos de ${esc(n)}"><span class="u">g</span><button class="x" data-a="igdel" data-k="${esc(key)}" data-i="${i}" aria-label="Quitar ${esc(n)}">✕</button></li>`).join("")}</ul><div class="two"><button class="ghost" style="flex:1" data-a="igadd" data-k="${esc(key)}">+ Ingrediente</button>${mod?`<button class="ghost" style="flex:1" data-a="igreset" data-k="${esc(key)}">↺ Original</button>`:""}</div>${mod?`<div class="sub" style="margin-top:6px">Es tu versión: lo que añadas al día usará estos ingredientes.</div>`:""}`}
 function modIngs(key,fn){S.rmod=S.rmod||{};const base=baseOf(key),l=(S.rmod[key]||base).map(a=>[a[0],a[1]]);fn(l);if(!l.length){toast("Deja al menos un ingrediente");return false}
   if(JSON.stringify(l)===JSON.stringify(base))delete S.rmod[key];else S.rmod[key]=l;save();return true}
 function dishPhoto(id){const ph=FOTOS[id];return ph?`<figure class="dish"><img src="img/${id}.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"><figcaption>Foto: ${esc(ph[0])} · ${esc(ph[1])} · Wikimedia Commons</figcaption></figure>`:""}
