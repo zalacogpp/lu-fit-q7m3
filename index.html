@@ -2574,7 +2574,7 @@ function vCoach(){
   const chat=AI_URL?`<div class="card"><b>💬 Pregúntale a tu entrenador</b><div class="chat">${S.chat.slice(-8).map(m=>`<div class="${m.r}">${esc(m.t)}</div>`).join("")||'<div class="a">Cuéntame cómo va el día o qué plan tienes y lo ajustamos. Por ejemplo: “Hoy como fuera, ¿cómo cuadro la cena?”.</div>'}${chatBusy?'<div class="a">…</div>':""}</div><div class="grid2" style="grid-template-columns:1fr auto"><input id="ci" placeholder="Escribe aquí…" autocomplete="off"><button class="ghost" data-a="chat">Enviar</button></div></div>`:"";
   return`<h1>Entrenador</h1>
 ${coachCard(c)}
-${trainCard()}${tilesHtml()}
+${trainCard()}${rutCard()}${tilesHtml()}
 ${acc("gsem","🗓️ Mi semana de entreno",gsemHtml())}
 ${acc("grut","🏋️ Rutinas",grutHtml())}
 ${acc("gmar","📈 Mis marcas",gmarHtml())}
@@ -5290,6 +5290,10 @@ document.addEventListener("input",e=>{const t=e.target;if(!t||!t.id)return;
 });
 function personalizaInit(){ensure();applyPal();favSync();myRutSync()}
 personalizaInit();
+
+// tarjeta en Entrenador: más ejercicios y rutinas (el catálogo grande y las rutinas hechas)
+function rutCard(){const n=Object.keys(EXS).length,P=typeof RUT_PRESETS!=="undefined"?RUT_PRESETS.length:0;return`<div class="card"><b>Más rutinas y ejercicios</b><div class="sub" style="margin:4px 0 10px">${n} ejercicios${P?" y "+P+" rutinas hechas (fuerza, ganar peso, en casa, cardio, movilidad…)":""}. Añade una hecha o crea la tuya.</div><button class="primary" style="margin:0" data-a="rutopen">Ver rutinas y ejercicios</button></div>`}
+XH.rutopen=()=>wizOpen(3);
 // ===== Mensajes (hoja grande con buscador), enviar recetas/publicaciones/"mi día", abrir lo recibido, listas del perfil, foto ampliada, ajustes sociales =====
 soc.iq="";soc.smsg=[];soc.share=null;soc.pv=null;soc.plk="followers";
 const BIG=["inbox","chat","prof","notifs","socset","plist","mrec","pview","sendto","notifset"];
