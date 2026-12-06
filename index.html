@@ -643,7 +643,7 @@ h1,h2,h3,.tt,.uph,.rn{font-family:var(--rad);font-weight:750;letter-spacing:-.01
 /* social */
 .frs{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.frs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--text);flex:none;min-width:58px;padding:0}
 .fav{position:relative;display:inline-grid;place-items:center;flex:none}.fav.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;background:#2fbf5b;border:2.5px solid var(--card)}
-.add2{width:44px;height:44px;border-radius:50%;border:2px dashed var(--line);color:var(--mute)}
+.frs .add2{width:44px;height:44px;border-radius:50%;border:2px dashed var(--line);color:var(--mute)}
 .share2{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#e4f3e7;color:#2f6b43;border:0;border-radius:18px;padding:12px 14px;margin-bottom:10px}.share2 b,.share2 small{display:block}.share2 small{font-size:12px;opacity:.85}
 /* chat */
 #sheet .bub,.bub{max-width:80%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px 18px 18px 6px;align-self:flex-start;box-shadow:0 1px 2px rgba(90,64,44,.08)}
@@ -659,6 +659,12 @@ html[data-theme=dark] .bub.me{background:#4d3f73;color:#f3edff;border-color:#5b4
 .micb{width:46px;height:46px;border-radius:50%;border:0;background:#fde7ec;color:#c4516f;display:grid;place-items:center;flex:none}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]){--be:#1f1815;--card:#2b211d;--be3:#362a24;--line:#43342c;--text:#f4e9dc;--mute:#b8a695;--bg1:#35222a;--bg2:#29233b;--nav:rgba(43,33,29,.97);--bea:rgba(31,24,21,.96);--bez:rgba(31,24,21,0);--track:#43342c;--sh:0 8px 24px rgba(0,0,0,.25)}}
 html[data-theme=dark]{--be:#1f1815;--card:#2b211d;--be3:#362a24;--line:#43342c;--text:#f4e9dc;--mute:#b8a695;--bg1:#35222a;--bg2:#29233b;--nav:rgba(43,33,29,.97);--bea:rgba(31,24,21,.96);--bez:rgba(31,24,21,0);--track:#43342c;--sh:0 8px 24px rgba(0,0,0,.25)}
+
+/* compacto: calendario, desplegables, agua/pasos y avatares de grupo */
+.wk{padding:4px 6px 8px}.wkh button{padding:3px 10px}.wkt{flex-direction:row;align-items:baseline;gap:7px}.wkt b{font-size:14.5px}.wkd{margin-top:0}.wkd button{gap:2px}.wkd span{font-size:10.5px}.wkd i{width:28px;height:28px;font-size:12px}
+details.fold{padding-top:11px;padding-bottom:11px}details.fold>summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary .sub{margin-left:auto}details.fold>summary .chev{transition:transform .2s;color:var(--mute)}details.fold[open]>summary .chev{transform:rotate(180deg)}
+.row2 .card.mini{padding:10px}.row2 .mini .big{font-size:19px;margin:0 0 2px}.row2 .drops{gap:2px;margin:4px 0 0;flex-wrap:nowrap;justify-content:space-between}.row2 .drops svg{width:15px;height:15px;min-width:0}.row2 .pm{margin-top:6px}.row2 .pm button{padding-top:4px;padding-bottom:4px;min-height:32px}.row2 .stin{margin-top:5px}.row2 .stin input,.row2 .stin button{padding-top:5px;padding-bottom:5px;font-size:12.5px}
+.gav{display:flex;align-items:center;flex:none;min-width:44px}.gav>*{border:2px solid var(--card);border-radius:50%;box-sizing:content-box}.gav>*+*{margin-left:-14px}.gav>i{width:32px;height:32px;display:grid;place-items:center;background:var(--be3);color:var(--text);font-style:normal;font-size:12px;font-weight:800;position:relative}
 </style>
 </head>
 <body>
@@ -826,7 +832,7 @@ CHANGES[0][2].push("Mensajes en una hoja grande con buscador de chats y de mensa
 CHANGES.unshift(["1.5","30 nov",["Copia en la nube cifrada: recuperas todo con un código si cambias de móvil","Menú de la semana automático, ajustado a tus calorías, con la compra actualizada","Qué cocino con lo que tengo: escribes ingredientes y salen recetas","Reto semanal con tus amigos: pasos, días cumplidos y agua","Historial de productos escaneados","Tendencia del peso y aviso de si vas al ritmo de tu objetivo","Aviso de nuevo récord al terminar un entreno"]]);
 CHANGES[0][2].push("Escribe los pasos exactos debajo del + y −","La racha también se mantiene si apuntas las 4 comidas, aunque no llegues a las calorías","Tocar la pestaña en la que ya estás no recarga ni repite la animación");
 CHANGES.unshift(["1.6","06 dic",["Aviso al abrir cuando hay una versión nueva, con lo que cambia","Si algo falla, la app ya no se queda en blanco: avisa y deja copiar los detalles","Notificaciones: marcar todo como leído y borrar todas"]]);
-CHANGES.unshift(["1.7","06 dic",["Aspecto nuevo: más claro y cuidado, con ilustraciones en las comidas y la semana arriba","Apunta por voz, escanea o busca desde tres botones en Hoy","Chat: un palito enviado, dos entregado, dos azules leído; punto verde y puntitos al escribir","Social: grupos, compra juntos y tus amigos a la vista","Ajustes ordenados por apartados","Precio estimado en las recetas y el menú","Bloquear y denunciar, política de privacidad y un interruptor para ocultar cuándo estás en línea","Chat con foto, «en línea», «escribiendo…» y «Visto»","Grupos con chat y reto semanal, y lista de la compra compartida","Avisos de estado: sin internet, servidor caído y mantenimiento","Nuevo aspecto: sin emoticonos, letra más cálida e iconos propios","Apuntar por voz, precio estimado de recetas y menú, y resumen semanal","Varias personas en el mismo móvil (Ajustes)"]]);
+CHANGES.unshift(["1.7","06 dic",["Hoy más recogido: calendario pequeño y tarjetas que se despliegan","Grupos dentro de Mensajes, con las fotos de quienes están","Aspecto nuevo: más claro y cuidado, con ilustraciones en las comidas y la semana arriba","Apunta por voz, escanea o busca desde tres botones en Hoy","Chat: un palito enviado, dos entregado, dos azules leído; punto verde y puntitos al escribir","Social: grupos, compra juntos y tus amigos a la vista","Ajustes ordenados por apartados","Precio estimado en las recetas y el menú","Bloquear y denunciar, política de privacidad y un interruptor para ocultar cuándo estás en línea","Chat con foto, «en línea», «escribiendo…» y «Visto»","Grupos con chat y reto semanal, y lista de la compra compartida","Avisos de estado: sin internet, servidor caído y mantenimiento","Nuevo aspecto: sin emoticonos, letra más cálida e iconos propios","Apuntar por voz, precio estimado de recetas y menú, y resumen semanal","Varias personas en el mismo móvil (Ajustes)"]]);
 
 DESAYUNOS.push(
   ["Tortitas de avena con fruta",[["Copos de avena",40],["Plátano",100],["Huevo",50],["Yogur griego natural",60]]],
@@ -2448,14 +2454,13 @@ function itemRow(key,e,i){
   return`<div class="it">${e.fn?`<button class="n" data-a="edit" data-s="${key}" data-i="${i}">${inner}</button>`:`<div class="n">${inner}</div>`}<span class="kc">${r0(e.k)}</span><button class="x" data-a="del" data-s="${key}" data-i="${i}" aria-label="Quitar">✕</button></div>`;
 }
 function greet(){const h=new Date().getHours(),n=S.name||"";return h<6?"Buenas noches, "+n+" 🌙":h<13?"Buenos días, "+n+" ☀️":h<20?"Buenas tardes, "+n+" 🌤️":"Buenas noches, "+n+" 🌙"}
-function needBackup(){const n=Object.keys(S.days).filter(d=>tot(d).k>0).length;return n>=3&&(!S.bk||Date.now()-S.bk>14*864e5)}
 
 function threeMeals(x){const T=MEAL_TIMES(dow(cur)),l=["desayuno","comida","cena"],n=l.filter(k=>(x.meals[k]||[]).length).length;
-  return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Tus 3 comidas</b><span class="sub">${n}/3${n===3?" ✓":""} <button class="x" data-a="rem" aria-label="Recordatorios de comidas" style="width:30px;height:30px;margin-left:6px">⏰</button></span></div><div class="chips" style="margin-top:8px">${l.map(k=>{const ok=(x.meals[k]||[]).length;return`<span class="chip ${ok?"on":""}" style="pointer-events:none">${ok?"✓":"○"} ${MEALS.find(m=>m[0]===k)[1]} ${hh(T[k])}</span>`}).join("")}</div></div>`}
+  return`<details class="card fold" data-id="meals3" ${openAcc.meals3?"open":""}><summary><b>Tus 3 comidas</b><span class="sub">${n}/3${n===3?" ✓":""}</span><span class="chev">▾</span></summary><div class="chips" style="margin-top:8px">${l.map(k=>{const ok=(x.meals[k]||[]).length;return`<span class="chip ${ok?"on":""}" style="pointer-events:none">${ok?"✓":"○"} ${MEALS.find(m=>m[0]===k)[1]} ${hh(T[k])}</span>`}).join("")}<button class="chip" data-a="rem">${ic("bell",14)} Recordatorios</button></div></details>`}
 function todayMenu(){
   const w=dow(cur),p=PLAN[w];if(!p)return"";const x=R(cur),T=S.gain?MEAL_TIMES(w):null;
   const row=(slot,m,label)=>menuRow(m[0],m[1],slot,null,{label,time:T?hh(T[slot]):"",done:(x.meals[slot]||[]).some(e=>e.n===m[0])});
-  return`<div class="card tm"><div class="tmh"><b>🍽️ Hoy podrías comer…</b><span class="sub">${cur===today()?"del menú de hoy":"menú del "+DAYS[w].toLowerCase()}</span></div>${row("comida",p.comida,"Comida")}${row("cena",p.cena,"Cena")}${TX.planTip?`<div class="sub" style="margin-top:8px">💡 ${esc(TX.planTip)}</div>`:""}<button class="ghost" style="width:100%;margin-top:8px" data-a="ideas">💡 Más ideas para hoy</button></div>`}
+  return`<details class="card tm fold" data-id="tm" ${openAcc.tm?"open":""}><summary><b>Hoy podrías comer…</b><span class="sub">${cur===today()?"del menú de hoy":"menú del "+DAYS[w].toLowerCase()}</span><span class="chev">▾</span></summary>${row("comida",p.comida,"Comida")}${row("cena",p.cena,"Cena")}${TX.planTip?`<div class="sub" style="margin-top:8px">💡 ${esc(TX.planTip)}</div>`:""}<button class="ghost" style="width:100%;margin-top:8px" data-a="ideas">💡 Más ideas para hoy</button></details>`}
 const sec=t=>`<div class="sec">${t}</div>`;
 // ===== Recordatorios de comidas: la web no puede sonar sola, pero sí crear alarmas del reloj (Android) y avisos semanales en el calendario (.ics) =====
 const MK=[["desayuno","Desayuno"],["comida","Comida"],["cena","Cena"]];
@@ -2494,10 +2499,8 @@ ${sec("Lo que has comido")}
 ${meals}
 <div class="card meal"><div class="hd"><span class="t">🏃 Entreno</span></div>${wk}<button class="add" data-a="addw">+ Apuntar entreno</button></div>
 ${sec("Cuidarte")}
-<div class="card"><b>👫 Con tus amigos</b><div class="sub" style="margin:4px 0 8px">Pasa cómo va tu día o una receta por el chat que uséis (WhatsApp, Telegram…).</div><button class="ghost" style="width:100%" data-a="shday">📤 Compartir mi día</button></div>
 <div class="card"><b>¿Cómo te sientes hoy?</b><div class="mood">${FACES.map((e,i)=>`<button data-a="mood" data-v="${i+1}" class="${x.mood===i+1?"on":""}" aria-label="Ánimo ${i+1}">${e}</button>`).join("")}</div><div class="sub" style="margin-top:8px">Con el tiempo, en Progreso verás qué hábitos te sientan mejor.</div></div>
-<div class="card"><b>📝 Nota del día</b><textarea id="dn" placeholder="Cómo ha ido, qué te ha apetecido, qué quieres recordar…" style="margin-top:8px;min-height:70px">${esc(x.note||"")}</textarea></div>
-${needBackup()?`<div class="card"><b>💾 Copia de seguridad</b><p class="sub" style="margin:4px 0 8px">Hace tiempo que no guardas una copia de tus datos.</p><button class="ghost" data-a="tab" data-v="set">Ir a Ajustes</button></div>`:""}`;
+<div class="card"><b>📝 Nota del día</b><textarea id="dn" placeholder="Cómo ha ido, qué te ha apetecido, qué quieres recordar…" style="margin-top:8px;min-height:70px">${esc(x.note||"")}</textarea></div>`;
 }
 
 const baseOf=key=>key[0]==="r"?(RECETAS.find(r=>r.id===key.slice(2))||{ings:[]}).ings:((planFind(key.slice(2))||[0,[]])[1]);
@@ -5426,7 +5429,7 @@ function rutCard(){const n=Object.keys(EXS).length,P=typeof RUT_PRESETS!=="undef
 XH.rutopen=()=>wizOpen(3);
 // ===== Mensajes (hoja grande con buscador), enviar recetas/publicaciones/"mi día", abrir lo recibido, listas del perfil, foto ampliada, ajustes sociales =====
 soc.iq="";soc.smsg=[];soc.share=null;soc.pv=null;soc.plk="followers";
-const BIG=["inbox","chat","prof","notifs","socset","plist","mrec","pview","sendto","notifset"];
+const BIG=["chatnew","inbox","chat","prof","notifs","socset","plist","mrec","pview","sendto","notifset"];
 // ---------- lista de chats ----------
 const kindTxt=l=>!l?"Escríbele algo":(l.mine?"Tú: ":"")+(l.kind==="recipe"?"Receta · ":l.kind==="post"?"Publicación · ":l.kind==="day"?"Su día · ":l.kind==="img"?"Foto":"")+String(l.body||"").slice(0,48);
 function chatRow(f){return`<button class="crow" data-a="socopen" data-id="${f.id}">${avHtml(f.avatar,f.name,"md")}<div class="n"><div class="l1"><b>${esc(f.handle||f.name)}</b><span class="tm2">${f.lastat?ago(f.lastat):""}</span></div><span class="l2 ${+f.unread?"unr":""}">${esc(kindTxt(f.last))}</span></div>${+f.unread?`<span class="new">${f.unread}</span>`:""}</button>`}
@@ -5439,7 +5442,7 @@ function inboxList(){
   return h;
 }
 function shInbox(){
-  return shHead("Mensajes")+`<div class="srch">${ic("search",18)}<input id="iq" type="search" placeholder="Buscar chats o mensajes" value="${esc(soc.iq)}" autocomplete="off"><button class="x" data-a="iqclr" style="${soc.iq?"":"display:none"}" aria-label="Borrar">${ic("x",14)}</button></div><div id="ires">${inboxList()}</div><button class="ghost" style="width:100%;margin-top:12px" data-a="gosearch">${ic("plus",16)} Nueva conversación</button>`;
+  return shHead("Mensajes")+`<div class="srch">${ic("search",18)}<input id="iq" type="search" placeholder="Buscar chats o mensajes" value="${esc(soc.iq)}" autocomplete="off"><button class="x" data-a="iqclr" style="${soc.iq?"":"display:none"}" aria-label="Borrar">${ic("x",14)}</button></div><div id="ires">${inboxList()}</div><div class="two" style="margin-top:12px"><button class="ghost" style="flex:1;margin:0" data-a="chatnew">${ic("plus",16)} Nuevo chat</button><button class="ghost" style="flex:1;margin:0" data-a="grpnew">${ic("users",16)} Nuevo grupo</button></div>`;
 }
 function inboxOpen(){soc.iq="";soc.smsg=[];sheet={mode:"inbox",slot:"comida"};drawSheet();rpc("inbox").then(l=>{soc.inbox=l||[];if(sheet&&sheet.mode==="inbox")drawSheet()}).catch(()=>{})}
 // ---------- burbujas ----------
@@ -5796,8 +5799,15 @@ async function chatPhoto(f){if(!f)return;try{let q=.62;const cv=await shrinkImg(
 Object.assign(XH,{chmenu(){soc.pick=soc.pick==="more"?"":"more";drawSheet()},pickfoto(){soc.pick="";drawSheet();const i=$("#cf");if(i)i.click()},imgzoom(b){const m=soc.msgs[+b.dataset.i];if(m&&m.payload)zoomAv(m.payload.img)}});
 // ---------- grupos ----------
 soc.groups=[];soc.g=null;
-SHX.groups=()=>shHead("Grupos")+`<div class="sub">Familia, gimnasio, amigos: un chat y un reto semanal para todos.</div>${soc.groups.length?`<div class="clist" style="margin-top:8px">${soc.groups.map(g=>`<button class="crow" data-a="grpopen" data-id="${g.id}"><span class="nic">${ic("users",18)}</span><div class="n"><div class="l1"><b>${esc(g.name)}</b></div><span class="l2">${g.n} personas${g.last?" · "+esc(g.last.by+": "+String(g.last.body).slice(0,36)):""}</span></div></button>`).join("")}</div>`:'<div class="sub" style="margin:14px 2px">Aún no estás en ningún grupo.</div>'}<button class="primary" style="margin-top:12px" data-a="grpnew">Crear un grupo</button>`;
-XH.grpsopen=()=>{sheet={mode:"groups",slot:"comida"};drawSheet();rpc("grp_list").then(l=>{soc.groups=l||[];if(sheet&&sheet.mode==="groups")drawSheet()}).catch(()=>{})};
+// los grupos viven en Mensajes, junto a los chats
+const grpAv=g=>{const m=g.mem||[],n=+g.n||m.length,show=m.slice(0,n>3?2:3);return`<span class="gav">${show.map(p=>avHtml(p.avatar,p.name,"sm")).join("")||ic("users",18)}${n>3?`<i>+${n-show.length}</i>`:""}</span>`};
+const grpRow=g=>`<button class="crow" data-a="grpopen" data-id="${g.id}">${grpAv(g)}<div class="n"><div class="l1"><b>${esc(g.name)}</b><span class="tm2">${g.lastat?ago(g.lastat):""}</span></div><span class="l2">${g.last?esc(g.last.by+": "+String(g.last.body).slice(0,40)):g.n+" personas"}</span></div></button>`;
+SHX.chatnew=()=>{const l=soc.following.concat(soc.followers.filter(f=>!soc.following.some(x=>x.id===f.id)));return shHead("Nuevo chat")+(l.length?`<div class="clist">${l.map(p=>`<button class="crow" data-a="socopen" data-id="${p.id}">${avHtml(p.avatar,p.name,"md")}<div class="n"><b>${esc(p.handle||p.name)}</b></div></button>`).join("")}</div>`:'<div class="sub">Aún no sigues a nadie.</div>')+`<button class="ghost" style="width:100%;margin-top:12px" data-a="gosearch">Buscar gente</button>`};
+XH.chatnew=()=>{sheet={mode:"chatnew",slot:"comida"};drawSheet();socPeople().then(()=>{if(sheet&&sheet.mode==="chatnew")drawSheet()}).catch(()=>{})};
+const grpLoad=()=>rpc("grp_list").then(l=>{soc.groups=l||[];if(sheet&&sheet.mode==="inbox"){const el=$("#ires");if(el)el.innerHTML=inboxList()}}).catch(()=>{});
+const _il=inboxList;inboxList=function(){const q=norm(soc.iq.trim()),g=soc.groups.filter(x=>!q||norm(x.name).includes(q));let h=_il();if(!g.length)return h;if(h.includes("Todavía no tienes")||h.includes("No hay chats"))h="";return`<div class="clist">${g.map(grpRow).join("")}</div>`+h};
+const _io=inboxOpen;inboxOpen=function(){_io();grpLoad()};
+XH.grpsopen=()=>inboxOpen();
 SHX.grpnew=()=>shHead("Nuevo grupo")+`<label>Nombre</label><input id="gn" maxlength="40" placeholder="Ej. Familia" autocomplete="off"><div class="sub" style="margin:10px 0 4px">Quién entra (solo gente que sigues o te sigue)</div>${soc.following.concat(soc.followers.filter(f=>!soc.following.some(x=>x.id===f.id))).map(p=>`<label class="chk"><input type="checkbox" class="gm" value="${p.id}"><span>${esc(p.handle||p.name)}</span></label>`).join("")||'<div class="sub">Aún no sigues a nadie.</div>'}<button class="primary" data-a="grpmake">Crear grupo</button>`;
 XH.grpnew=()=>{sheet={mode:"grpnew",slot:"comida"};drawSheet();socPeople().then(()=>{if(sheet&&sheet.mode==="grpnew"){const n=($("#gn")||{}).value;drawSheet();if(n&&$("#gn"))$("#gn").value=n}}).catch(()=>{})};
 XH.grpmake=async()=>{const n=($("#gn").value||"").trim(),ids=[...document.querySelectorAll(".gm:checked")].map(x=>x.value);
@@ -5971,11 +5981,11 @@ vSet=function(){
 // ---------- Social: accesos a la vista y amigos con punto verde ----------
 const _vsoc=vSocial;
 vSocial=function(){
-  const h=_vsoc();if(!SOC||!socOn())return h;
+  const h=_vsoc();if(!SOC||!socOn()||soc.seg!=="feed")return h;
   const fr=soc.following.slice(0,12);
-  const top=`<div class="stl"><button data-a="grpsopen"><i class="q3">${ic("users",22)}</i><b>Grupos</b></button><button data-a="shopopen"><i class="q2">${ic("cart",22)}</i><b>Compra juntos</b></button><button data-a="myqr"><i class="q1">${ic("qr",22)}</i><b>Mi código</b></button><button data-a="sseg" data-v="buscar"><i class="q4">${ic("search",22)}</i><b>Buscar gente</b></button></div>`+
+  const top=`<div class="stl"><button data-a="shopopen"><i class="q2">${ic("cart",22)}</i><b>Compra juntos</b></button><button data-a="myqr"><i class="q1">${ic("qr",22)}</i><b>Mi código</b></button><button data-a="sseg" data-v="buscar"><i class="q4">${ic("search",22)}</i><b>Buscar gente</b></button></div>`+
     `<div class="frs">${fr.map(f=>`<button data-a="socopen" data-id="${f.id}"><span class="fav${f.online?" on":""}">${avHtml(f.avatar,f.name,"md")}</span><span>${esc((f.name||f.handle||"").split(" ")[0])}</span></button>`).join("")}<button data-a="sseg" data-v="buscar"><span class="fav add2">${ic("plus",20)}</span><span>Añadir</span></button></div>`;
-  return h.replace('<div class="seg seg4">',top+'<div class="seg seg4">');
+  return h.replace('<div id="socres">',top+'<div id="socres">');
 };
 setInterval(()=>{if(tab==="social"&&socOn()&&!sheet&&!document.hidden)socPeople().then(redraw).catch(()=>{})},30000);
 let _fl=0;const _drawT=drawTabs;drawTabs=function(){_drawT();if(tab==="social"&&socOn()&&Date.now()-_fl>25000){_fl=Date.now();socPeople().then(redraw).catch(()=>{})}};
