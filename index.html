@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AuJa71Aa63k566227zx3ypCvpR2ENgSlNaFZxCkUvH8=' 'sha256-o8MezesOUNscoBlE4e3fdDYlrcw/V0T96oadlszkCE0=' 'sha256-u9xWY0jy7U6vA9qE/jqyfsS2KzD5n5vwk+INesiAXhM=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co https://world.openfoodfacts.org https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AuJa71Aa63k566227zx3ypCvpR2ENgSlNaFZxCkUvH8=' 'sha256-o8MezesOUNscoBlE4e3fdDYlrcw/V0T96oadlszkCE0=' 'sha256-f+VTUTzqB9Y7kCaRpq0lb8Eh5u9zPRPkwm7h8L3t09c=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co https://world.openfoodfacts.org https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f5ecdf">
@@ -733,7 +733,7 @@ h1,.shh h3,.sec,.sgt,.mh .mhn b,.pf>summary .mhn b,details.fold>summary>b,.ringc
 const SOCIAL={"url":"https://dkqcqpbipjqowzcmblft.supabase.co","key":"sb_publishable_xM1083g-Yu-0lsf444Cx2w_k9ksyqtD"};
 // ===== Variante LuDi (iPhone de Lu): ajustes, datos y textos propios. El código general está en core/. =====
 const VAR={
-  app:"LuDi",version:"1.8",platform:"ios",name:"Lu",storage:"lufit.v1",
+  app:"LuDi",version:"1.8.1",platform:"ios",name:"Lu",storage:"lufit.v1",
   goals:{k:1700,p:100,c:200,f:55,fi:28,water:2000,steps:9000},   // plan del PDF luuhscious
   gain:0,goalTxt:"perder grasa despacio",dayAll:"full",setup:false,
   place:{name:"Puerto Real",viewbox:"-6.32,36.62,-6.07,36.44"},
@@ -880,6 +880,7 @@ POSTRES.push(
 );
 CHANGES.unshift(["1.7.1","06 dic",["Conoce a Pipo, tu mascota: celebra la racha y se disfraza en fechas señaladas","Entrenador a tu medida: eliges qué días entrenas","Agenda semanal útil: avisa si comes fuera y ajusta la compra","Comida y cena del Plan en desplegables","Pestaña Plan renovada: menú por días, desplegables y accesos a la compra","Fotos de perfil nítidas al ampliarlas (vuelve a subir la tuya para que se note)","Arreglos de botones y detalles"]]);
 CHANGES.unshift(["1.8","09 dic",["Más comida de fuera: sushi, chino, indio, mexicano, 100 Montaditos, Subway, Starbucks y muchos más","Más seguridad: la app solo ejecuta su propio código y no guarda copias de datos de otros servidores","Más de 50 fotos nuevas en recetas","Arreglos y mejoras internas"]]);
+CHANGES.unshift(["1.8.1","09 dic",["Recuperar la racha: si apuntas un día que se te pasó y cumples, la racha vuelve; y si se te escapó sin querer, hay un botón en la llama para devolvértela"]]);
 // GENERADO por tools/gen_alimentos.py (no editar a mano). Alimentos generales: marcas, panes, filetes, platos y platos concretos. Valores por 100 g aproximados.
 const FOODS_BIG=[
 ["Barra de pan (blanco)",265.0,8.5,55.0,1.2,2.5,"rebanada",30],
@@ -2278,6 +2279,8 @@ Object.assign(CHAINS,{
   ["Pieza suelta: Ebi Roll (gamba, surimi y aguacate)",56,2.3,8,1.6,0.2],["Pieza suelta: Sésamo Salmón Roll",64,3,8,2.4,0.3],["Pieza suelta: Surimi Roll",50,2,8,1,0.2],
   ["Pieza suelta: nigiri de salmón",52,3,7.5,1.2,0.1],["Pieza suelta: nigiri de gamba",46,2.8,7.5,0.4,0.1],["Pieza suelta: maki de salmón",34,1.7,5.2,0.9,0.2],["Pieza suelta: maki de atún",32,2,5.2,0.4,0.2]]}
 });
+// 100 Montaditos: nº 23, nº 54 y patatas cheddar y bacon (carta de julio de 2026; calorías estimadas)
+CHAINS.cien.items.push(["Montadito nº 23: pollo kebab, bacon ahumado y mayonesa",325,14,27,17,1.3],["Montadito nº 54: carrillera al vino tinto y salsa cheddar",290,15,29,12,1.3],["Patatas fritas con salsa cheddar y bacon ahumado (ración)",520,10,56,29,4]);
 LOCAL.push(
  {id:"sushi",n:"Japonés / sushi",k:"rest",items:[["Nigiri de salmón (2 piezas)",100,7,13,2,0.5],["Maki de atún (6 piezas)",200,10,34,2,1],["California roll (8 piezas)",330,10,56,7,2],["Sashimi de salmón (5 piezas)",150,22,0,7,0],["Menú sushi (20 piezas)",900,40,140,18,6],["Gyozas (5)",250,10,26,11,2],["Tempura de langostinos (4)",280,12,24,15,1],["Edamame",120,11,9,5,5],["Sopa de miso",40,3,4,1.5,1],["Ensalada de wakame",80,3,10,3,3],["Poke bowl de salmón",650,30,80,22,5],["Ramen",600,28,70,22,3]]},
  {id:"chino",n:"Restaurante chino",k:"rest",items:[["Arroz tres delicias",520,15,80,15,3],["Pollo al limón",650,28,60,32,2],["Rollitos de primavera (2)",280,6,30,14,2],["Tallarines salteados",650,20,95,22,5],["Ternera con bambú",450,28,18,28,3],["Sopa de wantán",180,10,22,5,1]]},
@@ -2364,7 +2367,7 @@ function applyTheme(){const t=S.theme,h=document.documentElement;if(t==="auto")h
 function goalsHit(d){const g=S.goal,t=tot(d),x=R(d);return{k:t.k>=g.k*.9&&(S.gain||t.k<=g.k*1.1),w:x.water>=g.water,s:(x.steps||0)>=g.steps,m:["desayuno","comida","cena"].every(k=>(x.meals[k]||[]).length)}}
 const hitAll=h=>VAR.dayAll==="meals"?!!(h.k&&h.m):!!(h.k&&h.w&&h.s);
 const meals4=d=>(VAR.streakMeals||["desayuno","comida","merienda","cena"]).every(k=>(R(d).meals[k]||[]).length),
-  dayDone=d=>goalsHit(d).k||meals4(d), dayAll=d=>{const h=goalsHit(d);return hitAll(h)};
+  dayDone=d=>goalsHit(d).k||meals4(d)||!!R(d).rec, dayAll=d=>{const h=goalsHit(d);return hitAll(h)};
 // recetas: gustos que se aprenden con 👍 y 👎
 function tagW(){const w={...PRIOR};for(const t of (S.likeTags||[]))w[t]=(w[t]||0)+1.5;for(const [id,v] of Object.entries(S.likes)){const r=RECETAS.find(x=>x.id===id);if(r)r.tags.forEach(t=>{w[t]=(w[t]||0)+v})}return w}
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%1000;return h/1000}
@@ -2379,6 +2382,10 @@ function runs(fn){ // días seguidos que cumplen fn, acabando hoy (o ayer, si ho
   const ks=Object.keys(S.days).filter(fn).sort();let best=0,run=0,prev=null;for(const k of ks){run=prev&&shift(prev,1)===k?run+1:1;if(run>best)best=run;prev=k}
   return{n,best:Math.max(best,n)}
 }
+// recuperar racha: marca como cumplidos (rec) los días sin cumplir del rango; si apuntas el día de verdad, cuenta igual
+function rcvRange(a,b){let n=0;for(let d=a;d<=b;d=shift(d,1))if(!dayDone(d)){W(d).rec=1;n++}if(n)save();return n}
+function rcvLast(n){const y=shift(today(),-1);return rcvRange(shift(y,-(n-1)),y)}
+if(VAR.restore&&!S.rcv1){S.rcv1=1;rcvRange(VAR.restore.from,VAR.restore.to)}
 function flameSvg(n,big){const f=FLAMES[flameTier(n)];return`<svg class="flame ${n?"lit":""} ${big?"big":""}" viewBox="0 0 24 24" style="--f1:${f[1]};--f2:${f[2]}"><path class="f1" d="M12 1.5c1 3.6 5.8 6.2 5.8 11.4a5.8 5.8 0 0 1-11.6 0c0-2.3 1-3.9 2.1-5 .3 1.7 1.2 2.5 2.1 2.7C10 7.3 10.6 4.5 12 1.5z"/><path class="f2" d="M12 21.6a3.4 3.4 0 0 1-3.4-3.4c0-2.1 1.8-3 2.5-4.9.4 1.2 1.5 1.5 2 2.8.6-.5 1-1.2 1.1-1.9 1.1 1.1 1.2 2.4 1.2 4a3.4 3.4 0 0 1-3.4 3.4z"/></svg>`}
 const ACH=[ // id, emoji, nombre, descripción, condición, pista
 ["chispa","✨","Chispa","3 días seguidos cumpliendo",c=>c.k.best>=3,"Algo de constancia"],
@@ -2441,7 +2448,7 @@ function shRacha(){
   const sk=runs(dayDone),i=flameTier(sk.n),nx=FLAMES[i+1],t=today(),days=[6,5,4,3,2,1,0].map(n=>shift(t,-n)),f=FLAMES[i];
   const msg=sk.n===0?"Cumple las calorías de hoy y se enciende la llama.":!dayDone(t)?"Tu racha sigue viva. Cumple las calorías de hoy para sumar un día.":"Hoy ya suma. ¡Mañana, otro!";
   const pc=nx?Math.max(4,Math.min(100,(sk.n-f[0])/(nx[0]-f[0])*100)):100;
-  return shHead("Tu racha")+`<div class="rbig" style="--f1:${f[1]};--f2:${f[2]}">${flameSvg(sk.n,1)}<div class="rn">${sk.n}</div><div class="sub">${sk.n===1?"día":"días"} seguidos cumpliendo</div></div><div class="sub" style="text-align:center">${msg}</div><div class="rb" style="--f1:${f[1]};--f2:${f[2]}"><i style="width:${pc}%"></i></div><div class="sub" style="text-align:center">${nx?"La llama cambia de color en "+(nx[0]-sk.n)+(nx[0]-sk.n===1?" día":" días"):"Tu llama ya es de cristal ✨"}</div><div class="rdays">${days.map(d=>`<span class="${dayDone(d)?"on":""} ${d===t?"td":""}">${"DLMXJVS"[dow(d)]}<i></i></span>`).join("")}</div><div class="sub" style="text-align:center">Mejor racha: <b>${sk.best}</b> ${sk.best===1?"día":"días"}</div><h2 style="margin-left:0">Logros secretos</h2>${achHtml()}<button class="ghost" style="width:100%;margin-top:12px" data-a="close">Cerrar</button>`;
+  return shHead("Tu racha")+`<div class="rbig" style="--f1:${f[1]};--f2:${f[2]}">${flameSvg(sk.n,1)}<div class="rn">${sk.n}</div><div class="sub">${sk.n===1?"día":"días"} seguidos cumpliendo</div></div><div class="sub" style="text-align:center">${msg}</div><div class="rb" style="--f1:${f[1]};--f2:${f[2]}"><i style="width:${pc}%"></i></div><div class="sub" style="text-align:center">${nx?"La llama cambia de color en "+(nx[0]-sk.n)+(nx[0]-sk.n===1?" día":" días"):"Tu llama ya es de cristal ✨"}</div><div class="rdays">${days.map(d=>`<span class="${dayDone(d)?"on":""} ${d===t?"td":""}">${"DLMXJVS"[dow(d)]}<i></i></span>`).join("")}</div><div class="sub" style="text-align:center">Mejor racha: <b>${sk.best}</b> ${sk.best===1?"día":"días"}</div>${sk.n?"":`<div class="card" style="margin-top:12px"><b>¿Se te escapó la racha?</b><div class="sub">Si cumpliste pero no lo apuntaste, dime cuántos días llevabas y te la devuelvo. Si apuntas el día que faltaba, también se recupera sola.</div><div style="display:flex;gap:8px;margin-top:8px"><input id="rcn" type="number" inputmode="numeric" min="1" max="365" placeholder="Días" style="flex:1"><button data-a="rcv">Recuperar</button></div></div>`}<h2 style="margin-left:0">Logros secretos</h2>${achHtml()}<button class="ghost" style="width:100%;margin-top:12px" data-a="close">Cerrar</button>`;
 }
 // ===== Entrenador (reglas; la IA se conecta aparte) =====
 function coachMsg(){return S.gain?coachGain():coachLose()}
@@ -6302,6 +6309,7 @@ document.addEventListener("click",e=>{
     msave(){const m={d:today(),w:parseFloat($("#mw").value)||0,h:parseFloat($("#mh").value)||0,t:parseFloat($("#mt").value)||0};if(!m.w&&!m.h&&!m.t)return;S.meas=S.meas.filter(x=>x.d!==m.d);S.meas.push(m);save();view();toast("Medidas guardadas")},
     // racha, entreno y comer fuera
     racha(){sheet={mode:"racha",slot:"comida"};drawSheet()},
+    rcv(){const n=parseInt($("#rcn")&&$("#rcn").value);if(!(n>=1&&n<=365)){toast("Escribe cuántos días llevabas");return}rcvLast(n);save();view();drawSheet();toast("Racha recuperada: "+runs(dayDone).n+" días")},
     fcat(){sheet.fcat=v;drawPlaces()},
     gstart(){const r=RUT.find(x=>x.id===b.dataset.r);ensure();sheet={mode:"train",slot:"entreno",rid:r.id,sets:Object.fromEntries(r.ex.map(e=>[e,Array(EXS[e][2]).fill(0)])),w:Object.fromEntries(r.ex.filter(e=>S.gym.last[e]).map(e=>[e,S.gym.last[e].w])),t0:Date.now(),rest:0,restOn:false};drawSheet()},
     gset(){const id=b.dataset.e,i=+b.dataset.i,a=sheet.sets[id];a[i]=a[i]?0:1;b.classList.toggle("on",!!a[i]);gProg();if(a[i]){sfx("step",i*2+3);const rs=EXS[id][4];if(rs>0){sheet.rest=Date.now()+rs*1000;sheet.restOn=true;gTick()}}},
