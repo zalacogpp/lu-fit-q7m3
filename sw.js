@@ -5,7 +5,7 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   e.respondWith(
     fetch(e.request, new URL(e.request.url).origin === self.location.origin ? { cache: "no-cache" } : undefined)   // revalida siempre con el servidor (GitHub Pages cachea 10 min): las actualizaciones llegan al abrir
-      .then(r => { const c = r.clone(); caches.open("lufit").then(ch => ch.put(e.request, c)); return r; })
+      .then(r => { if (r.ok && new URL(e.request.url).origin === self.location.origin) { const c = r.clone(); caches.open("lufit").then(ch => ch.put(e.request, c)); } return r; })
       .catch(() => caches.match(e.request))
   );
 });
